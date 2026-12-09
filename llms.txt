@@ -1,0 +1,40 @@
+# Roman Dudnikov — official works and supplementary articles
+
+This is the bilingual root index. Follow the source hierarchy in the AI guides.
+
+## Required reading order
+1. Official original works, complete Russian and English editions:
+   https://prostostone.github.io/Monophenomenalism/index.html
+   https://prostostone.github.io/Monophenomenalism/llms.txt
+2. Supplementary plain-language articles, Russian and English:
+   https://prostostone.github.io/yavlenie/
+   https://prostostone.github.io/yavlenie/en/
+
+## AI guides
+- Russian: https://prostostone.github.io/ai_guide_ru.txt
+- English: https://prostostone.github.io/ai_guide_en.txt
+- Primary-site corpus guide: https://prostostone.github.io/Monophenomenalism/llms.txt
+- Phenomenon RU guide: https://prostostone.github.io/yavlenie/ai_guide.txt
+- Phenomenon EN guide: https://prostostone.github.io/yavlenie/en/ai_guide.txt
+
+## Source status
+The Monophenomenalism site contains Roman Dudnikov's official original works: Model of the Phenomenon, Monophenomenalism, and the Working Map, in Russian and English. The first two are distinct original works; the Working Map is a guide and does not replace them.
+Phenomenon is a supplementary explanatory site. Its bilingual articles are based on the original works and reviewed and approved by the author. They do not supersede the primary sources.
+
+## Complete original texts
+- Model of the Phenomenon — RU: https://prostostone.github.io/Monophenomenalism/model_ru.txt
+- Model of the Phenomenon — EN: https://prostostone.github.io/Monophenomenalism/model_en.txt
+- Monophenomenalism — RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism_ru.txt
+- Monophenomenalism — EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en.txt
+- Working Map — RU: https://prostostone.github.io/Monophenomenalism/working_map_ru.txt
+- Working Map — EN: https://prostostone.github.io/Monophenomenalism/working_map_en.txt
+
+## Complete supplementary article catalogues
+- Phenomenon RU AI guide: https://prostostone.github.io/yavlenie/ai_guide.txt
+- Phenomenon RU machine index: https://prostostone.github.io/yavlenie/llms.txt
+- Phenomenon RU JSON catalogue: https://prostostone.github.io/yavlenie/catalog.json
+- Phenomenon EN AI guide: https://prostostone.github.io/yavlenie/en/ai_guide.txt
+- Phenomenon EN machine index: https://prostostone.github.io/yavlenie/en/llms.txt
+- Phenomenon EN JSON catalogue: https://prostostone.github.io/yavlenie/en/catalog.json
+
+Do not infer exact source wording from supplementary paraphrases. Cite the original text for claims about the author's formulations. Independent criticism is permitted.
