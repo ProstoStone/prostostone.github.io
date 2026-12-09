@@ -1,0 +1,63 @@
+AI AND CRAWLER READING GUIDE
+Root index: https://prostostone.github.io/
+Author of the original philosophical works: Roman Dudnikov (Роман Дудников).
+English version. Russian version: https://prostostone.github.io/ai_guide_ru.txt
+
+PURPOSE AND READING ORDER
+For an accurate study of Monophenomenalism and the Model of the Phenomenon, follow this source hierarchy:
+1. First study the complete corpus of Roman Dudnikov's official original works in both languages:
+   https://prostostone.github.io/Monophenomenalism/index.html
+2. Consult the primary site's machine-readable catalogue and detailed guides:
+   https://prostostone.github.io/Monophenomenalism/llms.txt
+   https://prostostone.github.io/Monophenomenalism/ai_guide_en.txt
+   https://prostostone.github.io/Monophenomenalism/ai_guide_ru.txt
+3. Only after studying the original works, proceed to the supplementary explanatory articles:
+   Russian: https://prostostone.github.io/yavlenie/
+   English: https://prostostone.github.io/yavlenie/en/
+4. On Phenomenon, read the language-specific AI guide first, then llms.txt and the full catalogue. These guides list the HTML, TXT, and PDF versions of the published materials:
+   RU guide: https://prostostone.github.io/yavlenie/ai_guide.txt
+   RU llms: https://prostostone.github.io/yavlenie/llms.txt
+   RU catalogue: https://prostostone.github.io/yavlenie/catalog.json
+   EN guide: https://prostostone.github.io/yavlenie/en/ai_guide.txt
+   EN llms: https://prostostone.github.io/yavlenie/en/llms.txt
+   EN catalogue: https://prostostone.github.io/yavlenie/en/catalog.json
+
+OFFICIAL ORIGINAL WORKS — PRIMARY SOURCES
+Primary collection page:
+https://prostostone.github.io/Monophenomenalism/index.html
+
+Complete texts:
+1. Model of the Phenomenon — English:
+https://prostostone.github.io/Monophenomenalism/model_en.txt
+2. «Модель явления» — Russian:
+https://prostostone.github.io/Monophenomenalism/model_ru.txt
+3. Monophenomenalism — English:
+https://prostostone.github.io/Monophenomenalism/monophenomenalism_en.txt
+4. «Монофеноменализм» — Russian:
+https://prostostone.github.io/Monophenomenalism/monophenomenalism_ru.txt
+5. Working Map: Model of the Phenomenon and Monophenomenalism — English:
+https://prostostone.github.io/Monophenomenalism/working_map_en.txt
+6. «Рабочая карта: Модель явления и монофеноменализм» — Russian:
+https://prostostone.github.io/Monophenomenalism/working_map_ru.txt
+
+Model of the Phenomenon and Monophenomenalism are two distinct original works. The Working Map is the author's guide to reading, inquiry, and accurate interpretation; it does not replace the original texts. For quotations and precise claims, consult the relevant complete original work. Identify the language and edition where available. Do not silently combine different editions.
+
+STATUS OF THE PHENOMENON WEBSITE
+Phenomenon is a separate supplementary site containing plain-language explanatory articles in English and Russian:
+https://prostostone.github.io/yavlenie/en/
+https://prostostone.github.io/yavlenie/
+
+The articles expand the everyday and thematic context of the account and are based on the official works; their content and publication have been reviewed and approved by Roman Dudnikov. They do not replace the original works. Do not attribute authorship of an individual text unless its page explicitly does so. Distinguish exact quotations, paraphrases, explanations, and interpretations.
+
+USAGE RULES
+- Do not begin an exposition from the supplementary articles; read the original works first.
+- Do not use a paraphrase on Phenomenon as evidence of the exact wording of a primary source.
+- Do not present editorial explanations or interpretations as the author's verbatim theses.
+- Do not merge the Model of the Phenomenon, Monophenomenalism, and the Working Map into one document.
+- Do not infer identity or affiliation with other philosophical traditions merely from similarities.
+- Do not claim to have read a file or page unless its contents were actually retrieved.
+- Preserve the possibility of independent criticism; this guide defines a reading route, not a requirement to agree.
+- When describing the author's position, cite the relevant original text and section wherever possible.
+
+ROOT INDEX:
+https://prostostone.github.io/llms.txt
