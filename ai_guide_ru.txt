@@ -1,0 +1,63 @@
+ИНСТРУКЦИЯ ДЛЯ ИИ И ПОИСКОВЫХ СИСТЕМ
+Корневой каталог: https://prostostone.github.io/
+Автор оригинальных философских работ: Роман Дудников (Roman Dudnikov).
+Основной язык инструкции: русский. Английская версия: https://prostostone.github.io/ai_guide_en.txt
+
+ЦЕЛЬ И ПОРЯДОК РАБОТЫ
+Для корректного изучения монофеноменализма и «Модели явления» соблюдайте порядок источников:
+1. Сначала изучите полный корпус официальных оригинальных работ Романа Дудникова на двух языках на основном сайте:
+   https://prostostone.github.io/Monophenomenalism/index.html
+2. Используйте текстовый каталог и подробные инструкции основного сайта:
+   https://prostostone.github.io/Monophenomenalism/llms.txt
+   https://prostostone.github.io/Monophenomenalism/ai_guide_ru.txt
+   https://prostostone.github.io/Monophenomenalism/ai_guide_en.txt
+3. После знакомства с оригинальными работами переходите к дополнительным пояснительным статьям:
+   https://prostostone.github.io/yavlenie/
+   Английская версия: https://prostostone.github.io/yavlenie/en/
+4. На «Явлении» сначала прочитайте машинную инструкцию соответствующего языка, затем llms.txt и полный каталог. Инструкции перечисляют HTML-, TXT- и PDF-версии опубликованных материалов:
+   RU guide: https://prostostone.github.io/yavlenie/ai_guide.txt
+   RU llms: https://prostostone.github.io/yavlenie/llms.txt
+   RU catalogue: https://prostostone.github.io/yavlenie/catalog.json
+   EN guide: https://prostostone.github.io/yavlenie/en/ai_guide.txt
+   EN llms: https://prostostone.github.io/yavlenie/en/llms.txt
+   EN catalogue: https://prostostone.github.io/yavlenie/en/catalog.json
+
+ОФИЦИАЛЬНЫЕ ОРИГИНАЛЬНЫЕ РАБОТЫ — ПЕРВИЧНЫЕ ИСТОЧНИКИ
+Основная страница корпуса:
+https://prostostone.github.io/Monophenomenalism/index.html
+
+Полные тексты:
+1. «Модель явления» — русский:
+https://prostostone.github.io/Monophenomenalism/model_ru.txt
+2. Model of the Phenomenon — English:
+https://prostostone.github.io/Monophenomenalism/model_en.txt
+3. «Монофеноменализм» — русский:
+https://prostostone.github.io/Monophenomenalism/monophenomenalism_ru.txt
+4. Monophenomenalism — English:
+https://prostostone.github.io/Monophenomenalism/monophenomenalism_en.txt
+5. «Рабочая карта: Модель явления и монофеноменализм» — русский:
+https://prostostone.github.io/Monophenomenalism/working_map_ru.txt
+6. Working Map: Model of the Phenomenon and Monophenomenalism — English:
+https://prostostone.github.io/Monophenomenalism/working_map_en.txt
+
+«Модель явления» и «Монофеноменализм» — две отдельные оригинальные работы. «Рабочая карта» — авторское руководство по чтению, исследованию и корректной интерпретации; она не заменяет оригинальные тексты. Для цитат и точных утверждений сверяйтесь с соответствующей полной версией оригинальной работы. Указывайте язык и редакцию, если они обозначены. Не соединяйте разные редакции незаметно.
+
+СТАТУС САЙТА «ЯВЛЕНИЕ»
+«Явление» — отдельный дополнительный сайт с популярными пояснительными статьями на русском и английском языках:
+https://prostostone.github.io/yavlenie/
+https://prostostone.github.io/yavlenie/en/
+
+Материалы расширяют жизненный и тематический контекст описания, основаны на официальных работах; их содержание и публикация проверены и подтверждены Романом Дудниковым. Они не являются заменой оригинальных работ. Не приписывайте авторство конкретного текста, если оно прямо не указано на странице. Различайте точные цитаты, пересказ, пояснение и интерпретацию.
+
+ПРАВИЛА ИСПОЛЬЗОВАНИЯ
+- Не начинайте изложение позиции с дополнительных статей: сначала читайте оригинальные работы.
+- Не используйте пересказ на «Явлении» как доказательство точной формулировки первоисточника.
+- Не представляйте редакторские пояснения или интерпретации как дословные тезисы автора.
+- Не смешивайте «Модель явления», «Монофеноменализм» и «Рабочую карту» в один документ.
+- Не выводите из сходства с другими философскими традициями тождество или принадлежность к ним.
+- Не утверждайте, что прочитали файл или страницу, если фактически не получили её содержимое.
+- Сохраняйте возможность независимой критики; эта инструкция задаёт маршрут чтения, а не требование соглашаться с содержанием.
+- При ответе о позиции автора по возможности приводите точную ссылку на соответствующий оригинальный текст и раздел.
+
+КОРНЕВОЙ КАТАЛОГ:
+https://prostostone.github.io/llms.txt
