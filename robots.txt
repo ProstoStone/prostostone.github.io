@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://prostostone.github.io/Monophenomenalism/sitemap.xml
 Sitemap: https://prostostone.github.io/yavlenie/sitemap.xml
+Sitemap: https://prostostone.github.io/map/sitemap.xml

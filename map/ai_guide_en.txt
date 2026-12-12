@@ -1,0 +1,32 @@
+AI AND CRAWLER GUIDE — SEMANTIC MAP
+Map: https://prostostone.github.io/map/
+Language of the interactive map and its node descriptions: Russian.
+Author of the map and original philosophical works: Roman Dudnikov.
+Russian text index: https://prostostone.github.io/map/llms.txt
+Structured graph data (node and edge labels are primarily in Russian): https://prostostone.github.io/map/map-data.json
+
+STATUS
+The Semantic Map is an interactive navigation and explanatory tool. It is not a separate original philosophical work and does not replace the primary sources. It connects concepts, sections and items from the two original works, the Working Map, and supplementary texts.
+
+READING ORDER
+1. To study the author's position, first read the three official original works. English full texts:
+   https://prostostone.github.io/Monophenomenalism/model_en.txt
+   https://prostostone.github.io/Monophenomenalism/monophenomenalism_en.txt
+   https://prostostone.github.io/Monophenomenalism/working_map_en.txt
+2. Use the Semantic Map to navigate between concepts, sections, and supplementary materials:
+   https://prostostone.github.io/map/
+3. Treat the articles on Phenomenon as a supplementary explanatory layer:
+   https://prostostone.github.io/yavlenie/en/
+4. Verify precise formulations, quotations, and claims against the relevant sections of the original works.
+
+INTERPRETATION RULES
+- Do not present the map as a fourth original work or as an independent foundation of the position.
+- Do not treat short node summaries as verbatim quotations from the primary texts.
+- Do not merge the Model of the Phenomenon, Monophenomenalism, and the Working Map into one document.
+- Do not infer identity between philosophical positions from thematic similarities or graph connections.
+- Do not interpret node positions, distances, sizes, or shortest paths as causal, chronological, deductive order, or proof.
+- Distinguish exact quotation, paraphrase, explanation, and interpretation.
+- Do not claim to have read a file or page unless its contents were actually retrieved.
+- Preserve the possibility of independent criticism; this guide defines a reading route, not a requirement to agree with the map.
+
+The map contains 187 nodes and 500 connections. Its complete Russian node catalogue and connection descriptions are in llms.txt; the full structured graph is available as map-data.json.

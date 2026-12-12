@@ -38,3 +38,12 @@ Phenomenon is a supplementary explanatory site. Its bilingual articles are based
 - Phenomenon EN JSON catalogue: https://prostostone.github.io/yavlenie/en/catalog.json
 
 Do not infer exact source wording from supplementary paraphrases. Cite the original text for claims about the author's formulations. Independent criticism is permitted.
+
+## Interactive semantic map — navigation aid, not a primary source
+- Map: https://prostostone.github.io/map/
+- Russian AI guide: https://prostostone.github.io/map/ai_guide_ru.txt
+- English AI guide: https://prostostone.github.io/map/ai_guide_en.txt
+- Text index of nodes and connections: https://prostostone.github.io/map/llms.txt
+- Structured graph data: https://prostostone.github.io/map/map-data.json
+
+The map presents navigational and thematic connections between concepts, sections of the original works, and supplementary texts. It is not a new original work and does not replace the primary sources. Do not interpret node positions, distances, or shortest paths as causal, chronological, deductive order, or proof.
