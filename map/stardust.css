@@ -1,17 +1,9 @@
-/* Decorative star cluster, kept clear of map controls by the projection. */
+/* The star itself is part of the background, beneath all map content. */
 #stardust {
- position:absolute; width:66px; height:66px; transform:translate(-50%,-50%);
+ position:absolute; width:46px; height:46px; transform:translate(-50%,-50%);
  border-radius:50%; touch-action:none; -webkit-tap-highlight-color:transparent;
 }
-#stardust.sd-small{width:50px;height:50px}
-#stardust canvas{
- position:absolute;left:-18%;top:-18%;width:136%;height:136%;pointer-events:none;
- opacity:.74;animation:dust-breathe 5.7s ease-in-out infinite alternate;
-}
-#stardust canvas+canvas{animation-delay:-4s;animation-duration:4.3s}
-#stardust:hover,#stardust:focus-visible{filter:brightness(1.48) drop-shadow(0 0 6px #74edfd50)}
-@keyframes dust-breathe{from{opacity:.55;transform:rotate(-5deg) scale(.96)}to{opacity:.95;transform:rotate(6deg) scale(1.03)}}
-@media(prefers-reduced-motion:reduce){#stardust canvas{animation:none}}
+#stardust.behind-node{pointer-events:none}
 
 #starlight {
  --gold:#ffda9d;width:min(760px,94vw);height:min(820px,92vh);height:min(820px,92dvh);

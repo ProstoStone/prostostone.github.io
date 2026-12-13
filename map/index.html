@@ -791,7 +791,7 @@ header{background:#090f1d;gap:12px;padding:0 25px}
  #finder .findRow{padding-block:2px}
  #tabs{padding-block:4px}
 }
-</style><link rel="stylesheet" href="./stardust.css">
+</style><link rel="stylesheet" href="./stardust.css?v=2">
 </head>
 <body>
 <noscript>
@@ -1694,9 +1694,10 @@ function paintLabels(){
  }
  ctx.globalAlpha=1;
 }
-let placeStardust;
+let paintStardust, placeStardust;
 function draw(){
  ctx.drawImage(vignette,0,0,width,height);
+ paintStardust?.();
  project();network();paintLabels();
  placeStardust?.();
  byId('scale').textContent=Math.round(zoom*100)+'%';
@@ -1897,5 +1898,5 @@ document.fonts.load('500 20px Lora','Явление').then(invalidate);
 requestAnimationFrame(frame);
 
 </script>
-<script defer src="./stardust.js"></script>
+<script defer src="./stardust.js?v=2"></script>
 </body></html>

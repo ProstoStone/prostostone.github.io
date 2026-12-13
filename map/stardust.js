@@ -1,4 +1,4 @@
-// An unobtrusive collection of stars in the margin of the semantic map.
+// A single background star. The transparent control supplies a larger touch target.
 (() => {
 'use strict'
 const portal = document.createElement('button')
@@ -8,79 +8,58 @@ portal.setAttribute('aria-haspopup','dialog')
 portal.hidden = true
 graph.after(portal)
 
-// Two small static textures twinkle independently, even when the map is at rest.
-let salt = 913
-const random = () => (salt = (salt * 1664525 + 1013904223) >>> 0) / 4294967296
-for (let layer = 0; layer < 2; layer++) {
- const dust = document.createElement('canvas')
- portal.append(dust)
- dust.width = dust.height = 192
- const c = dust.getContext('2d')
- c.scale(2,2)
- c.translate(48,48)
- c.rotate(-.43)
- c.globalCompositeOperation = 'lighter'
- const halo = c.createRadialGradient(0,0,0,0,0,39)
- halo.addColorStop(0,'#89dfff28')
- halo.addColorStop(.58,'#7797ff0e')
- halo.addColorStop(1,'#7896ff00')
- c.fillStyle = halo
- c.scale(1,.72)
- c.fillRect(-42,-42,84,84)
- c.scale(1,1/.72)
- for(let i=0;i<136;i++){
-  const t=random()*6.283, r=random()**.69
-  const x=Math.cos(t)*r*38,y=Math.sin(t)*r*22+Math.sin(x*.14)*3
-  const size=i<5?1.27:.29+random()**2*.72
-  c.globalAlpha=(.44+random()*.56)*(1-r*.38)
-  c.fillStyle=['#7efde9','#92b7ff','#b3dcff','#eee2ff','#ffd397'][i%5]
-  c.shadowBlur=i<8?9:2
-  c.shadowColor=c.fillStyle
-  c.beginPath();c.arc(x,y,size,0,6.283);c.fill()
-  if(i<2){
-   c.fillRect(x-3.4,y-.32,6.8,.64);c.fillRect(x-.32,y-3.4,.64,6.8)
-  }
- }
-}
-
 const dialog = document.createElement('dialog')
 dialog.id = 'starlight'
 dialog.setAttribute('aria-labelledby','sd-goal')
 document.body.append(dialog)
 let enter
 
-// Never put the secret over a node or its caption. Re-evaluate only on map redraws.
+// Draw under the graph, in screen coordinates. No projected point affects the position.
 const legend = byId('legend')
-placeStardust = () => {
- const compact = width < 610 || height < 460
- const r = compact ? 25 : 33
- const top = localView ? 50 : legend.offsetTop + legend.offsetHeight
- const inset = compact ? 13 : 20
- const cx = Math.round(clamp(width*.5 - base*450, r+inset, width*.31))
- const cy = Math.round(Math.max(top+r+inset, height*.49 - base*stretch*287))
- const spaceAt = (x,y) =>
-  y+r<height-62 && !points.some(p=>Math.hypot(p.x-x,p.y-y)<r+p.radius+8) &&
-  !labels.some(b=>x+r+2>b.x && x-r-2<b.x+b.w && y+r+2>b.y && y-r-2<b.y+b.h)
- let x=cx, y=cy
- // Very narrow viewports can put the first arc just below the legend.
- if(!spaceAt(x,y)){
-  x=r+5; y=top+r+4
-  if(!spaceAt(x,y)){y=height-80-r}
- }
- const hide = !!((small.matches&&selectedPanel()) || localView || !spaceAt(x,y))
+let x=0, y=0
+paintStardust = () => {
+ const hide = localView || (small.matches && selectedPanel())
  if(portal.hidden!==hide)portal.hidden=hide
  if(hide)return
- const xy = x+'px '+y+'px'
- if(portal.dataset.xy!==xy){
+ const compact = width < 610 || height < 460
+ const belowLegend = legend.offsetTop + legend.offsetHeight
+ const nextX = Math.round(clamp(width*.089,30,100))
+ const nextY = belowLegend + Math.round(clamp(height*.062,26,54))
+ if(x!==nextX || y!==nextY){
+  x=nextX; y=nextY
   portal.style.left=x+'px'
   portal.style.top=y+'px'
-  portal.dataset.xy=xy
  }
- portal.classList.toggle('sd-small',compact)
- const label = tr('Рассмотреть скопление звёзд','Explore the star cluster')
+ const label = tr('Рассмотреть звезду','Explore the star')
  if(portal.getAttribute('aria-label')!==label)portal.setAttribute('aria-label',label)
+ const bright = portal.matches(':hover,:focus-visible')
+ ctx.save()
+ ctx.translate(x,y)
+ const s=compact?.84:1
+ ctx.scale(s,s)
+ ctx.globalCompositeOperation='lighter'
+ glow(ctx,0,0,'rgba(61,173,255,',bright?29:23,bright?.23:.12)
+ glow(ctx,0,0,'rgba(86,240,221,',11,bright?.56:.35)
+ // Four tapered rays, with fine diagonal diffraction spikes.
+ ctx.fillStyle=bright?'#a1fdf0':'#81ebeaac'
+ ctx.fill(new Path2D('M-7 -7L0 -1L7 -7L1 0L7 7L0 1L-7 7L-1 0Z'))
+ ctx.fillStyle=bright?'#ecfffd':'#aafcef'
+ ctx.fill(new Path2D('M0 -16C1 -3 1 -1 13 0C1 1 1 3 0 16C-1 3 -1 1 -13 0C-1 -1 -1 -3 0 -16Z'))
+ ctx.fillStyle='#fff'
+ ctx.beginPath();ctx.arc(0,0,2.1,0,tau);ctx.fill()
+ ctx.restore()
+}
+
+// Pass pointer input through to any foreground node, caption or connection.
+placeStardust = () => {
+ if(portal.hidden)return
+ const blocked = points.some(p=>Math.hypot(p.x-x,p.y-y)<p.radius+23)
+  || labels.some(b=>x+21>b.x && x-21<b.x+b.w && y+21>b.y && y-21<b.y+b.h)
+  || !!hit(x,y,true).edge
+ portal.classList.toggle('behind-node',blocked)
 }
 portal.addEventListener('pointerenter',()=>{if(!dragging)clearHover()})
+for(const event of ['pointerleave','focus','blur'])portal.addEventListener(event,invalidate)
 portal.addEventListener('wheel',e=>{
  e.preventDefault()
  const p=point(e)
