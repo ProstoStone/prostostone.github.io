@@ -1,0 +1,106 @@
+/* Decorative star cluster, kept clear of map controls by the projection. */
+#stardust {
+ position:absolute; width:66px; height:66px; transform:translate(-50%,-50%);
+ border-radius:50%; touch-action:none; -webkit-tap-highlight-color:transparent;
+}
+#stardust.sd-small{width:50px;height:50px}
+#stardust canvas{
+ position:absolute;left:-18%;top:-18%;width:136%;height:136%;pointer-events:none;
+ opacity:.74;animation:dust-breathe 5.7s ease-in-out infinite alternate;
+}
+#stardust canvas+canvas{animation-delay:-4s;animation-duration:4.3s}
+#stardust:hover,#stardust:focus-visible{filter:brightness(1.48) drop-shadow(0 0 6px #74edfd50)}
+@keyframes dust-breathe{from{opacity:.55;transform:rotate(-5deg) scale(.96)}to{opacity:.95;transform:rotate(6deg) scale(1.03)}}
+@media(prefers-reduced-motion:reduce){#stardust canvas{animation:none}}
+
+#starlight {
+ --gold:#ffda9d;width:min(760px,94vw);height:min(820px,92vh);height:min(820px,92dvh);
+ max-width:100vw;max-height:100dvh;border:1px solid #354660;border-radius:20px;
+ padding:0;background:radial-gradient(ellipse at 50% 49%,#11243d 0%,#091327 51%,#070d1a 90%);
+ box-shadow:0 16px 100px #000b, 0 0 70px #75ebee0a;overflow:hidden;
+}
+#starlight::backdrop{background:#020814ab;backdrop-filter:blur(6px)}
+#starlight .sd-shell{
+ position:relative;display:grid;grid-template-rows:auto auto 1fr auto;
+ height:100%;text-align:center;padding:16px 22px 22px;user-select:none
+}
+#sd-sky{position:absolute;inset:0;pointer-events:none;cursor:default}
+#starlight .sd-top,#starlight .sd-line{display:flex;align-items:center;justify-content:center;gap:10px}
+#starlight .sd-top{justify-content:space-between;margin-bottom:2px;position:relative;z-index:2;pointer-events:none}
+#starlight .sd-top .sd-line{gap:3px;pointer-events:auto}
+#starlight .sd-top svg{width:19px;height:19px}
+#sd-round{font-size:12px;letter-spacing:.15em;color:var(--mint);font-variant-numeric:tabular-nums}
+#starlight button:not(.square),#starlight select{
+ font:inherit;font-size:14px;color:var(--off);cursor:pointer;border:1px solid #31425a;
+ border-radius:11px;padding:0 16px;min-height:40px;background:#101a2be8;transition:.18s
+}
+#starlight button:not(.square):enabled:hover,#starlight select:hover{border-color:var(--mint);color:white;background:#19364a}
+#starlight button:disabled{cursor:default;opacity:1;color:#b9c9e2}
+#starlight button:focus-visible,#starlight select:focus-visible,#starlight summary:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+#starlight h2{font:500 clamp(26px,min(7.5vw,4.7vh),40px)/1.2 Lora,Georgia,serif;margin:0 0 14px;letter-spacing:-.02em}
+#starlight em{color:var(--gold);font-style:normal}
+#starlight #sd-targets button,#starlight #sd-targets select{min-width:110px;min-height:34px;font-size:13px;border-radius:26px}
+#starlight #sd-targets button:enabled{color:var(--mint);background:#78ffe711;border-color:#94ebd955}
+#starlight #sd-targets button[aria-pressed=true]{background:#194345;border-color:var(--mint)}
+#sd-targets button:before{content:'◇';margin-right:7px}
+#sd-targets button[data-found=true]:before{content:'✓'}
+#starlight option{background:#102037}
+#starlight .sd-field{position:relative;min-height:0;margin:10px 0}
+#sd-space{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border-radius:10px}
+#sd-space:active{cursor:grabbing}
+#sd-space.sd-still{cursor:pointer}
+#starlight .sd-bottom{min-height:78px}
+#sd-tip{font-size:14px;margin:4px auto 14px;line-height:1.4;color:#c5d3eb;text-wrap:balance}
+#sd-tip.sd-guide{color:var(--gold)}
+#sd-focus{font-size:13px;color:var(--mint);font-variant-numeric:tabular-nums}
+#starlight .sd-track{width:min(28vw,175px);height:4px;background:#233b53;border-radius:4px;margin-right:8px}
+#sd-bar{height:100%;width:0;background:var(--mint);box-shadow:0 0 11px #65f8db88;border-radius:inherit}
+#starlight button.sd-primary:not(.square){color:#092039;background:var(--mint);font-weight:600;padding:0 20px}
+#starlight button.sd-primary:not(.square):hover{background:#96f4ea;color:#092039}
+#sd-info{position:absolute;inset:66px 0 0;overflow:auto;background:#0d1624f9;padding:24px max(5%,(100% - 500px)/2);line-height:1.55;text-align:left;color:#c9d6e8;font-size:15px}
+#sd-info h2{color:white;font-size:27px}
+#sd-info summary{cursor:pointer;color:var(--mint)}
+#sd-info p,#sd-info details{margin-bottom:20px}
+#sd-info li{padding-bottom:6px}
+#sd-info ol{padding-left:22px}
+#sd-info .sd-line{justify-content:start;padding-bottom:12px}
+@media(max-width:550px){
+ #starlight{width:calc(100vw - 14px);height:95dvh}
+ #starlight .sd-shell{padding:9px 10px max(15px,env(safe-area-inset-bottom))}
+ #starlight .sd-top{margin-bottom:12px}
+ #sd-tip{font-size:13px;min-height:36px;margin:2px auto 9px;display:grid;align-content:center}
+ #starlight .sd-track{width:21vw;margin:0}
+ #starlight button:not(.square),#starlight select{padding:0 11px;font-size:13px}
+ #starlight .sd-line{gap:7px}
+ #starlight #sd-targets select{min-width:0;width:43%}
+ #starlight .sd-field{margin:5px 0}
+}
+@media(max-height:630px){
+ #starlight{height:97dvh}
+ #starlight .sd-shell{padding:6px 12px 9px}
+ #starlight .sd-top{margin-bottom:0}
+ #starlight h2{font-size:24px;margin:2px 0 8px}
+ #starlight .sd-field{margin:3px 0}
+ #starlight .sd-bottom{min-height:58px}
+ #sd-tip{font-size:13px;margin:1px auto 6px;min-height:0}
+ #starlight #sd-targets button,#starlight #sd-targets select{min-height:29px}
+ #starlight button:not(.square){min-height:34px}
+ #sd-info{inset:48px 0 0}
+}
+@media(max-height:530px) and (min-width:600px){
+ #starlight .sd-heading{margin-top:-35px}
+ #starlight h2{font-size:21px}
+}
+@media(max-height:410px) and (min-width:551px){
+ #starlight{width:min(770px,99vw)}
+ #starlight .sd-shell{grid-template-columns:52% 48%;grid-template-rows:40px 1fr 1fr;gap:2px}
+ #starlight .sd-top{grid-column:1/3}
+ #starlight .sd-field{grid-area:2/1/4/2}
+ #starlight .sd-heading{grid-area:2/2;align-self:end;margin:0 0 8px}
+ #starlight .sd-bottom{grid-area:3/2;align-self:start;margin:5px 0 0}
+ #starlight .sd-track{width:13vw}
+ #starlight button:not(.square),#starlight select{padding:0 8px;font-size:12px}
+ #starlight #sd-targets select{min-width:0;max-width:48%}
+ #sd-tip{min-height:36px;margin-bottom:7px}
+}
+

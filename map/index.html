@@ -791,7 +791,8 @@ header{background:#090f1d;gap:12px;padding:0 25px}
  #finder .findRow{padding-block:2px}
  #tabs{padding-block:4px}
 }
-</style></head>
+</style><link rel="stylesheet" href="./stardust.css">
+</head>
 <body>
 <noscript>
  <style>body{overflow:auto}body>header,body>main{display:none}#plain{max-width:660px;margin:8vh auto;padding:24px}#plain p{margin:15px 0;color:var(--off)}#plain a{color:var(--mint)}#plain [lang=en]{border-top:1px solid var(--line);margin-top:30px;padding-top:26px}</style>
@@ -1693,9 +1694,11 @@ function paintLabels(){
  }
  ctx.globalAlpha=1;
 }
+let placeStardust;
 function draw(){
  ctx.drawImage(vignette,0,0,width,height);
  project();network();paintLabels();
+ placeStardust?.();
  byId('scale').textContent=Math.round(zoom*100)+'%';
  byId('less').disabled=zoom<=.501;byId('more').disabled=zoom>=5.99;
  dirty=false;
@@ -1731,7 +1734,7 @@ function frame(now){
     zoom=move(from.zoom,to.zoom);pivot=from.pivot.map((v,i)=>move(v,to.pivot[i]));
     if(t===1)anim=null;
     invalidate();
- }else if(playing&&!document.hidden&&!dragging){
+ }else if(playing&&!document.hidden&&!dragging&&!byId("starlight")?.open){
     az+=Math.min(now-prevTime,60)*.000135;invalidate();
  }
  prevTime=now;
@@ -1894,4 +1897,5 @@ document.fonts.load('500 20px Lora','Явление').then(invalidate);
 requestAnimationFrame(frame);
 
 </script>
+<script defer src="./stardust.js"></script>
 </body></html>
