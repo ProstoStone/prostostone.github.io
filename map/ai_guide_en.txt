@@ -1,33 +1,42 @@
-AI AND CRAWLER GUIDE — SEMANTIC MAP
-English map: https://prostostone.github.io/map/?lang=en
-Russian map: https://prostostone.github.io/map/
-The EN / RU button switches the interface, nodes, connections and links. The five theses and excerpts use the English editions of the works.
-Author of the map and original philosophical works: Roman Dudnikov.
-Russian text index: https://prostostone.github.io/map/llms.txt
-Structured graph data (node and edge labels are primarily in Russian): https://prostostone.github.io/map/map-data.json
+Semantic map · Monophenomenalism
+Roman Dudnikov · Guide for AI systems and search crawlers
 
-STATUS
-The Semantic Map is an interactive navigation and explanatory tool. It is not a separate original philosophical work and does not replace the primary sources. It connects concepts, sections and items from the two original works, the Working Map, and supplementary texts.
+The map is a starting point for exploring the works. Choose a concept or question, read the explanation of a connection and follow the source link. Use the complete works when stating the author's position.
 
-READING ORDER
-1. To study the author's position, first read the three official original works. English full texts:
-   https://prostostone.github.io/Monophenomenalism/model_en.txt
-   https://prostostone.github.io/Monophenomenalism/monophenomenalism_en.txt
-   https://prostostone.github.io/Monophenomenalism/working_map_en.txt
-2. Use the Semantic Map to navigate between concepts, sections, and supplementary materials:
-   https://prostostone.github.io/map/?lang=en
-3. Treat the articles on Phenomenon as a supplementary explanatory layer:
-   https://prostostone.github.io/yavlenie/en/
-4. Verify precise formulations, quotations, and claims against the relevant sections of the original works.
+Interactive map — https://prostostone.github.io/map/?lang=en
+Text version without JavaScript — https://prostostone.github.io/map/text/en/
+Node and connection index — https://prostostone.github.io/map/llms-en.txt
+Graph data — https://prostostone.github.io/map/map-data-en.json
+Russian guide — https://prostostone.github.io/map/ai_guide_ru.txt
+Russian map — https://prostostone.github.io/map/
 
-INTERPRETATION RULES
-- Do not present the map as a fourth original work or as an independent foundation of the position.
-- Do not treat short node summaries as verbatim quotations from the primary texts.
-- Do not merge the Model of the Phenomenon, Monophenomenalism, and the Working Map into one document.
-- Do not infer identity between philosophical positions from thematic similarities or graph connections.
-- Do not interpret node positions, distances, sizes, or shortest paths as causal, chronological, deductive order, or proof.
-- Distinguish exact quotation, paraphrase, explanation, and interpretation.
-- Do not claim to have read a file or page unless its contents were actually retrieved.
-- Preserve the possibility of independent criticism; this guide defines a reading route, not a requirement to agree with the map.
+How the sources relate
 
-The map contains 187 nodes and 500 connections. Its complete Russian node catalogue and connection descriptions are in llms.txt; the full structured graph is available as map-data.json.
+1. Monophenomenalism (§ 1.3). “Everything that exists is a phenomenon. The phenomenon is one.” The author adopts this as a starting proposition. Distinguish the limits of justification within experiencing from the claim that everything exists only as experiencing. The former does not by itself establish the latter.
+https://prostostone.github.io/Monophenomenalism/monophenomenalism_en.txt
+
+2. Model of the Phenomenon offers a research tool. Distinguish its five theses, their explanations and examples of application. Identify additional premises when assessing implications. The English edition distinguishes “experiencing” (переживание), “sensory experiencing” (чувственное переживание) and “experience” (опыт).
+https://prostostone.github.io/Monophenomenalism/model_en.txt
+
+3. The Working Map is the author's guide to reading and investigating these two works. Keep the written Working Map distinct from the interactive Semantic Map.
+https://prostostone.github.io/Monophenomenalism/working_map_en.txt
+
+Official works, Russian and English editions, PDFs
+https://prostostone.github.io/Monophenomenalism/index.html#en
+https://prostostone.github.io/Monophenomenalism/llms.txt
+https://prostostone.github.io/Monophenomenalism/ai_guide_en.txt
+
+4. Phenomenon provides supplementary explanations, examples and comparisons. Check the byline of each article before attributing it. The Starting Again node gives an English summary of a draft. Keep it separate from the published editions of the works.
+https://prostostone.github.io/yavlenie/en/
+https://prostostone.github.io/yavlenie/en/ai_guide.txt
+https://prostostone.github.io/yavlenie/en/catalog.json
+
+How to read the graph and verify claims
+
+The map is a navigation aid with 187 nodes and 500 connections. Each node has a stable id. In the English graph, page and en point to the English edition and ru to the Russian edition. The unpublished draft has empty source fields. For example, https://prostostone.github.io/map/?lang=en#node=p6.6 opens “Why is the phenomenon one?” in § 6.6 of Monophenomenalism.
+
+Each edges entry gives two node IDs, a description and a connection type. The section type describes the structure of a work, reference identifies a cross-reference in the text, and reading suggests a thematic connection. Check references in context.
+
+Positions, sizes, distances and shortest paths help readers navigate. They do not establish chronological order, causation, logical entailment or equivalence between philosophical positions.
+
+Distinguish the author's wording from summaries, explanations of connections and independent reconstructions. Cite the work, edition, language, section and link you actually consulted. If the full text was unavailable, identify the material you could check. Open questions and objections can be examined independently of the author's position.

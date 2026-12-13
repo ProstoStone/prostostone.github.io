@@ -1,0 +1,1311 @@
+# Semantic map · Monophenomenalism
+Roman Dudnikov · English · 187 nodes · 500 connections
+Interactive map — https://prostostone.github.io/map/?lang=en
+Text version — https://prostostone.github.io/map/text/en/
+Guide to sources and interpretation — https://prostostone.github.io/map/ai_guide_en.txt
+Graph data — https://prostostone.github.io/map/map-data-en.json
+Russian index — https://prostostone.github.io/map/llms.txt
+
+## Reading the map
+Choose a node and follow the source link to check its wording. Each node ID opens a panel, for example https://prostostone.github.io/map/?lang=en#node=p6.6
+The adopted starting position and the limits of justification within experiencing have different statuses. Distinguish the author's claims from summaries, applications and interpretations. Arrows connect nodes for navigation. Distance, direction and path length do not establish causal order, chronology or proof.
+
+## Official editions
+- Monophenomenalism (starting position) — https://prostostone.github.io/Monophenomenalism/monophenomenalism_en.txt
+- Model of the Phenomenon (research tool) — https://prostostone.github.io/Monophenomenalism/model_en.txt
+- Working Map (reading guide to the two works) — https://prostostone.github.io/Monophenomenalism/working_map_en.txt
+- Full editions and PDFs — https://prostostone.github.io/Monophenomenalism/index.html#en
+- Source index — https://prostostone.github.io/Monophenomenalism/llms.txt
+
+## Supplementary texts
+- Phenomenon — https://prostostone.github.io/yavlenie/en/
+- Article guide — https://prostostone.github.io/yavlenie/en/ai_guide.txt
+- Catalogue — https://prostostone.github.io/yavlenie/en/catalog.json
+Starting Again is an article draft represented here by a summary.
+
+## Concepts, works and model topics
+- Phenomenon — We use the word “phenomenon” for what is. A distinction alone does not establish the independence of what is distinguished.
+  https://prostostone.github.io/Monophenomenalism/model_en-1.html
+- One — We can distinguish green from red, ourselves from others. In adopting the starting position, we do not assume that what we distinguish constitutes independent first principles.
+  https://prostostone.github.io/Monophenomenalism/model_en-1.html
+- Sensory experiencing — A thought, a desire, an emotion, an image, a sensation. This is how the model speaks of the immediate presence of the phenomenon.
+  https://prostostone.github.io/Monophenomenalism/model_en-1.html
+- Distinction — Green and red differ in the very way they are experienced. The boundary between them is their distinction.
+  https://prostostone.github.io/Monophenomenalism/model_en-1.html
+- Concept — In the model, a concept is a system of distinctions. Words and thoughts about these distinctions are themselves distinguishable within experiencing.
+  https://prostostone.github.io/Monophenomenalism/model_en-1.html
+- Structuring — This term describes how distinctions relate to one another in experience. The model assumes no earlier, unstructured stage of experiencing.
+  https://prostostone.github.io/Monophenomenalism/model_en-1.html
+- Experience — Experiencing itself, considered as distinguished and structured. A color, its boundary, a thought about the color, and the word itself are distinguishable in experience.
+  https://prostostone.github.io/Monophenomenalism/model_en-1.html
+- Monophenomenalism — Roman Dudnikov. Working Draft, Version 1. The paper asks what follows from the fact that any justification available to us occurs within experiencing. Adopting the unity of the phenomenon is a separate philosophical step.
+  https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-1.html
+- Model of the Phenomenon — Roman Dudnikov. Working Draft, Version 2. Five theses, definitions, and seven areas of application. Interpretations of particular questions have their own grounds.
+  https://prostostone.github.io/Monophenomenalism/model_en-1.html
+- Working Map: Model of the Phenomenon and Monophenomenalism — Version 2.0. The Working Map considers the two works together. It distinguishes the author’s formulations, explanations, examples, and conclusions that require further justification.
+  https://prostostone.github.io/Monophenomenalism/working_map_en-1.html
+- Starting Again: Monophenomenalism and the Model of the Phenomenon — Parts 1–3 retrace the path from “Where do we begin?” to the five theses. The central question is how a distinction itself constitutes a system.
+- Being — In what sense do we speak of the external world, time, space, and causality?
+  https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- Consciousness — Must we presuppose an observer to speak of experiencing? This section explores the “I,” other minds, and the ownership of experience.
+  https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- God — How do we distinguish the soul, death, prayer, miracles, and liberation? This section brings together the author’s interpretations of these concepts.
+  https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- Freedom — How do choice, the subject, purpose, and responsibility relate to one another? The status of cause and effect is considered separately.
+  https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- Meaning — What gives direction toward an outcome? From the meaning of life, this section turns to value, morality, suffering, love, and art.
+  https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- Cognition — Which distinctions are involved in testing claims? The questions range from truth and error to proof, language, and science.
+  https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- The other — How do we distinguish society, culture, power, history, learning, creativity, and artificial intelligence in experience?
+  https://prostostone.github.io/Monophenomenalism/model_en-3.html
+
+## Node index (187)
+- [y] Phenomenon — Concept
+  We use the word “phenomenon” for what is. A distinction alone does not establish the independence of what is distinguished.
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+- [one] One — Concept
+  We can distinguish green from red, ourselves from others. In adopting the starting position, we do not assume that what we distinguish constitutes independent first principles.
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+- [feel] Sensory experiencing — Concept
+  A thought, a desire, an emotion, an image, a sensation. This is how the model speaks of the immediate presence of the phenomenon.
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+- [dif] Distinction — Concept
+  Green and red differ in the very way they are experienced. The boundary between them is their distinction.
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+- [idea] Concept — Concept
+  In the model, a concept is a system of distinctions. Words and thoughts about these distinctions are themselves distinguishable within experiencing.
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+- [form] Structuring — Concept
+  This term describes how distinctions relate to one another in experience. The model assumes no earlier, unstructured stage of experiencing.
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+- [exp] Experience — Concept
+  Experiencing itself, considered as distinguished and structured. A color, its boundary, a thought about the color, and the word itself are distinguishable in experience.
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+- [position] Monophenomenalism — Original work
+  Roman Dudnikov. Working Draft, Version 1. The paper asks what follows from the fact that any justification available to us occurs within experiencing. Adopting the unity of the phenomenon is a separate philosophical step.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-1.html
+- [model] Model of the Phenomenon — Original work
+  Roman Dudnikov. Working Draft, Version 2. Five theses, definitions, and seven areas of application. Interpretations of particular questions have their own grounds.
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+- [guide] Working Map: Model of the Phenomenon and Monophenomenalism — Reading guide
+  Version 2.0. The Working Map considers the two works together. It distinguishes the author’s formulations, explanations, examples, and conclusions that require further justification.
+  RU: https://prostostone.github.io/Monophenomenalism/working_map-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/working_map_en-1.html
+- [new] Starting Again: Monophenomenalism and the Model of the Phenomenon — Article draft · English summary
+  Parts 1–3 retrace the path from “Where do we begin?” to the five theses. The central question is how a distinction itself constitutes a system.
+- [1] Being — Model of the Phenomenon · § 1
+  In what sense do we speak of the external world, time, space, and causality?
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [2] Consciousness — Model of the Phenomenon · § 2
+  Must we presuppose an observer to speak of experiencing? This section explores the “I,” other minds, and the ownership of experience.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [3] God — Model of the Phenomenon · § 3
+  How do we distinguish the soul, death, prayer, miracles, and liberation? This section brings together the author’s interpretations of these concepts.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [4] Freedom — Model of the Phenomenon · § 4
+  How do choice, the subject, purpose, and responsibility relate to one another? The status of cause and effect is considered separately.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [5] Meaning — Model of the Phenomenon · § 5
+  What gives direction toward an outcome? From the meaning of life, this section turns to value, morality, suffering, love, and art.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [6] Cognition — Model of the Phenomenon · § 6
+  Which distinctions are involved in testing claims? The questions range from truth and error to proof, language, and science.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [7] The other — Model of the Phenomenon · § 7
+  How do we distinguish society, culture, power, history, learning, creativity, and artificial intelligence in experience?
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [start] Monophenomenalism in plain language — Introduction
+  One phenomenon, many differences: how Model of the Phenomenon works and why it changes familiar questions.
+  RU: https://prostostone.github.io/yavlenie/start/
+  EN: https://prostostone.github.io/yavlenie/en/start/
+- [abs] Absolute freedom — Essay
+  A freedom you don't have to choose, acquire, or even acknowledge: what remains when no one needs to be unfree.
+  RU: https://prostostone.github.io/yavlenie/freedom/
+  EN: https://prostostone.github.io/yavlenie/en/freedom/
+- [niet] After the Übermensch — Essay
+  Why existence needs no ultimate affirmation: monophenomenalism in dialogue with Nietzsche.
+  RU: https://prostostone.github.io/yavlenie/after-ubermensch/
+  EN: https://prostostone.github.io/yavlenie/en/after-ubermensch/
+- [nih] Nihilism without a verdict — Essay
+  Why the absence of ultimate meaning does not mean that existence lacks something.
+  RU: https://prostostone.github.io/yavlenie/nihilism-without-verdict/
+  EN: https://prostostone.github.io/yavlenie/en/nihilism-without-verdict/
+- [weight] Weightlessness — Essay
+  When meaning, freedom, and the self no longer have to be held on to: a philosophical essay on the phenomenon without ultimate justification.
+  RU: https://prostostone.github.io/yavlenie/weightlessness/
+  EN: https://prostostone.github.io/yavlenie/en/weightlessness/
+- [err] There are no mistakes — Essay
+  Where does “wrong” come from if the phenomenon itself has no standard it must meet?
+  RU: https://prostostone.github.io/yavlenie/mistakes/
+  EN: https://prostostone.github.io/yavlenie/en/mistakes/
+- [fear] There is nothing to fear — Essay
+  Why fear can have real reasons, yet the phenomenon faces no ultimate threat it must overcome.
+  RU: https://prostostone.github.io/yavlenie/fear/
+  EN: https://prostostone.github.io/yavlenie/en/fear/
+- [pain] Pain doesn't become imaginary — Essay
+  Why calling pain a “concept” doesn't make the pain disappear—and why making distinctions doesn't turn the world into an illusion.
+  RU: https://prostostone.github.io/yavlenie/bol-ne-vydumka/
+  EN: https://prostostone.github.io/yavlenie/en/bol-ne-vydumka/
+- [word] Phenomenon: what do we mean by the word? — Explanation
+  An explanation of how the term is used in monophenomenalism.
+  RU: https://prostostone.github.io/yavlenie/yavlenie-chto-znachit-eto-slovo/
+  EN: https://prostostone.github.io/yavlenie/en/yavlenie-chto-znachit-eto-slovo/
+- [same] One doesn't mean the same — Essay
+  Why one phenomenon doesn't turn people, feelings, and things into identical copies.
+  RU: https://prostostone.github.io/yavlenie/odno-ne-znachit-odinakovo/
+  EN: https://prostostone.github.io/yavlenie/en/odno-ne-znachit-odinakovo/
+- [gradient] How a gradient becomes a picture — Illustration
+  A field of color, contrast, and one picture: a visual introduction to distinctions.
+  RU: https://prostostone.github.io/yavlenie/gradient/
+  EN: https://prostostone.github.io/yavlenie/en/gradient/
+- [gloss] A glossary of Model of the Phenomenon — Reference
+  Clear explanations of key terms, with examples, distinctions in meaning, and the limits of philosophical conclusions.
+  RU: https://prostostone.github.io/yavlenie/glossary/
+  EN: https://prostostone.github.io/yavlenie/en/glossary/
+- [people] I, world, others: the problem that never was — Personal essay
+  Hume, Kant, other minds, and monophenomenalism: how a distinction comes to be treated as an independent foundation.
+  RU: https://prostostone.github.io/yavlenie/ya-mir-drugie/
+  EN: https://prostostone.github.io/yavlenie/en/ya-mir-drugie/
+- [adv] Advaita Vedānta and monophenomenalism: two starting points — Comparative essay
+  Nonduality, Ātman, consciousness, distinction, and freedom: what each philosophy claims and where their boundaries lie.
+  RU: https://prostostone.github.io/yavlenie/advaita-monophenomenalism/
+  EN: https://prostostone.github.io/yavlenie/en/advaita-monophenomenalism/
+- [bud] Buddhism and Monophenomenalism: A Comparative Study — Study
+  Not-self, emptiness, consciousness, and liberation: an independent account of Buddhist philosophy and a comparison with the Model of the Phenomenon.
+  RU: https://prostostone.github.io/yavlenie/buddhism-monophenomenalism/
+  EN: https://prostostone.github.io/yavlenie/en/buddhism-monophenomenalism/
+- [zen] Zen and monophenomenalism: a study and philosophical comparison — Study
+  Awakening, no-thought, koans, and practice: Zen on its own terms and in comparison with the Model of the Phenomenon.
+  RU: https://prostostone.github.io/yavlenie/zen-monophenomenalism/
+  EN: https://prostostone.github.io/yavlenie/en/zen-monophenomenalism/
+- [self] The “I” does not need to be eliminated — Essay
+  Why accepting monophenomenalism requires neither changing the everyday “I” nor eliminating or deliberately preserving it.
+  RU: https://prostostone.github.io/yavlenie/ya-ne-nuzhno-ustranyat/
+  EN: https://prostostone.github.io/yavlenie/en/ya-ne-nuzhno-ustranyat/
+- [dao] Daoism and monophenomenalism: a study and philosophical comparison — Study
+  The Way, naturalness, non-action, and freedom: an independent study of Daoist thought followed by its consideration through monophenomenalism.
+  RU: https://prostostone.github.io/yavlenie/daoism-monophenomenalism/
+  EN: https://prostostone.github.io/yavlenie/en/daoism-monophenomenalism/
+- [bounds] Monophenomenalism: distinctions from monism, idealism, phenomenalism, solipsism, and nondual teachings — Study
+  Why an independent philosophical position cannot be defined by importing the premises of theories that resemble it.
+  RU: https://prostostone.github.io/yavlenie/monophenomenalism-boundaries/
+  EN: https://prostostone.github.io/yavlenie/en/monophenomenalism-boundaries/
+- [1.1] The phenomenon is closed and contains only itself — Model of the Phenomenon · § 1.1
+  The external and that upon which the phenomenon might depend are concepts within the phenomenon, not its properties. The external is not introduced as an entity: if it existed, it would be the phenomenon.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.1.1] The external world is not an entity — Model of the Phenomenon · § 1.1.1
+  Within the model, the external world exists as a concept within the phenomenon. Its "externality" is not a property, but a consistency among concepts.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.1.2] Matter in experience exists only as sensory experiencing — Model of the Phenomenon · § 1.1.2
+  All the properties of matter that define it as matter are derived from sensory experiencing: hardness, weight, resistance, and other characteristics. The phenomenon has no properties (1.1.9); therefore, "properties of matter" are also concepts.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.1.3] Objective reality is a concept — Model of the Phenomenon · § 1.1.3
+  The concept of "objective" is defined through the concept of an object—a concept within the phenomenon. Both concepts arise as concepts (Thesis 3).
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.1.4] Reality and illusion exist only in relation to each other — Model of the Phenomenon · § 1.1.4
+  To divide the one phenomenon into reality and illusion, their concepts must be formed. The composition of a concept determines how one is named in relation to the other.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.1.5] The "I" and the "world" are not two — Model of the Phenomenon · § 1.1.5
+  The "I" and the "world" are usually conceived of as two separate things.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.1.6] We exist as the phenomenon — Model of the Phenomenon · § 1.1.6
+  "We" means each of us. Within the model, "we" is a concept, just as the "I" is (2.2.1). "We" and the phenomenon are one.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.1.7] The phenomenon has no limits — Model of the Phenomenon · § 1.1.7
+  The limit of the phenomenon, and anything "beyond it," is always a concept beyond a concept.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.1.7.1] The thing-in-itself is a concept beyond a concept — Model of the Phenomenon · § 1.1.7.1
+  Within the model, the Kantian thing-in-itself is reconstructed as a concept beyond a concept. "Beyond phenomena" is a concept, and the "thing-in-itself" is a concept about what lies beyond them. Both are within the phenomenon (1.1.7).
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.1.7.2] The limits of language are not the limits of the phenomenon — Model of the Phenomenon · § 1.1.7.2
+  To summarize Wittgenstein's position briefly: whereof one cannot speak, thereof one must be silent. Within the model, limits, language, and silence are concepts within the phenomenon.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.1.7.3] Nonbeing is the concept opposite to being — Model of the Phenomenon · § 1.1.7.3
+  For Parmenides, nonbeing does not exist because it cannot be thought. Nonbeing cannot be experienced; within the phenomenon, there is only experiencing. In the model, nonbeing is a concept that arises as the opposite of the concept of "being."
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.1.7.4] Nothingness is not experienced — Model of the Phenomenon · § 1.1.7.4
+  For Heidegger, nothingness does not exist, yet operates as absence. In the model, everything is given through experiencing. Nothingness is not experienced directly. But the concept of nothingness structures the phenomenon so that there is an experience of nothingness. This experience is the phenomenon, not nothingness. Nothingness is a concept within the phenomenon.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.1.7.5] There is no one for emptiness to liberate and nothing for it to liberate them from — Model of the Phenomenon · § 1.1.7.5
+  In Buddhism, emptiness stands behind forms, but emptiness itself is empty. "Emptiness" is a concept, and "the emptiness of emptiness" is a concept about a concept. Both are within the phenomenon.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.1.8] The phenomenon has neither a single beginning nor multiple beginnings — Model of the Phenomenon · § 1.1.8
+  Monism asserts one beginning, dualism two, and pluralism many. Within the phenomenon, there are no beginnings. Within the phenomenon, there is only the phenomenon itself.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.1.9] The model introduces no properties of the phenomenon — Model of the Phenomenon · § 1.1.9
+  A property is a concept that structures the phenomenon. The model does not attribute properties to the phenomenon outside distinctions. Closure (1.1), non-sequentiality (1.2), and the absence of limits (1.1.7) are concepts, not properties of the phenomenon. The statement "the model introduces no properties" is itself also a concept.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.1.10] "Everything is one phenomenon" is a given — Model of the Phenomenon · § 1.1.10
+  The thesis "Everything is one phenomenon" may be read as a claim about the world: "the world is one." But it is not a claim about the world.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.1.11] The Model of the Phenomenon is a concept, not truth itself — Model of the Phenomenon · § 1.1.11
+  The model does not explain what the phenomenon is in its true state. It describes how what is arises in experience. It is neither a cause nor a foundation. It is a concept that follows from what is, as a way of structuring concepts.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.2] The phenomenon is not sequential — Model of the Phenomenon · § 1.2
+  Within the model, the phenomenon is divided conceptually into experiencing, distinction, concept, and experience. This conceptual division structures the phenomenon into experience; it does not divide the phenomenon into levels, stages, or phases.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.2.1] Cause and effect involve no necessity — Model of the Phenomenon · § 1.2.1
+  The concept of cause and effect arises when the phenomenon is structured. It explains why the phenomenon is as it is by introducing the concept of necessity. The division into "was" and "became" occurs within the concepts that structure experience. A cause does not create an effect. Instances of experiencing are distinguished through concepts so that cause and effect appear in experience.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.2.2] The conditioning of the phenomenon is not identical to determinism — Model of the Phenomenon · § 1.2.2
+  Within the phenomenon, concepts structure experience without a process. Conditioning is not a relation between two things, but a structure of experiencings within concepts.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.2.3] No order is prescribed — Model of the Phenomenon · § 1.2.3
+  Experiencings and their structure are within the phenomenon, regardless of which concepts structure them and what experience results.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.2.4] Change is not a transition — Model of the Phenomenon · § 1.2.4
+  Change is not a temporal transition, but a difference (1.2). The experience of changes is an experience of difference, not of a transition between states.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.2.5] Modality is not a property of the phenomenon — Model of the Phenomenon · § 1.2.5
+  Possibility, necessity, and actuality presuppose properties of being. Being is a concept (1.1.9).
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.2.6] There is no first concept — Model of the Phenomenon · § 1.2.6
+  A concept is a system of distinctions. Each distinction within it is itself a system. There is no level at which distinctions come to an end. Therefore, the question "Where does the first concept come from?" presupposes a beginning. A concept does not begin; it exists as a system through systems.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.2.7] The phenomenon is not a fractal — Model of the Phenomenon · § 1.2.7
+  A fractal is a structure. A structure is a concept (1.2.6). The phenomenon has no properties (1.1.9); therefore, "being a fractal" is not a property of the phenomenon either.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.2.8] Experience is a relation among concepts — Model of the Phenomenon · § 1.2.8
+  Concepts do not attract or compete with one another. They differ in the composition of their distinctions. Some compositions are consistent; others are not. Composition both distinguishes one concept from another and determines how a concept exists together with another. This is neither a process nor a cause. It is a distinction.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.3] The phenomenon has neither a beginning nor an end — Model of the Phenomenon · § 1.3
+  Within the phenomenon, beginning, end, and phases are concepts. The phenomenon exists in undivided fullness.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.3.1] Infinity cannot be distinguished without finitude — Model of the Phenomenon · § 1.3.1
+  The reasons for the phenomenon's existence and for its being one way rather than another are concepts within the phenomenon (1.2.1). The concept of infinity may or may not exist. Concepts do not create causes for the phenomenon: they structure it into experience, but do not condition what is.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.3.2] Beginning and end are a single concept distinguished by direction — Model of the Phenomenon · § 1.3.2
+  Within the phenomenon, beginning and end are a single concept of a boundary, distinguished by direction. Direction is a concept (1.4.1). "Beginning" and "end" are not two things, but one thing divided by direction.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.4] Time and space structure the experience of movement — Model of the Phenomenon · § 1.4
+  Movement is the experiencing of change. The concepts of time and space structure this experiencing. Change is structured by the concept of time, and boundaries by the concept of space; therefore, the two belong together.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.4.1] Time is not a flash, an extension, or a background — Model of the Phenomenon · § 1.4.1
+  The very thought of "what was," "what is," and "what will be" is the phenomenon.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.4.2] Now is the boundary between the concepts of before and after — Model of the Phenomenon · § 1.4.2
+  In the experience of movement, "now" is the boundary between the concepts of past and future. It is neither a moment nor an extension; it is neither lasting nor instantaneous.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.4.3] Space is the distinction among concepts — Model of the Phenomenon · § 1.4.3
+  Space is not required for experiencing.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [1.4.4] "Here" and "there" are not places — Model of the Phenomenon · § 1.4.4
+  A place is a concept. "Here" and "there" are distinctions within it. They arise together: there is no "here" without "there," and no "there" without "here." They are one concept of a boundary, distinguished by direction (1.3.2).
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [2.1] The phenomenon exists without observation — Model of the Phenomenon · § 2.1
+  Within the model, the phenomenon does not need an observer in order to be. Experiencing exists by virtue of its appearing, not because someone experiences it.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [2.1.1] Perception does not refer to an external source (1.1.1) — Model of the Phenomenon · § 2.1.1
+  The external is not introduced as a separate entity: there is a distinction within the phenomenon. Perception is not a bridge between an observer and that which is perceived. Perception is the phenomenon distinguished as perception.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [2.1.2] Consciousness does not become aware of the phenomenon; it is its distinction — Model of the Phenomenon · § 2.1.2
+  It follows from the model that consciousness is a distinction, not an entity. There is no one who is conscious. "Who" is a concept. Consciousness belongs to no one. There is no "mine" and "another's." There is the phenomenon distinguished as "mine" and "another's." The observer is not separate from the observed; they are one distinction. The witness is also a concept. All of this is one: there is no one without the other.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [2.1.3] Consciousness has no time — Model of the Phenomenon · § 2.1.3
+  Consciousness has no states. A state is a concept (1.2). Waking, sleep, and dreaming are not states, but distinctions. Consciousness neither begins nor ends (1.3). Discontinuity and continuity are concepts. Consciousness does not change. Change is a distinction. "Loss of consciousness" is a concept of absence (1.1.7.4). It is not an experiencing of absence, but an experience of absence.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [2.1.4] Consciousness has no content — Model of the Phenomenon · § 2.1.4
+  Consciousness is not a vessel, a screen, or a light. It is a distinction. Consciousness and content are one, distinguished. There is no pure consciousness. Purity is a concept. Consciousness is always distinguished. There is no unconscious. Everything is experiencing (Thesis 2). What is called the unconscious is experience not distinguished as "conscious." But it is experience.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [2.1.5] Consciousness has no location — Model of the Phenomenon · § 2.1.5
+  A place is a concept (1.4.4). Consciousness is not in the body or in the brain. The body and brain are distinctions. Consciousness is not in space (1.4.3).
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [2.1.6] "I am conscious" is neither true nor false — Model of the Phenomenon · § 2.1.6
+  "I am conscious" is a distinction that structures experience. The question "What is consciousness?" is dissolved. Consciousness is not a "what." It is a distinction.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [2.1.7] The brain is a concept of the center of the nervous system — Model of the Phenomenon · § 2.1.7
+  The brain is usually understood as the organ in which consciousness and subjective experiencings arise.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [2.2] The phenomenon is not divided into object and subject — Model of the Phenomenon · § 2.2
+  These are not two things, but one, distinguished. The distinction between subject and object is a concept.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [2.2.1] The "I" is a distinction, not that which distinguishes — Model of the Phenomenon · § 2.2.1
+  The "I" is a distinction through which experience exists as a boundary between internal and external, one's own and another's. The "I" is not an entity, but a concept of the center of experience. The subject is the same concept distinguished as a bearer (2.2). Experience has no owner (2.2.4). The "I" exists as a distinction within the phenomenon.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [2.2.2] Other minds are distinctions within one phenomenon — Model of the Phenomenon · § 2.2.2
+  Others are not separate phenomena. They are distinctions within one phenomenon. This does not mean that others are not what they are distinguished as. They are exactly what they are.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [2.2.3] Nonduality follows from the model; it is not postulated — Model of the Phenomenon · § 2.2.3
+  If there is no external and internal, there are not two. This is not an assertion of unity, but an indication that there is nothing by which to divide (1.1.5).
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [2.2.4] Experience has no owner — Model of the Phenomenon · § 2.2.4
+  If the subject is not an entity, experience belongs to no one. There is no "my" experience. Privacy is a concept. The division into private and public is a distinction, not a property.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [2.2.5] Solipsism, other minds, and the hard problem of consciousness are dissolved together — Model of the Phenomenon · § 2.2.5
+  Solipsism, the problem of other minds, and the hard problem of consciousness presuppose a subject. Without a subject, all three lose their foundation. They are not solved, but dissolved.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [2.2.6] Qualia are experiencing as distinguished — Model of the Phenomenon · § 2.2.6
+  Qualia are usually understood as the qualitative character of an experience: "what it is like" to see red, feel pain, or hear a sound.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [3.1] The soul is a concept of what is ensouled — Model of the Phenomenon · § 3.1
+  The soul is usually understood as an immaterial entity, the bearer of life. Within the Model of the Phenomenon, the soul is a concept that structures experience as "having an interior," "connected with the body but not identical to it," and "continuing." It is a system of distinctions through which experience is structured as "ensouled."
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [3.2] Death is not the end of the phenomenon — Model of the Phenomenon · § 3.2
+  Death is usually understood as the cessation of life, the end of existence. Within the Model of the Phenomenon, death is a concept that structures experience as "an end" or "a loss." Beginning and end are one concept of a boundary, distinguished by direction (1.3.2).
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [3.3] Immortality is neither duration nor completion — Model of the Phenomenon · § 3.3
+  Immortality is usually understood as the continuation of existence in another form after life ceases, or as life without end. Within the Model of the Phenomenon, immortality is a concept that structures experience as "continuing without completion." Finitude and infinity are concepts within the phenomenon (1.3.1). Immortality does not last. Duration is a concept of time (1.4.1). Immortality is a distinction between "finite" and "infinite," not a property of the phenomenon.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [3.4] Religion is a concept of connection with something higher — Model of the Phenomenon · § 3.4
+  Religion is usually understood as a connection between a person and the higher, a system of beliefs, practices, and community oriented toward the sacred.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [3.5] Prayer is a concept of addressing the higher — Model of the Phenomenon · § 3.5
+  Prayer is usually understood as an address to higher powers, a form of communication, gratitude, or worship. Within the Model of the Phenomenon, prayer is a concept that structures experience as "address" and "response." Address and response are distinctions of the phenomenon experienced in experience.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [3.6] A miracle is the concept of a disruption in order with a desired outcome — Model of the Phenomenon · § 3.6
+  A miracle is usually understood as an event that violates the natural order of things. Within the model, a miracle is a concept through which experience exists as a disruption in order. Order is a concept (1.2.3). Disruption is a distinction. A law is a concept of order (1.2.3). An outcome is a distinction of direction (4.2.1). The preferred is a distinction structured by the concept of value (5.2). A miracle does not violate a law; it structures experience as a disruption in order with a desired outcome.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [3.7] Karma is the distinction between "action" and "consequence" — Model of the Phenomenon · § 3.7
+  Karma is usually understood as a law of cause and effect connecting actions with their consequences. Within the Model of the Phenomenon, cause and effect are concepts (1.2.1). Karma is a way in which experience is structured as an effect of causes. The agent is a concept. Time is a concept. Karma structures experience as "consequence," without presupposing either an agent or time as entities.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [3.8] Reincarnation is a concept of transition between birth and death — Model of the Phenomenon · § 3.8
+  Reincarnation is usually understood as rebirth, the continuation of existence in a new body after death. Within the Model of the Phenomenon, death and birth are one concept of a boundary, distinguished by direction (1.3.2). Reincarnation is the concept of a "transition" between them. The one who is reborn is a concept. Reincarnation is the distinction between "birth" and "death" as one boundary. There is no one who transitions.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [3.9] Liberation is a concept of exiting obstructive concepts — Model of the Phenomenon · § 3.9
+  Liberation is usually understood as exiting the cycle of rebirths, ending suffering, merging with the higher, or attaining an ultimate goal. Within the model, there is no liberation without an obstacle and no obstacle without liberation. They are one concept of a boundary, distinguished by direction (1.3.2). Any limit of the phenomenon is a concept within the phenomenon (1.1.7); therefore, "exiting" is a distinction within the phenomenon, not an exit from it. The one who is liberated is a concept. Liberation and obstacle are one concept of a boundary. There is no one who exits, and nothing from which to exit.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [4.1] The phenomenon has no free will — Model of the Phenomenon · § 4.1
+  Freedom exists as a distinction of experiencing opposed to dependence. It always depends on that to which it is opposed.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [4.1.1] Choice is determined by concepts — Model of the Phenomenon · § 4.1.1
+  Choice and its causes are determined by the concepts of freedom, causality (1.2.1), and possibility (1.2.5). The possible is a concept. Choice exists as a distinction within the phenomenon. Choice is not a separate phenomenon, but a distinction within the phenomenon.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [4.1.2] Will is determined by the boundary of the subject — Model of the Phenomenon · § 4.1.2
+  Will is a concept attributed to the subject, which exists only as a concept within the phenomenon. Will is experienced through the combination of concepts that define it.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [4.1.3] Motivation is the direction of change — Model of the Phenomenon · § 4.1.3
+  Motivation is usually understood as the cause of an action. Within the model, cause and purpose are one, distinguished by direction (1.3.2). Motivation exists as a distinction of the direction of change. Motivation is not the cause of action. Motivation and action exist through one distinction—the distinction of change.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [4.2] The phenomenon has neither cause nor effect — Model of the Phenomenon · § 4.2
+  Cause and effect are concepts that structure the phenomenon into experience (1.2.1). The phenomenon has no cause for being one way or another; it is what it is.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [4.2.1] Purpose is the direction of cause and effect — Model of the Phenomenon · § 4.2.1
+  Purpose is a distinction of direction structured by the concepts of cause and effect (1.2.1). Cause and purpose are one concept, distinguished by direction (1.3.2).
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [4.2.2] Action without an agent — Model of the Phenomenon · § 4.2.2
+  Everything is one phenomenon. Action and agent are distinctions of one phenomenon (2.2.1).
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [4.2.3] Responsibility is the division of the phenomenon into parts — Model of the Phenomenon · § 4.2.3
+  In describing the phenomenon, the model does not abolish the concepts that structure it. It does not say that the world is other than it is experienced to be. The phenomenon is exactly what it is experienced as.
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+- [5.1] The meaning of life is a concept of direction toward an outcome — Model of the Phenomenon · § 5.1
+  The question of the meaning of life is a distinction structured by the concepts of distinguishing the world, oneself, and one's life.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [5.2] Value is a relation to preference — Model of the Phenomenon · § 5.2
+  Value is a distinction through which concepts exist in relation to the concept of preference. Just as number is a relation to quantity (6.9), value is a relation to preference. Value always refers to something else: the value of something in relation to something. Absolute value cannot be distinguished. Value is not a property of the phenomenon (1.1.9), but a concept that structures experience.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [5.3] Good and evil are one concept of a boundary — Model of the Phenomenon · § 5.3
+  Good is a concept of direction toward what is preferred. Evil is a concept of direction away from what is preferred. Good and evil are a single concept of a boundary, distinguished by direction (1.3.2), just as truth and falsehood (6.2), and error and truth (6.3).
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [5.4] Justice is a concept of correspondence between an act and retribution — Model of the Phenomenon · § 5.4
+  Justice is a concept of correspondence between concepts: an act and retribution, effort and outcome. Correspondence is the consistency of concepts in relation to one another (1.2.8). Justice and injustice are one concept of a boundary (1.3.2). There is no one who judges (2.2.1).
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [5.5] Conscience is correspondence between an act and a norm — Model of the Phenomenon · § 5.5
+  Conscience is a concept of correspondence between an act and a norm. Just as justice is correspondence between an act and retribution (5.4), conscience is the same correspondence related to a norm. A norm is a concept that represents the average across a set of concepts.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [5.6] Suffering is inconsistency among concepts — Model of the Phenomenon · § 5.6
+  Suffering is inconsistency among concepts: some concepts (what is) are inconsistent with others (what ought to be).
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [5.7] Love is distinguishing the other as oneself — Model of the Phenomenon · § 5.7
+  Love is an experiencing structured by the concepts of the other (7) and of the boundary (1.3.2). The "I" and the "other" are one concept of a boundary, distinguished by direction. Love is a distinction in which this boundary is distinguished as non-dividing: the other is not experienced as opposed, alien, or foreign, but as one's own.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [5.8] Beauty is the distinction through which consistency is experienced — Model of the Phenomenon · § 5.8
+  Beauty is a distinction through which consistency among concepts (1.2.8) is experienced. Consistency appears as order. Beauty is the distinction through which consistency is experienced as order.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [5.9] Art structures the phenomenon in a medium — Model of the Phenomenon · § 5.9
+  Art is the consistency of concepts through a medium. The medium is an image, sound, or text. Art structures experience as the experiencing of consistency (5.8).
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [6.1] Truth has no criterion outside concepts — Model of the Phenomenon · § 6.1
+  Truth, understood as reliable knowledge that reflects reality, is a concept. It can be related only to concepts: every concept is a distinction of experiencing that exists as structured experience. Within the phenomenon, there is no correct or incorrect experiencing, concept, or experience. Criteria of correctness, knowledge, and truth exist through other concepts.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [6.2] Truth and falsehood exist only in relation to each other — Model of the Phenomenon · § 6.2
+  Truth and falsehood are two concepts of correspondence with other concepts, through which they exist. But "that which is" is also a concept within the phenomenon. Correspondence is a concept. Truth and falsehood exist only in relation to each other (1.1.4). There is no truth without falsehood and no falsehood without truth. They are one concept of a boundary, distinguished by direction (1.3.2). Nor is there anyone who lies: falsehood is a distinction within the phenomenon, not an action performed by a subject (2.2.1).
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [6.3] There is no one who can be mistaken — Model of the Phenomenon · § 6.3
+  The phenomenon is one, and within it there is neither truth nor error outside concepts. Within the phenomenon, there are instances of experiencing distinguished as being mistaken and as emerging from error. They have direction only through other concepts in experience, but the phenomenon itself is neither one thing nor another and has no properties (1.1.9).
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [6.4] Error is inconsistency among concepts — Model of the Phenomenon · § 6.4
+  Error is not a property of the phenomenon (1.1.9), but a concept: one concept is inconsistent with others. For example, the concept of a purpose may be inconsistent with the concept of an outcome.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [6.5] Proof is a structure of consistency among concepts — Model of the Phenomenon · § 6.5
+  Proof is neither a process nor a confirmation. It is a way in which some concepts are given in relation to others in experience. Consistency is not a property of concepts, but a distinction that structures experience. Proof exists as this structure, not as confirmation of something outside concepts (1.2.8).
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [6.6] Logic is a system of distinctions — Model of the Phenomenon · § 6.6
+  Logic is a system of distinctions through which some concepts exist in relation to others. Logic exists through the concepts of identity, difference, and contradiction, each of which is itself a system of distinctions (1.2.6).
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [6.7] Knowledge is not the verification of reliability — Model of the Phenomenon · § 6.7
+  Knowledge exists as a concept within the phenomenon. Sensory experiencing is sometimes taken to be knowledge—as an immediate experiencing of experience. But experience is the phenomenon structured by concepts. There is no immediate experiencing without distinction. Every instance of experiencing is distinguished. A distinction within experiencing is a concept. Experiencing does not precede concepts, just as there is no first concept (1.2.6). Experience is the same phenomenon distinguished as structured by concepts. Therefore, experiencing is not the verification of reliability. Verification is a concept. There is no "pure" experiencing.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [6.8] Language is a system that structures the phenomenon — Model of the Phenomenon · § 6.8
+  Language is a system of concepts that structures the phenomenon into experience. Words are distinctions. A word is a distinction within the phenomenon, like a color within light. Language exists through the concepts that form it (1.2.6).
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [6.9] Number is a distinction — Model of the Phenomenon · § 6.9
+  Number is a distinction through which concepts exist in relation to quantity. Number exists through the concepts of identity and difference (1.2.6).
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [6.10] Science is the conceptualization of the phenomenon — Model of the Phenomenon · § 6.10
+  Science is a conceptual system with a high degree of consistency. Everything science works with exists in sensory experiencing. Science often adopts concepts of the external and of entities through the concepts of causality, regularity, repeatability, and others. Yet all concepts exist in sensory experiencing. The relations between distinctions within the phenomenon are concepts that structure one thing through another.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [6.11] A theory is a concept made up of concepts — Model of the Phenomenon · § 6.11
+  A theory is a concept composed of other concepts, describing how they are structured in experience and how they relate to one another (1.2.8). A theory exists through the concepts that form it (1.2.6).
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [6.12] Understanding is correspondence among concepts — Model of the Phenomenon · § 6.12
+  Understanding is correspondence between the concept of a theory and the concept of experience. Just as Model of the Phenomenon is an understanding of the phenomenon—a concept of the structure of the phenomenon through concepts—concepts correspond to experience, and experience exists as their combination (1.2.8). A consistent combination of concepts is understanding.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [7.1] Development develops nothing — Model of the Phenomenon · § 7.1
+  Within the model, development is a direction within the concept of change (1.2.4), from "was" to "became," defined through the concept of purpose (4.2.1). Development exists as a distinction of direction.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [7.2] Progress is a concept of measurement — Model of the Phenomenon · § 7.2
+  Progress is usually understood as movement toward something better. It presupposes value and direction.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [7.3] Novelty exists through the concept of change — Model of the Phenomenon · § 7.3
+  Within the phenomenon, there is neither new nor old. All of this exists through the concepts that structure it. Novelty exists through the distinction of experiencings in experience. Novelty does not require a past. Novelty is not "new in comparison with the old." Novelty exists as a distinction. There are no new concepts within the phenomenon, just as there is no first concept and no subsequent one. Everything exists as one phenomenon.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [7.4] Culture has no bearer — Model of the Phenomenon · § 7.4
+  Culture is usually understood as shared meanings, practices, and traditions. It presupposes a collective and transmission.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [7.5] Society is a concept made up of concepts — Model of the Phenomenon · § 7.5
+  Society is usually understood as a unified mass composed of many subjects whose properties are defined through their concepts.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [7.6] Power belongs to no one — Model of the Phenomenon · § 7.6
+  Power is usually understood as control over something or someone.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [7.7] AI does not exist outside experiencing — Model of the Phenomenon · § 7.7
+  AI is usually understood as a system possessing its own inner world, understanding, or subjectivity.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [7.8] Learning is the refinement of concepts — Model of the Phenomenon · § 7.8
+  Within the model, learning is the refinement of combinations of concepts in experience. Refinement does not mean improvement, but a change in composition. The direction of learning is determined by the concepts being refined. Learning does not require someone who learns. It is like action without an agent (4.2.2). What is refined is the distinction.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [7.9] History is a concept of the world's past — Model of the Phenomenon · § 7.9
+  Within the model, the world's past exists within the phenomenon as the concept of history. Time is a concept (1.4.1). The experiencing of history is the phenomenon structured by the concept of the past, not events that occurred earlier.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [7.10] Creativity is the conceptualization of experiencing — Model of the Phenomenon · § 7.10
+  Creativity is the expression of distinguished experiencing. Experiencings distinguished as concepts constitute structured experience. Experience exists as a combination of the concepts that structure it.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [ex1] Example: "I" — Application of the model
+  ... Phenomenon "I" = Experiencing "I am" ⇄ Distinction "there is an I" and "there is a non-I" ⇄ Concept "I, mine, with me..." ⇄ Experience "I am this, that, then, there..." = Phenomenon "I" ...
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [ex2] Example: "Kettle" — Application of the model
+  ... Phenomenon "kettle" = Experiencing "there is an object" ⇄ Distinction "an object separate from everything else" ⇄ Concept "a vessel with a lid, handle, and spout for heating liquid" ⇄ Experience "boiling water and brewing tea" = Phenomenon "kettle" ...
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [ex3] Example: "Philosopher" — Application of the model
+  ... Phenomenon "philosopher" = Experiencing "love of wisdom" ⇄ Distinction "direction from lack of clarity toward clarity" ⇄ Concept "striving for clarity" ⇄ Experience "striving for clarity as the 'I'" = Phenomenon "philosopher" ...
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [ex4] Example: Light — Application of the model
+  There is a single experiencing, like white light containing all colors. The distinction of colors exists as colored combinations; combinations of colors structure the light into an image.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [ex5] Example: Noise — Application of the model
+  The noise of experiencing is one, like noise made up of colored dots. Before the dots are distinguished, they constitute a single noise. A combination of red and green dots differs from a combination of yellow and blue dots; this is how experiencing becomes distinguished. Not because of an external law, but simply because the combinations differ.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [ex6] Example: Film — Application of the model
+  In a film, everything is the film. There is nothing else in it. Everything that exists is the film itself. Even what is absent from the film is part of the film—as a plot about what is absent or about what lies beyond the film. This, too, is the film itself.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [ex7] Test: Dreaming — Application of the model
+  In a dream, everything is the dream.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [ex8] Test: Doubt — Application of the model
+  If one doubts everything, even the phenomenon and sensory experiencing, doubt itself is a concept within sensory experiencing.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [ex9] Test: Other universes — Application of the model
+  The existence of other universes can be perceived only through sensory experiencing, even if their existence is a conceptual supposition. Without distinguishing the concepts themselves, there is no experience of other universes. But the presence of such experience is the phenomenon, and it exists as described by the model, even if the laws of another universe are different.
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+- [p1.1] The problem — Monophenomenalism · § 1.1
+  Philosophy offers many ways of describing the relation between experiencing and what is regarded as a reality independent of it.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-1.html
+- [p1.2] Research question — Monophenomenalism · § 1.2
+  Can a philosophical position be formulated in which everything that is is considered one phenomenon, while the external, the subject, and other supposed grounds are not introduced as independently established starting entities?
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-1.html
+- [p1.3] Starting proposition — Monophenomenalism · § 1.3
+  This paper proposes a philosophical position called monophenomenalism.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-1.html
+- [p1.4] Aims and scope — Monophenomenalism · § 1.4
+  The paper has four aims.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-1.html
+- [p2.1] There is experiencing — Monophenomenalism · § 2.1
+  Premise 1. There is experiencing.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-1.html
+- [p2.2] Claims are formulated within experiencing — Monophenomenalism · § 2.2
+  Premise 2. Any claim about anything that is available to us is formulated within experiencing.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-1.html
+- [p2.3] The limits of independent verification — Monophenomenalism · § 2.3
+  Premise 3. Any verification available to us takes place within experiencing.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-1.html
+- [p2.4] What follows from the argument — Monophenomenalism · § 2.4
+  The three premises establish that all reasoning available to us, and every justification of claims about what exists, takes place within experiencing. But they do not, by strict deduction alone, establish that everything that exists is identical with experiencing or that the phenomenon is metaphysically one.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-1.html
+- [p2.5] Why the proposition is substantive — Monophenomenalism · § 2.5
+  The formula "everything is one phenomenon" does not mean that distinctions are absent from experience. Objects, events, thoughts, states, people, space, time, and other concepts are distinguished. These distinctions can be stable, consistent, and practically significant.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-1.html
+- [p3.1] Definition — Monophenomenalism · § 3.1
+  Monophenomenalism is the philosophical position that everything that exists is a phenomenon and that the phenomenon is one. It does not introduce a separately established ground beyond the phenomenon as a starting explanatory principle.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-2.html
+- [p3.2] What is claimed — Monophenomenalism · § 3.2
+  Monophenomenalism comprises three related propositions.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-2.html
+- [p3.3] What is not claimed — Monophenomenalism · § 3.3
+  Monophenomenalism does not claim that:
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-2.html
+- [p3.4] Status of the position — Monophenomenalism · § 3.4
+  Monophenomenalism is proposed as a philosophical position, not as a definitively established truth.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-2.html
+- [p3.5] Limits on claims of novelty — Monophenomenalism · § 3.5
+  The term "monophenomenalism" is used to designate the position formulated in this paper. The mere introduction of a new name does not establish that the position's content was entirely absent from the history of philosophy.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-2.html
+- [p4.1] Monism — Monophenomenalism · § 4.1
+  Monism is a family of positions that assert unity in different senses. Depending on the version, what is taken to be one may be a single concrete object, a single fundamental ground, or a single category of being [1].
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-2.html
+- [p4.2] Phenomenalism — Monophenomenalism · § 4.2
+  Phenomenalism includes various positions in which physical objects are analyzed in terms of actual or possible sensations. For example, in John Stuart Mill's account, ordinary objects are understood through stable possibilities of sensory perception [2]. Sense-data theories, in turn, examine supposed immediate objects of perception and their relation to ordinary physical objects [3; 4].
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-2.html
+- [p4.3] Neutral monism — Monophenomenalism · § 4.3
+  Neutral monism seeks to explain the mental and the physical in terms of a nature that is itself neither exclusively mental nor exclusively physical. Different versions allow for a plurality of basic neutral elements, so neutral monism should not be reduced without qualification to the thesis that there is a single neutral principle [5].
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-2.html
+- [p4.4] Advaita Vedānta — Monophenomenalism · § 4.4
+  In Śaṅkara's account, Advaita Vedānta connects nonduality with Brahman as fundamental reality and regards Ātman as identical with Brahman. Consciousness plays a central role in this tradition, and recognition of nonduality is associated with liberation [6].
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-2.html
+- [p4.5] Idealism — Monophenomenalism · § 4.5
+  Idealism encompasses various positions. Some take mind or spirit to be the fundamental basis of reality; others emphasize the dependence of knowable reality on structures of thought and cognition [7].
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-2.html
+- [p4.6] Phenomenology — Monophenomenalism · § 4.6
+  Phenomenology investigates the structure of experiencing and the ways in which objects are given in consciousness. For Husserl in particular, intentionality—the directedness of experiencing toward an object—plays an essential role. Phenomenological approaches differ in how they understand the relation between experiencing, subjectivity, and an object independent of it [8].
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-2.html
+- [p4.7] Radical constructivism — Monophenomenalism · § 4.7
+  Radical constructivism, associated with Ernst von Glasersfeld, emphasizes the constructive character of knowledge and considers cognitive schemes in terms of their viability in experience, rather than as simple copies of an independently given reality [9].
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-2.html
+- [p4.8] The general distinction and the open question of classification — Monophenomenalism · § 4.8
+  Monophenomenalism does not introduce a separately established fundamental ground beyond the phenomenon. This is its central commitment.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-2.html
+- [p5.1] The external world — Monophenomenalism · § 5.1
+  Monophenomenalism does not introduce the external world as a ground of the phenomenon established independently.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-2.html
+- [p5.2] The subject — Monophenomenalism · § 5.2
+  Within the Model of the Phenomenon, the subject can be considered through the distinctions between "I" and "world," self and other, and internal and external.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-2.html
+- [p5.3] Death — Monophenomenalism · § 5.3
+  Death is usually understood as the cessation of life and the end of individual existence. Within the Model of the Phenomenon, it can be investigated as a concept of an end, a loss, or the cessation of a particular form of life that structures experience.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-2.html
+- [p5.4] Causality and cognition — Monophenomenalism · § 5.4
+  Monophenomenalism makes it possible to ask whether causality should be accepted as a fundamental structure of what exists or treated as a way of describing relations between events.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-2.html
+- [p6.1] Is this solipsism? — Monophenomenalism · § 6.1
+  No, if solipsism is understood as the position that only the individual "I" or only its experiences exist.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-3.html
+- [p6.2] Is this an unfalsifiable position? — Monophenomenalism · § 6.2
+  In its proposed formulation, monophenomenalism is not a scientific theory built on independent experimental predictions. Ordinary empirical falsification therefore cannot be applied to it directly in the same way as it is applied to specific scientific hypotheses.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-3.html
+- [p6.3] How does monophenomenalism differ from Advaita? — Monophenomenalism · § 6.3
+  Monophenomenalism does not accept Brahman or universal consciousness as a necessary ground, and it does not establish liberation as the goal of adopting the position.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-3.html
+- [p6.4] What does monophenomenalism contribute to science? — Monophenomenalism · § 6.4
+  Monophenomenalism does not replace the scientific method, establish new laws of physics, or offer independent experimental predictions.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-3.html
+- [p6.5] Is it a tautology? — Monophenomenalism · § 6.5
+  The formula "everything is a phenomenon" depends on the meaning assigned to the word "phenomenon." If the term is defined in advance as everything that exists, this part of the formula may look like a definition rather than an independent conclusion.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-3.html
+- [p6.6] Why is the phenomenon one? — Monophenomenalism · § 6.6
+  The unity of the phenomenon is the starting proposition of monophenomenalism, not a conclusion derived from the preceding premises.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-3.html
+- [p6.7] Is the position itself an unjustified ontological claim? — Monophenomenalism · § 6.7
+  A possible objection is that the phrase "everything that exists" already presupposes a particular understanding of existence, and that the claim about the unity of the phenomenon may itself be read as a claim about the structure of reality.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-3.html
+- [p6.8] Who adopts monophenomenalism? — Monophenomenalism · § 6.8
+  The position is adopted by a researcher who agrees to consider everything that exists as one phenomenon and not to introduce an independently established ground beyond it as a starting explanatory principle.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-3.html
+- [p7.1] Position and tool — Monophenomenalism · § 7.1
+  Monophenomenalism establishes a starting philosophical position: everything that exists is a phenomenon; the phenomenon is one.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-3.html
+- [p7.2] Distinguishing terms and levels of description — Monophenomenalism · § 7.2
+  In monophenomenalism, the term "phenomenon" denotes everything that exists, considered within a unified philosophical position.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-3.html
+- [p7.3] What exactly does the model test? — Monophenomenalism · § 7.3
+  The model can be used to examine the logic of implications. This examination involves several questions.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-3.html
+- [p7.4] The statuses of implications — Monophenomenalism · § 7.4
+  For investigating implications, it is useful to distinguish four statuses.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-3.html
+- [p7.5] Examples of applying the classification — Monophenomenalism · § 7.5
+  Several claims from the Model of the Phenomenon can be considered to illustrate the proposed method of analysis.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-3.html
+- [p7.6] Independence from the model — Monophenomenalism · § 7.6
+  Monophenomenalism can be adopted independently of the Model of the Phenomenon. The position does not require all its proponents to accept experiencing, distinction, concept, and experience exactly as they are defined in the model.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-3.html
+- [p8] Conclusion — Monophenomenalism · § 8
+  This paper has proposed monophenomenalism, a philosophical position according to which everything that exists is a phenomenon, and the phenomenon is one.
+  RU: https://prostostone.github.io/Monophenomenalism/monophenomenalism-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-3.html
+- [wm1] Foundations for reading and source materials — Working Map · Part I
+  How do we distinguish the original theses, explanations, and open questions? Part I explores the differences between the two works and common misreadings.
+  RU: https://prostostone.github.io/Monophenomenalism/working_map-1.html
+  EN: https://prostostone.github.io/Monophenomenalism/working_map_en-1.html
+- [wm2] Detailed map of Model of the Phenomenon — Working Map · Part II
+  Part II relates the five theses to the terms and applications of the model. In what sense is a distinction already systematic?
+  RU: https://prostostone.github.io/Monophenomenalism/working_map-2.html
+  EN: https://prostostone.github.io/Monophenomenalism/working_map_en-2.html
+- [wm3] Detailed map of the position of monophenomenalism — Working Map · Part III
+  What does the position adopt at the outset, and what does the argument establish? Part III asks whether we can adopt the position independently of the model.
+  RU: https://prostostone.github.io/Monophenomenalism/working_map-3.html
+  EN: https://prostostone.github.io/Monophenomenalism/working_map_en-3.html
+
+## Connections (500)
+- Being → The phenomenon is closed and contains only itself [section]: Section 1.1 is part of “Being.”
+- The phenomenon is closed and contains only itself → The external world is not an entity [section]: Section 1.1.1 is part of “The phenomenon is closed and contains only itself.”
+- Being → The external world is not an entity [section]: A question from the section “Being.”
+- The phenomenon is closed and contains only itself → Matter in experience exists only as sensory experiencing [section]: Section 1.1.2 is part of “The phenomenon is closed and contains only itself.”
+- Being → Matter in experience exists only as sensory experiencing [section]: A question from the section “Being.”
+- The phenomenon is closed and contains only itself → Objective reality is a concept [section]: Section 1.1.3 is part of “The phenomenon is closed and contains only itself.”
+- Being → Objective reality is a concept [section]: A question from the section “Being.”
+- The phenomenon is closed and contains only itself → Reality and illusion exist only in relation to each other [section]: Section 1.1.4 is part of “The phenomenon is closed and contains only itself.”
+- Being → Reality and illusion exist only in relation to each other [section]: A question from the section “Being.”
+- The phenomenon is closed and contains only itself → The "I" and the "world" are not two [section]: Section 1.1.5 is part of “The phenomenon is closed and contains only itself.”
+- Being → The "I" and the "world" are not two [section]: A question from the section “Being.”
+- The phenomenon is closed and contains only itself → We exist as the phenomenon [section]: Section 1.1.6 is part of “The phenomenon is closed and contains only itself.”
+- Being → We exist as the phenomenon [section]: A question from the section “Being.”
+- The phenomenon is closed and contains only itself → The phenomenon has no limits [section]: Section 1.1.7 is part of “The phenomenon is closed and contains only itself.”
+- Being → The phenomenon has no limits [section]: A question from the section “Being.”
+- The phenomenon has no limits → The thing-in-itself is a concept beyond a concept [section]: Section 1.1.7.1 is part of “The phenomenon has no limits.”
+- Being → The thing-in-itself is a concept beyond a concept [section]: A question from the section “Being.”
+- The phenomenon has no limits → The limits of language are not the limits of the phenomenon [section]: Section 1.1.7.2 is part of “The phenomenon has no limits.”
+- Being → The limits of language are not the limits of the phenomenon [section]: A question from the section “Being.”
+- The phenomenon has no limits → Nonbeing is the concept opposite to being [section]: Section 1.1.7.3 is part of “The phenomenon has no limits.”
+- Being → Nonbeing is the concept opposite to being [section]: A question from the section “Being.”
+- The phenomenon has no limits → Nothingness is not experienced [section]: Section 1.1.7.4 is part of “The phenomenon has no limits.”
+- Being → Nothingness is not experienced [section]: A question from the section “Being.”
+- The phenomenon has no limits → There is no one for emptiness to liberate and nothing for it to liberate them from [section]: Section 1.1.7.5 is part of “The phenomenon has no limits.”
+- Being → There is no one for emptiness to liberate and nothing for it to liberate them from [section]: A question from the section “Being.”
+- The phenomenon is closed and contains only itself → The phenomenon has neither a single beginning nor multiple beginnings [section]: Section 1.1.8 is part of “The phenomenon is closed and contains only itself.”
+- Being → The phenomenon has neither a single beginning nor multiple beginnings [section]: A question from the section “Being.”
+- The phenomenon is closed and contains only itself → The model introduces no properties of the phenomenon [section]: Section 1.1.9 is part of “The phenomenon is closed and contains only itself.”
+- Being → The model introduces no properties of the phenomenon [section]: A question from the section “Being.”
+- The phenomenon is closed and contains only itself → "Everything is one phenomenon" is a given [section]: Section 1.1.10 is part of “The phenomenon is closed and contains only itself.”
+- Being → "Everything is one phenomenon" is a given [section]: A question from the section “Being.”
+- The phenomenon is closed and contains only itself → The Model of the Phenomenon is a concept, not truth itself [section]: Section 1.1.11 is part of “The phenomenon is closed and contains only itself.”
+- Being → The Model of the Phenomenon is a concept, not truth itself [section]: A question from the section “Being.”
+- Being → The phenomenon is not sequential [section]: Section 1.2 is part of “Being.”
+- The phenomenon is not sequential → Cause and effect involve no necessity [section]: Section 1.2.1 is part of “The phenomenon is not sequential.”
+- Being → Cause and effect involve no necessity [section]: A question from the section “Being.”
+- The phenomenon is not sequential → The conditioning of the phenomenon is not identical to determinism [section]: Section 1.2.2 is part of “The phenomenon is not sequential.”
+- Being → The conditioning of the phenomenon is not identical to determinism [section]: A question from the section “Being.”
+- The phenomenon is not sequential → No order is prescribed [section]: Section 1.2.3 is part of “The phenomenon is not sequential.”
+- Being → No order is prescribed [section]: A question from the section “Being.”
+- The phenomenon is not sequential → Change is not a transition [section]: Section 1.2.4 is part of “The phenomenon is not sequential.”
+- Being → Change is not a transition [section]: A question from the section “Being.”
+- The phenomenon is not sequential → Modality is not a property of the phenomenon [section]: Section 1.2.5 is part of “The phenomenon is not sequential.”
+- Being → Modality is not a property of the phenomenon [section]: A question from the section “Being.”
+- The phenomenon is not sequential → There is no first concept [section]: Section 1.2.6 is part of “The phenomenon is not sequential.”
+- Being → There is no first concept [section]: A question from the section “Being.”
+- The phenomenon is not sequential → The phenomenon is not a fractal [section]: Section 1.2.7 is part of “The phenomenon is not sequential.”
+- Being → The phenomenon is not a fractal [section]: A question from the section “Being.”
+- The phenomenon is not sequential → Experience is a relation among concepts [section]: Section 1.2.8 is part of “The phenomenon is not sequential.”
+- Being → Experience is a relation among concepts [section]: A question from the section “Being.”
+- Being → The phenomenon has neither a beginning nor an end [section]: Section 1.3 is part of “Being.”
+- The phenomenon has neither a beginning nor an end → Infinity cannot be distinguished without finitude [section]: Section 1.3.1 is part of “The phenomenon has neither a beginning nor an end.”
+- Being → Infinity cannot be distinguished without finitude [section]: A question from the section “Being.”
+- The phenomenon has neither a beginning nor an end → Beginning and end are a single concept distinguished by direction [section]: Section 1.3.2 is part of “The phenomenon has neither a beginning nor an end.”
+- Being → Beginning and end are a single concept distinguished by direction [section]: A question from the section “Being.”
+- Being → Time and space structure the experience of movement [section]: Section 1.4 is part of “Being.”
+- Time and space structure the experience of movement → Time is not a flash, an extension, or a background [section]: Section 1.4.1 is part of “Time and space structure the experience of movement.”
+- Being → Time is not a flash, an extension, or a background [section]: A question from the section “Being.”
+- Time and space structure the experience of movement → Now is the boundary between the concepts of before and after [section]: Section 1.4.2 is part of “Time and space structure the experience of movement.”
+- Being → Now is the boundary between the concepts of before and after [section]: A question from the section “Being.”
+- Time and space structure the experience of movement → Space is the distinction among concepts [section]: Section 1.4.3 is part of “Time and space structure the experience of movement.”
+- Being → Space is the distinction among concepts [section]: A question from the section “Being.”
+- Time and space structure the experience of movement → "Here" and "there" are not places [section]: Section 1.4.4 is part of “Time and space structure the experience of movement.”
+- Being → "Here" and "there" are not places [section]: A question from the section “Being.”
+- Consciousness → The phenomenon exists without observation [section]: Section 2.1 is part of “Consciousness.”
+- The phenomenon exists without observation → Perception does not refer to an external source (1.1.1) [section]: Section 2.1.1 is part of “The phenomenon exists without observation.”
+- Consciousness → Perception does not refer to an external source (1.1.1) [section]: A question from the section “Consciousness.”
+- The phenomenon exists without observation → Consciousness does not become aware of the phenomenon; it is its distinction [section]: Section 2.1.2 is part of “The phenomenon exists without observation.”
+- Consciousness → Consciousness does not become aware of the phenomenon; it is its distinction [section]: A question from the section “Consciousness.”
+- The phenomenon exists without observation → Consciousness has no time [section]: Section 2.1.3 is part of “The phenomenon exists without observation.”
+- Consciousness → Consciousness has no time [section]: A question from the section “Consciousness.”
+- The phenomenon exists without observation → Consciousness has no content [section]: Section 2.1.4 is part of “The phenomenon exists without observation.”
+- Consciousness → Consciousness has no content [section]: A question from the section “Consciousness.”
+- The phenomenon exists without observation → Consciousness has no location [section]: Section 2.1.5 is part of “The phenomenon exists without observation.”
+- Consciousness → Consciousness has no location [section]: A question from the section “Consciousness.”
+- The phenomenon exists without observation → "I am conscious" is neither true nor false [section]: Section 2.1.6 is part of “The phenomenon exists without observation.”
+- Consciousness → "I am conscious" is neither true nor false [section]: A question from the section “Consciousness.”
+- The phenomenon exists without observation → The brain is a concept of the center of the nervous system [section]: Section 2.1.7 is part of “The phenomenon exists without observation.”
+- Consciousness → The brain is a concept of the center of the nervous system [section]: A question from the section “Consciousness.”
+- Consciousness → The phenomenon is not divided into object and subject [section]: Section 2.2 is part of “Consciousness.”
+- The phenomenon is not divided into object and subject → The "I" is a distinction, not that which distinguishes [section]: Section 2.2.1 is part of “The phenomenon is not divided into object and subject.”
+- Consciousness → The "I" is a distinction, not that which distinguishes [section]: A question from the section “Consciousness.”
+- The phenomenon is not divided into object and subject → Other minds are distinctions within one phenomenon [section]: Section 2.2.2 is part of “The phenomenon is not divided into object and subject.”
+- Consciousness → Other minds are distinctions within one phenomenon [section]: A question from the section “Consciousness.”
+- The phenomenon is not divided into object and subject → Nonduality follows from the model; it is not postulated [section]: Section 2.2.3 is part of “The phenomenon is not divided into object and subject.”
+- Consciousness → Nonduality follows from the model; it is not postulated [section]: A question from the section “Consciousness.”
+- The phenomenon is not divided into object and subject → Experience has no owner [section]: Section 2.2.4 is part of “The phenomenon is not divided into object and subject.”
+- Consciousness → Experience has no owner [section]: A question from the section “Consciousness.”
+- The phenomenon is not divided into object and subject → Solipsism, other minds, and the hard problem of consciousness are dissolved together [section]: Section 2.2.5 is part of “The phenomenon is not divided into object and subject.”
+- Consciousness → Solipsism, other minds, and the hard problem of consciousness are dissolved together [section]: A question from the section “Consciousness.”
+- The phenomenon is not divided into object and subject → Qualia are experiencing as distinguished [section]: Section 2.2.6 is part of “The phenomenon is not divided into object and subject.”
+- Consciousness → Qualia are experiencing as distinguished [section]: A question from the section “Consciousness.”
+- God → The soul is a concept of what is ensouled [section]: Section 3.1 is part of “God.”
+- God → Death is not the end of the phenomenon [section]: Section 3.2 is part of “God.”
+- God → Immortality is neither duration nor completion [section]: Section 3.3 is part of “God.”
+- God → Religion is a concept of connection with something higher [section]: Section 3.4 is part of “God.”
+- God → Prayer is a concept of addressing the higher [section]: Section 3.5 is part of “God.”
+- God → A miracle is the concept of a disruption in order with a desired outcome [section]: Section 3.6 is part of “God.”
+- God → Karma is the distinction between "action" and "consequence" [section]: Section 3.7 is part of “God.”
+- God → Reincarnation is a concept of transition between birth and death [section]: Section 3.8 is part of “God.”
+- God → Liberation is a concept of exiting obstructive concepts [section]: Section 3.9 is part of “God.”
+- Freedom → The phenomenon has no free will [section]: Section 4.1 is part of “Freedom.”
+- The phenomenon has no free will → Choice is determined by concepts [section]: Section 4.1.1 is part of “The phenomenon has no free will.”
+- Freedom → Choice is determined by concepts [section]: A question from the section “Freedom.”
+- The phenomenon has no free will → Will is determined by the boundary of the subject [section]: Section 4.1.2 is part of “The phenomenon has no free will.”
+- Freedom → Will is determined by the boundary of the subject [section]: A question from the section “Freedom.”
+- The phenomenon has no free will → Motivation is the direction of change [section]: Section 4.1.3 is part of “The phenomenon has no free will.”
+- Freedom → Motivation is the direction of change [section]: A question from the section “Freedom.”
+- Freedom → The phenomenon has neither cause nor effect [section]: Section 4.2 is part of “Freedom.”
+- The phenomenon has neither cause nor effect → Purpose is the direction of cause and effect [section]: Section 4.2.1 is part of “The phenomenon has neither cause nor effect.”
+- Freedom → Purpose is the direction of cause and effect [section]: A question from the section “Freedom.”
+- The phenomenon has neither cause nor effect → Action without an agent [section]: Section 4.2.2 is part of “The phenomenon has neither cause nor effect.”
+- Freedom → Action without an agent [section]: A question from the section “Freedom.”
+- The phenomenon has neither cause nor effect → Responsibility is the division of the phenomenon into parts [section]: Section 4.2.3 is part of “The phenomenon has neither cause nor effect.”
+- Freedom → Responsibility is the division of the phenomenon into parts [section]: A question from the section “Freedom.”
+- Meaning → The meaning of life is a concept of direction toward an outcome [section]: Section 5.1 is part of “Meaning.”
+- Meaning → Value is a relation to preference [section]: Section 5.2 is part of “Meaning.”
+- Meaning → Good and evil are one concept of a boundary [section]: Section 5.3 is part of “Meaning.”
+- Meaning → Justice is a concept of correspondence between an act and retribution [section]: Section 5.4 is part of “Meaning.”
+- Meaning → Conscience is correspondence between an act and a norm [section]: Section 5.5 is part of “Meaning.”
+- Meaning → Suffering is inconsistency among concepts [section]: Section 5.6 is part of “Meaning.”
+- Meaning → Love is distinguishing the other as oneself [section]: Section 5.7 is part of “Meaning.”
+- Meaning → Beauty is the distinction through which consistency is experienced [section]: Section 5.8 is part of “Meaning.”
+- Meaning → Art structures the phenomenon in a medium [section]: Section 5.9 is part of “Meaning.”
+- Cognition → Truth has no criterion outside concepts [section]: Section 6.1 is part of “Cognition.”
+- Cognition → Truth and falsehood exist only in relation to each other [section]: Section 6.2 is part of “Cognition.”
+- Cognition → There is no one who can be mistaken [section]: Section 6.3 is part of “Cognition.”
+- Cognition → Error is inconsistency among concepts [section]: Section 6.4 is part of “Cognition.”
+- Cognition → Proof is a structure of consistency among concepts [section]: Section 6.5 is part of “Cognition.”
+- Cognition → Logic is a system of distinctions [section]: Section 6.6 is part of “Cognition.”
+- Cognition → Knowledge is not the verification of reliability [section]: Section 6.7 is part of “Cognition.”
+- Cognition → Language is a system that structures the phenomenon [section]: Section 6.8 is part of “Cognition.”
+- Cognition → Number is a distinction [section]: Section 6.9 is part of “Cognition.”
+- Cognition → Science is the conceptualization of the phenomenon [section]: Section 6.10 is part of “Cognition.”
+- Cognition → A theory is a concept made up of concepts [section]: Section 6.11 is part of “Cognition.”
+- Cognition → Understanding is correspondence among concepts [section]: Section 6.12 is part of “Cognition.”
+- The other → Development develops nothing [section]: Section 7.1 is part of “The other.”
+- The other → Progress is a concept of measurement [section]: Section 7.2 is part of “The other.”
+- The other → Novelty exists through the concept of change [section]: Section 7.3 is part of “The other.”
+- The other → Culture has no bearer [section]: Section 7.4 is part of “The other.”
+- The other → Society is a concept made up of concepts [section]: Section 7.5 is part of “The other.”
+- The other → Power belongs to no one [section]: Section 7.6 is part of “The other.”
+- The other → AI does not exist outside experiencing [section]: Section 7.7 is part of “The other.”
+- The other → Learning is the refinement of concepts [section]: Section 7.8 is part of “The other.”
+- The other → History is a concept of the world's past [section]: Section 7.9 is part of “The other.”
+- The other → Creativity is the conceptualization of experiencing [section]: Section 7.10 is part of “The other.”
+- Model of the Phenomenon → Example: "I" [section]: An example from the final part of Model of the Phenomenon.
+- Model of the Phenomenon → Example: "Kettle" [section]: An example from the final part of Model of the Phenomenon.
+- Model of the Phenomenon → Example: "Philosopher" [section]: An example from the final part of Model of the Phenomenon.
+- Model of the Phenomenon → Example: Light [section]: An example from the final part of Model of the Phenomenon.
+- Model of the Phenomenon → Example: Noise [section]: An example from the final part of Model of the Phenomenon.
+- Model of the Phenomenon → Example: Film [section]: An example from the final part of Model of the Phenomenon.
+- Model of the Phenomenon → Test: Dreaming [section]: An example from the final part of Model of the Phenomenon.
+- Model of the Phenomenon → Test: Doubt [section]: An example from the final part of Model of the Phenomenon.
+- Model of the Phenomenon → Test: Other universes [section]: An example from the final part of Model of the Phenomenon.
+- Monophenomenalism → The problem [section]: Section 1.1 of Monophenomenalism.
+- Monophenomenalism → Research question [section]: Section 1.2 of Monophenomenalism.
+- Monophenomenalism → Starting proposition [section]: Section 1.3 of Monophenomenalism.
+- Monophenomenalism → Aims and scope [section]: Section 1.4 of Monophenomenalism.
+- Monophenomenalism → There is experiencing [section]: Section 2.1 of Monophenomenalism.
+- Monophenomenalism → Claims are formulated within experiencing [section]: Section 2.2 of Monophenomenalism.
+- Monophenomenalism → The limits of independent verification [section]: Section 2.3 of Monophenomenalism.
+- Monophenomenalism → What follows from the argument [section]: Section 2.4 of Monophenomenalism.
+- Monophenomenalism → Why the proposition is substantive [section]: Section 2.5 of Monophenomenalism.
+- Monophenomenalism → Definition [section]: Section 3.1 of Monophenomenalism.
+- Monophenomenalism → What is claimed [section]: Section 3.2 of Monophenomenalism.
+- Monophenomenalism → What is not claimed [section]: Section 3.3 of Monophenomenalism.
+- Monophenomenalism → Status of the position [section]: Section 3.4 of Monophenomenalism.
+- Monophenomenalism → Limits on claims of novelty [section]: Section 3.5 of Monophenomenalism.
+- Monophenomenalism → Monism [section]: Section 4.1 of Monophenomenalism.
+- Monophenomenalism → Phenomenalism [section]: Section 4.2 of Monophenomenalism.
+- Monophenomenalism → Neutral monism [section]: Section 4.3 of Monophenomenalism.
+- Monophenomenalism → Advaita Vedānta [section]: Section 4.4 of Monophenomenalism.
+- Monophenomenalism → Idealism [section]: Section 4.5 of Monophenomenalism.
+- Monophenomenalism → Phenomenology [section]: Section 4.6 of Monophenomenalism.
+- Monophenomenalism → Radical constructivism [section]: Section 4.7 of Monophenomenalism.
+- Monophenomenalism → The general distinction and the open question of classification [section]: Section 4.8 of Monophenomenalism.
+- Monophenomenalism → The external world [section]: Section 5.1 of Monophenomenalism.
+- Monophenomenalism → The subject [section]: Section 5.2 of Monophenomenalism.
+- Monophenomenalism → Death [section]: Section 5.3 of Monophenomenalism.
+- Monophenomenalism → Causality and cognition [section]: Section 5.4 of Monophenomenalism.
+- Monophenomenalism → Is this solipsism? [section]: Section 6.1 of Monophenomenalism.
+- Monophenomenalism → Is this an unfalsifiable position? [section]: Section 6.2 of Monophenomenalism.
+- Monophenomenalism → How does monophenomenalism differ from Advaita? [section]: Section 6.3 of Monophenomenalism.
+- Monophenomenalism → What does monophenomenalism contribute to science? [section]: Section 6.4 of Monophenomenalism.
+- Monophenomenalism → Is it a tautology? [section]: Section 6.5 of Monophenomenalism.
+- Monophenomenalism → Why is the phenomenon one? [section]: Section 6.6 of Monophenomenalism.
+- Monophenomenalism → Is the position itself an unjustified ontological claim? [section]: Section 6.7 of Monophenomenalism.
+- Monophenomenalism → Who adopts monophenomenalism? [section]: Section 6.8 of Monophenomenalism.
+- Monophenomenalism → Position and tool [section]: Section 7.1 of Monophenomenalism.
+- Monophenomenalism → Distinguishing terms and levels of description [section]: Section 7.2 of Monophenomenalism.
+- Monophenomenalism → What exactly does the model test? [section]: Section 7.3 of Monophenomenalism.
+- Monophenomenalism → The statuses of implications [section]: Section 7.4 of Monophenomenalism.
+- Monophenomenalism → Examples of applying the classification [section]: Section 7.5 of Monophenomenalism.
+- Monophenomenalism → Independence from the model [section]: Section 7.6 of Monophenomenalism.
+- Monophenomenalism → Conclusion [section]: Section 8 of Monophenomenalism.
+- Working Map: Model of the Phenomenon and Monophenomenalism → Foundations for reading and source materials [section]: Part I of the Working Map.
+- Working Map: Model of the Phenomenon and Monophenomenalism → Detailed map of Model of the Phenomenon [section]: Part II of the Working Map.
+- Working Map: Model of the Phenomenon and Monophenomenalism → Detailed map of the position of monophenomenalism [section]: Part III of the Working Map.
+- Phenomenon → Monophenomenalism [reading]: “Everything that exists is a phenomenon. The phenomenon is one.” This is how the paper states its starting proposition.
+- Phenomenon → Model of the Phenomenon [reading]: The five theses describe the same phenomenon in terms of experiencing, distinction, concepts, and experience.
+- Phenomenon → One [reading]: Differences alone do not establish the independence of what is distinguished.
+- Phenomenon → Sensory experiencing [reading]: How is the phenomenon immediately present? The model speaks of thoughts, feelings, desires, images, and sensations.
+- Phenomenon → Distinction [reading]: Even an attempt to point to the phenomenon already involves a distinction.
+- Phenomenon → Experience [reading]: The fifth thesis returns to the phenomenon through the concept of experience.
+- Phenomenon → Phenomenon: what do we mean by the word? [reading]: What are the familiar meanings of “phenomenon,” and which meaning does the author use here?
+- Phenomenon → Starting Again: Monophenomenalism and the Model of the Phenomenon [reading]: The draft begins with what is and retraces the steps leading to the model.
+- One → Monophenomenalism [reading]: Section 6.6 asks why we take the phenomenon to be one.
+- One → One doesn't mean the same [reading]: Two people at a bus stop experience the same rainy day differently.
+- One → Being [reading]: The question of unity concerns the grounds for distinguishing the “I” from the “world.”
+- Sensory experiencing → Distinction [reading]: Green differs from red in the very way it is experienced.
+- Sensory experiencing → Experience [reading]: Experience is the term for experiencing itself, considered in terms of its distinctions.
+- Sensory experiencing → Pain doesn't become imaginary [reading]: A burn on a finger, a memory of the burn, and the word “pain” are distinguishable.
+- Sensory experiencing → Consciousness [reading]: Whether experiencing belongs to an observer is a separate question.
+- Distinction → Concept [reading]: The third thesis calls a distinction within sensory experiencing a concept.
+- Distinction → Starting Again: Monophenomenalism and the Model of the Phenomenon [reading]: Two colors differ from each other, and both differ from pain.
+- Distinction → How a gradient becomes a picture [reading]: Shades are distinguishable even where one color gradually blends into another.
+- Distinction → Cognition [reading]: Section 6.6 treats logic itself as a system of distinctions.
+- Concept → Structuring [reading]: How do the distinctions that give experiencing its determinate character relate to one another?
+- Concept → Experience [reading]: Experience is the phenomenon structured through concepts.
+- Concept → A glossary of Model of the Phenomenon [reading]: The glossary explores how a concept relates to a distinction and to a verbal label.
+- Concept → Cognition [reading]: The model examines truth, error, and proof in terms of consistency among concepts.
+- Structuring → Experience [reading]: The fourth and fifth theses express the same relation from two sides.
+- Structuring → Time and space structure the experience of movement [reading]: The model considers time and space as ways of structuring the experience of motion.
+- Structuring → How a gradient becomes a picture [reading]: The relations between shades are visible in the picture itself.
+- Experience → Being [reading]: Section 1.2.8 examines experience in terms of relations among concepts.
+- Experience → Consciousness [reading]: Section 2.2.4 asks who owns experience.
+- Experience → The other [reading]: Experience includes the differences between people and the ways they relate to each other.
+- Experience → I, world, others: the problem that never was [reading]: What have we already assumed when we speak of access to someone else’s experience?
+- Model of the Phenomenon → Monophenomenalism [reading]: Section 7 of Monophenomenalism distinguishes adopting the position from choosing a model for investigating it.
+- Model of the Phenomenon → Working Map: Model of the Phenomenon and Monophenomenalism [reading]: Part II of the Working Map explains the terms of the model and its seven areas of application.
+- Model of the Phenomenon → Starting Again: Monophenomenalism and the Model of the Phenomenon [reading]: The draft examines anew how we arrive at the five theses.
+- Model of the Phenomenon → Concept [reading]: What is a “system of distinctions”? The section on terms addresses this question.
+- Model of the Phenomenon → Structuring [reading]: “Structuring” describes how concepts exist as experience.
+- Model of the Phenomenon → Being [reading]: § 1. On what grounds do we speak of an external world, time, and causes?
+- Model of the Phenomenon → Consciousness [reading]: § 2. Does the presence of experiencing require a separate observer?
+- Model of the Phenomenon → God [reading]: § 3. How does the model approach the soul, death, religion, and liberation?
+- Model of the Phenomenon → Freedom [reading]: § 4. What role does the concept of a subject play in discussions of will and responsibility?
+- Model of the Phenomenon → Meaning [reading]: § 5. Meaning in relation to purpose, preference, and norms.
+- Model of the Phenomenon → Cognition [reading]: § 6. Which distinctions do we make when we speak of truth and error?
+- Model of the Phenomenon → The other [reading]: § 7. Applying the model to social relations, culture, and creativity.
+- Model of the Phenomenon → Monophenomenalism in plain language [reading]: The introduction explores the five theses through everyday examples.
+- Model of the Phenomenon → A glossary of Model of the Phenomenon [reading]: The glossary brings together the terms of the model with questions and examples.
+- Working Map: Model of the Phenomenon and Monophenomenalism → Monophenomenalism [reading]: Part III examines the justification for the starting position and the limits of the argument.
+- Working Map: Model of the Phenomenon and Monophenomenalism → Distinction [reading]: Part II, § 3.6 explains systematicity in terms of how distinctions determine one another.
+- Working Map: Model of the Phenomenon and Monophenomenalism → Starting Again: Monophenomenalism and the Model of the Phenomenon [reading]: The draft identifies the status of each thesis. The Working Map explores this question in greater detail.
+- Working Map: Model of the Phenomenon and Monophenomenalism → A glossary of Model of the Phenomenon [reading]: Two ways of clarifying a term are to examine difficulties in its use and to consider brief examples.
+- Working Map: Model of the Phenomenon and Monophenomenalism → Monophenomenalism: distinctions from monism, idealism, phenomenalism, solipsism, and nondual teachings [reading]: A comparison requires distinguishing the claims of the model from interpretations of those claims.
+- Monophenomenalism → Starting Again: Monophenomenalism and the Model of the Phenomenon [reading]: The earlier argument begins with experiencing. The draft begins by asking what there is.
+- Monophenomenalism → Monophenomenalism in plain language [reading]: The introduction explores the position through things, feelings, and other people.
+- Monophenomenalism → Monophenomenalism: distinctions from monism, idealism, phenomenalism, solipsism, and nondual teachings [reading]: What exactly does “one” mean when we compare monophenomenalism with other philosophical positions?
+- Monophenomenalism → I, world, others: the problem that never was [reading]: The question of other minds depends on how we understand the independence of the “I” and the world.
+- Monophenomenalism → Being [reading]: The first question about being concerns what we take as our starting point.
+- Starting Again: Monophenomenalism and the Model of the Phenomenon → Pain doesn't become imaginary [reading]: The example of pain distinguishes the name we give to experiencing from what is experienced.
+- Starting Again: Monophenomenalism and the Model of the Phenomenon → Phenomenon: what do we mean by the word? [reading]: The draft introduces the word “phenomenon” before adopting the position that the phenomenon is one.
+- Monophenomenalism in plain language → Phenomenon: what do we mean by the word? [reading]: How do we begin to speak about what is?
+- Monophenomenalism in plain language → One doesn't mean the same [reading]: Both texts use everyday examples to show how differences persist.
+- Monophenomenalism in plain language → A glossary of Model of the Phenomenon [reading]: The glossary explains the vocabulary of the introductory essay.
+- Monophenomenalism in plain language → Absolute freedom [reading]: The introductory essay devotes a section to freedom.
+- One doesn't mean the same → I, world, others: the problem that never was [reading]: Differences between people remain significant when we take the phenomenon to be one.
+- One doesn't mean the same → How a gradient becomes a picture [reading]: Colors and forms are clearly distinguishable in a single picture.
+- One doesn't mean the same → Pain doesn't become imaginary [reading]: The unity of the phenomenon is compatible with the difference between my pain and someone else’s.
+- How a gradient becomes a picture → Example: Light [reading]: The gradient illustrates a point also explored in the example of white light.
+- How a gradient becomes a picture → Art structures the phenomenon in a medium [reading]: A work of art helps us see how relations form a whole.
+- Pain doesn't become imaginary → Concept [reading]: What does it mean to call pain a concept when your finger still hurts?
+- Pain doesn't become imaginary → There is nothing to fear [reading]: The meaning of pain and danger can be questioned while their practical significance remains.
+- Pain doesn't become imaginary → Suffering is inconsistency among concepts [reading]: Pain and suffering invite us to ask what each term names.
+- I, world, others: the problem that never was → Consciousness [reading]: How does the problem of other minds arise if we assume that experience has separate owners?
+- I, world, others: the problem that never was → The other [reading]: The question of the other arises both in communication and in descriptions of society.
+- I, world, others: the problem that never was → The “I” does not need to be eliminated [reading]: Both essays distinguish experiencing oneself from the role the “I” plays in an explanation.
+- I, world, others: the problem that never was → Other minds are distinctions within one phenomenon [reading]: This section of the model addresses other minds directly.
+- I, world, others: the problem that never was → The "I" and the "world" are not two [reading]: An examination of the familiar opposition between the “I” and the world.
+- The “I” does not need to be eliminated → Consciousness [reading]: In what sense is the “I” itself a distinction?
+- The “I” does not need to be eliminated → The "I" is a distinction, not that which distinguishes [reading]: This section clarifies the status of the “I” within the distinction itself.
+- The “I” does not need to be eliminated → Absolute freedom [reading]: Must we change how we experience ourselves before we can consider ourselves free?
+- The “I” does not need to be eliminated → Zen and monophenomenalism: a study and philosophical comparison [reading]: What does practice require of our everyday way of experiencing ourselves?
+- Being → Consciousness [reading]: How does the world relate to whoever perceives it?
+- Being → Freedom [reading]: The model examines cause and effect in relation to choice and action.
+- Being → God [reading]: What does it mean to call death an end? The question involves our concepts of beginning and end.
+- Consciousness → The other [reading]: The discussion of other minds leads to the question of relations between people.
+- Consciousness → Freedom [reading]: Section 4.1.2 considers the will in relation to the boundary of the subject.
+- God → Freedom [reading]: Liberation and free will raise different questions about obstacles and choice.
+- Freedom → Meaning [reading]: Purpose connects the discussion of action with the question of meaning.
+- Meaning → Cognition [reading]: Both sections ask what we relate our evaluations and judgments to.
+- Cognition → The other [reading]: Knowledge, learning, and language in relation to culture.
+- God → There is nothing to fear [reading]: Fear of loss and death raises the question of how far a threat can extend.
+- There is nothing to fear → Death is not the end of the phenomenon [reading]: How does a threat to a person differ from the question of whether the phenomenon can end?
+- There is nothing to fear → Absolute freedom [reading]: Must we overcome fear before we can speak of freedom?
+- There is nothing to fear → Weightlessness [reading]: Is there an ultimate condition that life must meet?
+- Freedom → Absolute freedom [reading]: The essay asks what freedom requires. Section 4 of the model also considers choice and will.
+- Absolute freedom → Liberation is a concept of exiting obstructive concepts [reading]: Liberation from an obstacle and freedom that needs no attainment.
+- Absolute freedom → After the Übermensch [reading]: What happens when self-overcoming becomes a requirement?
+- Absolute freedom → Weightlessness [reading]: Weightlessness explores the possibility of letting go even of freedom.
+- After the Übermensch → Nihilism without a verdict [reading]: Does life need an ultimate affirmation? Must we create meaning?
+- After the Übermensch → Meaning [reading]: Nietzsche and the question of the value of existence.
+- Nihilism without a verdict → The meaning of life is a concept of direction toward an outcome [reading]: The essay examines the demand that existence have an ultimate purpose.
+- Nihilism without a verdict → Meaning [reading]: Does the absence of ultimate meaning warrant a verdict on life?
+- Nihilism without a verdict → Weightlessness [reading]: The image of something to hold on to extends the inquiry into the demand for meaning.
+- Weightlessness → Meaning [reading]: How does the question change if meaning need no longer provide a final justification?
+- There are no mistakes → Cognition [reading]: Relative to what is a statement or calculation mistaken?
+- There are no mistakes → Error is inconsistency among concepts [reading]: The model describes error in terms of inconsistency among concepts.
+- There are no mistakes → Meaning [reading]: When does a judgment about a particular case become a judgment about existence as a whole?
+- There are no mistakes → Nihilism without a verdict [reading]: Both essays examine the grounds for a final verdict.
+- Monophenomenalism: distinctions from monism, idealism, phenomenalism, solipsism, and nondual teachings → One [reading]: A comparison of different senses of unity and nonduality.
+- Monophenomenalism: distinctions from monism, idealism, phenomenalism, solipsism, and nondual teachings → Solipsism, other minds, and the hard problem of consciousness are dissolved together [reading]: The status of individual consciousness matters in discussions of solipsism.
+- Monophenomenalism: distinctions from monism, idealism, phenomenalism, solipsism, and nondual teachings → Advaita Vedānta and monophenomenalism: two starting points [reading]: Which differences persist when accounts of nonduality sound alike?
+- Monophenomenalism: distinctions from monism, idealism, phenomenalism, solipsism, and nondual teachings → Buddhism and Monophenomenalism: A Comparative Study [reading]: The question of emptiness and the question of the unity of the phenomenon are distinct.
+- Advaita Vedānta and monophenomenalism: two starting points → Consciousness [reading]: The essay compares pure consciousness in Advaita with the place of consciousness in the model.
+- Advaita Vedānta and monophenomenalism: two starting points → God [reading]: The teaching on liberation provides a point of comparison between the two approaches.
+- Advaita Vedānta and monophenomenalism: two starting points → Buddhism and Monophenomenalism: A Comparative Study [reading]: The comparative essays pose the questions of selfhood and liberation in different ways.
+- Buddhism and Monophenomenalism: A Comparative Study → Liberation is a concept of exiting obstructive concepts [reading]: What does the question of liberation presuppose, and who is liberated?
+- Buddhism and Monophenomenalism: A Comparative Study → God [reading]: Buddhist accounts of liberation considered through the model.
+- Buddhism and Monophenomenalism: A Comparative Study → Zen and monophenomenalism: a study and philosophical comparison [reading]: From a general study of Buddhism to particular Zen traditions.
+- Buddhism and Monophenomenalism: A Comparative Study → Suffering is inconsistency among concepts [reading]: Suffering and its cessation in the context of two approaches.
+- Zen and monophenomenalism: a study and philosophical comparison → Consciousness [reading]: Awakening and no-thought raise questions about the status of consciousness and practice.
+- Zen and monophenomenalism: a study and philosophical comparison → Daoism and monophenomenalism: a study and philosophical comparison [reading]: Both traditions explore ordinary life and action without compulsion.
+- Daoism and monophenomenalism: a study and philosophical comparison → Freedom [reading]: What does it mean to act without forcing the natural course of things?
+- Daoism and monophenomenalism: a study and philosophical comparison → Action without an agent [reading]: The comparison of non-action and action without an agent takes their different foundations into account.
+- Daoism and monophenomenalism: a study and philosophical comparison → Meaning [reading]: How do the standards by which we judge ourselves and our actions change?
+- Example: "I" → The "I" is a distinction, not that which distinguishes [reading]: The example of the “I” explores the distinction between inner and outer.
+- Example: "Kettle" → Experience [reading]: We recognize the kettle in the experience of using it.
+- Example: "Philosopher" → Cognition [reading]: The philosopher illustrates how inquiry itself forms part of experience.
+- Example: Light → Distinction [reading]: Light and combinations of colors illustrate distinction.
+- Example: Noise → Structuring [reading]: Visual noise illustrates how combinations of colored dots are distinguished.
+- Example: Film → Experience [reading]: Distinctions within a film give us a way to examine how we experience its plot.
+- Test: Dreaming → Reality and illusion exist only in relation to each other [reading]: Waking and dreaming provide a way to discuss reality and illusion.
+- Test: Doubt → Cognition [reading]: We can use the model to examine doubt about the model itself.
+- Test: Other universes → Being [reading]: What is the status of the distinction between possible worlds?
+- Distinction → The “I” does not need to be eliminated [reading]: The “I” is a familiar distinction in experience. Must we get rid of it?
+- Distinction → The "I" is a distinction, not that which distinguishes [reading]: The model treats the “I” itself as a distinction in experience.
+- The problem → I, world, others: the problem that never was [reading]: On what grounds do we take the “world” and the “I” to be independent of each other?
+- Research question → Starting Again: Monophenomenalism and the Model of the Phenomenon [reading]: Both texts ask whether we can begin with one phenomenon.
+- Starting proposition → Phenomenon [reading]: The role of the word “phenomenon” in stating the starting position.
+- Aims and scope → Foundations for reading and source materials [reading]: Distinguishing the aims of the two works helps clarify the scope of each.
+- There is experiencing → Sensory experiencing [reading]: Where does the argument about experiencing begin?
+- Claims are formulated within experiencing → Distinction [reading]: Even in claiming that something is independent of experiencing, we already distinguish it.
+- The limits of independent verification → Cognition [reading]: What would count as verification independent of experiencing?
+- What follows from the argument → Starting Again: Monophenomenalism and the Model of the Phenomenon [reading]: A central issue in the draft is the boundary between the available justification and the adoption of unity.
+- Why the proposition is substantive → One doesn't mean the same [reading]: One phenomenon allows for diversity of experience.
+- Definition → Phenomenon [reading]: How does the starting position define the phenomenon?
+- What is claimed → One [reading]: In what sense is the phenomenon one?
+- What is not claimed → Pain doesn't become imaginary [reading]: The claim of unity is compatible with pain being experienced as pain.
+- Status of the position → Detailed map of the position of monophenomenalism [reading]: What does adopting the position involve, and what status does this step have?
+- Limits on claims of novelty → Monophenomenalism: distinctions from monism, idealism, phenomenalism, solipsism, and nondual teachings [reading]: Comparing approaches requires clarifying the limits of claims to originality.
+- Monism → One [reading]: What different senses can unity have?
+- Phenomenalism → Phenomenon: what do we mean by the word? [reading]: How does the meaning of “phenomenon” relate to the name of the position?
+- Neutral monism → Monophenomenalism: distinctions from monism, idealism, phenomenalism, solipsism, and nondual teachings [reading]: What is taken to ground the mental and the physical?
+- Advaita Vedānta → Advaita Vedānta and monophenomenalism: two starting points [reading]: The essay develops the comparison with Advaita Vedānta.
+- Idealism → Consciousness [reading]: What follows from taking consciousness to be primary?
+- Phenomenology → Sensory experiencing [reading]: How does experiencing become a subject of philosophical inquiry?
+- Radical constructivism → Cognition [reading]: The role of the knower in an account of knowledge and the world.
+- The general distinction and the open question of classification → Monophenomenalism: distinctions from monism, idealism, phenomenalism, solipsism, and nondual teachings [reading]: Where does similarity in wording end and agreement between positions begin?
+- The external world → The external world is not an entity [reading]: Two approaches to the question of an independent external world.
+- The subject → The “I” does not need to be eliminated [reading]: Inquiry into the status of the subject and the everyday use of “I.”
+- Death → Death is not the end of the phenomenon [reading]: How does the concept of an end enter into our understanding of death?
+- Causality and cognition → Freedom [reading]: Causality in explanations of choice and action.
+- Is this solipsism? → Solipsism, other minds, and the hard problem of consciousness are dissolved together [reading]: On what grounds is one phenomenon identified with someone’s individual experience?
+- Is this an unfalsifiable position? → Cognition [reading]: The question of criteria for assessing a philosophical position.
+- How does monophenomenalism differ from Advaita? → Advaita Vedānta and monophenomenalism: two starting points [reading]: The status of consciousness and Brahman in the approaches under comparison.
+- What does monophenomenalism contribute to science? → Cognition [reading]: How do philosophical analysis and scientific testing differ?
+- Is it a tautology? → Phenomenon: what do we mean by the word? [reading]: How does the meaning of “phenomenon” affect the substance of the thesis?
+- Why is the phenomenon one? → One [reading]: What justifies the move to one phenomenon?
+- Is the position itself an unjustified ontological claim? → Starting Again: Monophenomenalism and the Model of the Phenomenon [reading]: Why does the draft explicitly state that unity is adopted?
+- Who adopts monophenomenalism? → The “I” does not need to be eliminated [reading]: Who adopts the position if the “I” itself is distinguished in experience?
+- Position and tool → Model of the Phenomenon [reading]: The distinction between adopting a position and conducting inquiry within it.
+- Distinguishing terms and levels of description → A glossary of Model of the Phenomenon [reading]: How does the meaning of a term change as we move from the starting position to the model?
+- What exactly does the model test? → Detailed map of Model of the Phenomenon [reading]: How can we check the steps from the theses to their applications?
+- The statuses of implications → Foundations for reading and source materials [reading]: The order of reading depends on the status of the claim under consideration.
+- Examples of applying the classification → Detailed map of Model of the Phenomenon [reading]: How can we distinguish the status of particular implications?
+- Independence from the model → Detailed map of the position of monophenomenalism [reading]: Can we adopt monophenomenalism independently of the Model of the Phenomenon?
+- Conclusion → Starting Again: Monophenomenalism and the Model of the Phenomenon [reading]: The original exposition of the position and its re-examination in the new draft.
+- Foundations for reading and source materials → Starting Again: Monophenomenalism and the Model of the Phenomenon [reading]: Part 3 of the draft addresses the status of the five theses separately.
+- Detailed map of Model of the Phenomenon → Concept [reading]: How should we understand the systematic character of distinction in the definition of a concept?
+- Detailed map of Model of the Phenomenon → Model of the Phenomenon [reading]: The Working Map helps us compare the theses of the model with its applications.
+- Detailed map of the position of monophenomenalism → One [reading]: How does adopting unity relate to declining to introduce an independent ground?
+- The external world is not an entity → Truth has no criterion outside concepts [reference]: In § 1.1.1, the author refers to § 6.1.
+- Matter in experience exists only as sensory experiencing → The model introduces no properties of the phenomenon [reference]: In § 1.1.2, the author refers to § 1.1.9.
+- Matter in experience exists only as sensory experiencing → The external world is not an entity [reference]: In § 1.1.2, the author refers to § 1.1.1.
+- Reality and illusion exist only in relation to each other → The model introduces no properties of the phenomenon [reference]: In § 1.1.4, the author refers to § 1.1.9.
+- The phenomenon has neither a single beginning nor multiple beginnings → The model introduces no properties of the phenomenon [reference]: In § 1.1.8, the author refers to § 1.1.9.
+- The model introduces no properties of the phenomenon → The phenomenon is not sequential [reference]: In § 1.1.9, the author refers to § 1.2.
+- The model introduces no properties of the phenomenon → The phenomenon has no limits [reference]: In § 1.1.9, the author refers to § 1.1.7.
+- "Everything is one phenomenon" is a given → Beginning and end are a single concept distinguished by direction [reference]: In § 1.1.10, the author refers to § 1.3.2.
+- Cause and effect involve no necessity → Modality is not a property of the phenomenon [reference]: In § 1.2.1, the author refers to § 1.2.5.
+- The conditioning of the phenomenon is not identical to determinism → Cause and effect involve no necessity [reference]: In § 1.2.2, the author refers to § 1.2.1.
+- No order is prescribed → The model introduces no properties of the phenomenon [reference]: In § 1.2.3, the author refers to § 1.1.9.
+- No order is prescribed → The phenomenon has neither a beginning nor an end [reference]: In § 1.2.3, the author refers to § 1.3.
+- Modality is not a property of the phenomenon → The model introduces no properties of the phenomenon [reference]: In § 1.2.5, the author refers to § 1.1.9.
+- The phenomenon is not a fractal → There is no first concept [reference]: In § 1.2.7, the author refers to § 1.2.6.
+- The phenomenon is not a fractal → The model introduces no properties of the phenomenon [reference]: In § 1.2.7, the author refers to § 1.1.9.
+- The phenomenon has neither a beginning nor an end → The phenomenon is not sequential [reference]: In § 1.3, the author refers to § 1.2.
+- The phenomenon has neither a beginning nor an end → Cause and effect involve no necessity [reference]: In § 1.3, the author refers to § 1.2.1.
+- Infinity cannot be distinguished without finitude → Cause and effect involve no necessity [reference]: In § 1.3.1, the author refers to § 1.2.1.
+- Infinity cannot be distinguished without finitude → The phenomenon has no limits [reference]: In § 1.3.1, the author refers to § 1.1.7.
+- Beginning and end are a single concept distinguished by direction → Time is not a flash, an extension, or a background [reference]: In § 1.3.2, the author refers to § 1.4.1.
+- Time is not a flash, an extension, or a background → Cause and effect involve no necessity [reference]: In § 1.4.1, the author refers to § 1.2.1.
+- Space is the distinction among concepts → The phenomenon has neither a beginning nor an end [reference]: In § 1.4.3, the author refers to § 1.3.
+- Space is the distinction among concepts → The phenomenon has no limits [reference]: In § 1.4.3, the author refers to § 1.1.7.
+- Space is the distinction among concepts → Nothingness is not experienced [reference]: In § 1.4.3, the author refers to § 1.1.7.4.
+- "Here" and "there" are not places → Beginning and end are a single concept distinguished by direction [reference]: In § 1.4.4, the author refers to § 1.3.2.
+- "Here" and "there" are not places → Space is the distinction among concepts [reference]: In § 1.4.4, the author refers to § 1.4.3.
+- "Here" and "there" are not places → The model introduces no properties of the phenomenon [reference]: In § 1.4.4, the author refers to § 1.1.9.
+- Consciousness has no time → The phenomenon is not sequential [reference]: In § 2.1.3, the author refers to § 1.2.
+- Consciousness has no time → The phenomenon has neither a beginning nor an end [reference]: In § 2.1.3, the author refers to § 1.3.
+- Consciousness has no time → Nothingness is not experienced [reference]: In § 2.1.3, the author refers to § 1.1.7.4.
+- Consciousness has no location → "Here" and "there" are not places [reference]: In § 2.1.5, the author refers to § 1.4.4.
+- Consciousness has no location → Space is the distinction among concepts [reference]: In § 2.1.5, the author refers to § 1.4.3.
+- The phenomenon is not divided into object and subject → "Here" and "there" are not places [reference]: In § 2.2, the author refers to § 1.4.4.
+- The phenomenon is not divided into object and subject → Beginning and end are a single concept distinguished by direction [reference]: In § 2.2, the author refers to § 1.3.2.
+- The phenomenon is not divided into object and subject → The "I" and the "world" are not two [reference]: In § 2.2, the author refers to § 1.1.5.
+- The "I" is a distinction, not that which distinguishes → Experience has no owner [reference]: In § 2.2.1, the author refers to § 2.2.4.
+- The "I" is a distinction, not that which distinguishes → Truth has no criterion outside concepts [reference]: In § 2.2.1, the author refers to § 6.1.
+- The "I" is a distinction, not that which distinguishes → Consciousness does not become aware of the phenomenon; it is its distinction [reference]: In § 2.2.1, the author refers to § 2.1.2.
+- The "I" is a distinction, not that which distinguishes → Death is not the end of the phenomenon [reference]: In § 2.2.1, the author refers to § 3.2.
+- The "I" is a distinction, not that which distinguishes → Reincarnation is a concept of transition between birth and death [reference]: In § 2.2.1, the author refers to § 3.8.
+- Other minds are distinctions within one phenomenon → Consciousness does not become aware of the phenomenon; it is its distinction [reference]: In § 2.2.2, the author refers to § 2.1.2.
+- Other minds are distinctions within one phenomenon → Beginning and end are a single concept distinguished by direction [reference]: In § 2.2.2, the author refers to § 1.3.2.
+- Nonduality follows from the model; it is not postulated → The "I" and the "world" are not two [reference]: In § 2.2.3, the author refers to § 1.1.5.
+- Experience has no owner → Cause and effect involve no necessity [reference]: In § 2.2.4, the author refers to § 1.2.1.
+- Qualia are experiencing as distinguished → The model introduces no properties of the phenomenon [reference]: In § 2.2.6, the author refers to § 1.1.9.
+- Qualia are experiencing as distinguished → Knowledge is not the verification of reliability [reference]: In § 2.2.6, the author refers to § 6.7.
+- Qualia are experiencing as distinguished → Experience has no owner [reference]: In § 2.2.6, the author refers to § 2.2.4.
+- Qualia are experiencing as distinguished → Consciousness does not become aware of the phenomenon; it is its distinction [reference]: In § 2.2.6, the author refers to § 2.1.2.
+- Qualia are experiencing as distinguished → The limits of language are not the limits of the phenomenon [reference]: In § 2.2.6, the author refers to § 1.1.7.2.
+- Death is not the end of the phenomenon → Beginning and end are a single concept distinguished by direction [reference]: In § 3.2, the author refers to § 1.3.2.
+- Death is not the end of the phenomenon → The phenomenon has neither a beginning nor an end [reference]: In § 3.2, the author refers to § 1.3.
+- Death is not the end of the phenomenon → Nothingness is not experienced [reference]: In § 3.2, the author refers to § 1.1.7.4.
+- Immortality is neither duration nor completion → Infinity cannot be distinguished without finitude [reference]: In § 3.3, the author refers to § 1.3.1.
+- Immortality is neither duration nor completion → Time is not a flash, an extension, or a background [reference]: In § 3.3, the author refers to § 1.4.1.
+- Religion is a concept of connection with something higher → The phenomenon has no limits [reference]: In § 3.4, the author refers to § 1.1.7.
+- A miracle is the concept of a disruption in order with a desired outcome → No order is prescribed [reference]: In § 3.6, the author refers to § 1.2.3.
+- A miracle is the concept of a disruption in order with a desired outcome → Purpose is the direction of cause and effect [reference]: In § 3.6, the author refers to § 4.2.1.
+- A miracle is the concept of a disruption in order with a desired outcome → Value is a relation to preference [reference]: In § 3.6, the author refers to § 5.2.
+- Karma is the distinction between "action" and "consequence" → Cause and effect involve no necessity [reference]: In § 3.7, the author refers to § 1.2.1.
+- Reincarnation is a concept of transition between birth and death → Beginning and end are a single concept distinguished by direction [reference]: In § 3.8, the author refers to § 1.3.2.
+- Liberation is a concept of exiting obstructive concepts → Beginning and end are a single concept distinguished by direction [reference]: In § 3.9, the author refers to § 1.3.2.
+- Liberation is a concept of exiting obstructive concepts → The phenomenon has no limits [reference]: In § 3.9, the author refers to § 1.1.7.
+- The phenomenon has no free will → Cause and effect involve no necessity [reference]: In § 4.1, the author refers to § 1.2.1.
+- The phenomenon has no free will → The "I" is a distinction, not that which distinguishes [reference]: In § 4.1, the author refers to § 2.2.1.
+- Choice is determined by concepts → Cause and effect involve no necessity [reference]: In § 4.1.1, the author refers to § 1.2.1.
+- Choice is determined by concepts → Modality is not a property of the phenomenon [reference]: In § 4.1.1, the author refers to § 1.2.5.
+- Motivation is the direction of change → Beginning and end are a single concept distinguished by direction [reference]: In § 4.1.3, the author refers to § 1.3.2.
+- The phenomenon has neither cause nor effect → Cause and effect involve no necessity [reference]: In § 4.2, the author refers to § 1.2.1.
+- The phenomenon has neither cause nor effect → Beginning and end are a single concept distinguished by direction [reference]: In § 4.2, the author refers to § 1.3.2.
+- The phenomenon has neither cause nor effect → Time is not a flash, an extension, or a background [reference]: In § 4.2, the author refers to § 1.4.1.
+- Purpose is the direction of cause and effect → Cause and effect involve no necessity [reference]: In § 4.2.1, the author refers to § 1.2.1.
+- Purpose is the direction of cause and effect → Beginning and end are a single concept distinguished by direction [reference]: In § 4.2.1, the author refers to § 1.3.2.
+- Purpose is the direction of cause and effect → No order is prescribed [reference]: In § 4.2.1, the author refers to § 1.2.3.
+- Action without an agent → The "I" is a distinction, not that which distinguishes [reference]: In § 4.2.2, the author refers to § 2.2.1.
+- Value is a relation to preference → Number is a distinction [reference]: In § 5.2, the author refers to § 6.9.
+- Value is a relation to preference → The model introduces no properties of the phenomenon [reference]: In § 5.2, the author refers to § 1.1.9.
+- Good and evil are one concept of a boundary → Beginning and end are a single concept distinguished by direction [reference]: In § 5.3, the author refers to § 1.3.2.
+- Good and evil are one concept of a boundary → Truth and falsehood exist only in relation to each other [reference]: In § 5.3, the author refers to § 6.2.
+- Good and evil are one concept of a boundary → There is no one who can be mistaken [reference]: In § 5.3, the author refers to § 6.3.
+- Good and evil are one concept of a boundary → Value is a relation to preference [reference]: In § 5.3, the author refers to § 5.2.
+- Good and evil are one concept of a boundary → The "I" is a distinction, not that which distinguishes [reference]: In § 5.3, the author refers to § 2.2.1.
+- Good and evil are one concept of a boundary → The model introduces no properties of the phenomenon [reference]: In § 5.3, the author refers to § 1.1.9.
+- Justice is a concept of correspondence between an act and retribution → Experience is a relation among concepts [reference]: In § 5.4, the author refers to § 1.2.8.
+- Justice is a concept of correspondence between an act and retribution → Beginning and end are a single concept distinguished by direction [reference]: In § 5.4, the author refers to § 1.3.2.
+- Justice is a concept of correspondence between an act and retribution → The "I" is a distinction, not that which distinguishes [reference]: In § 5.4, the author refers to § 2.2.1.
+- Conscience is correspondence between an act and a norm → Justice is a concept of correspondence between an act and retribution [reference]: In § 5.5, the author refers to § 5.4.
+- Conscience is correspondence between an act and a norm → Beginning and end are a single concept distinguished by direction [reference]: In § 5.5, the author refers to § 1.3.2.
+- Conscience is correspondence between an act and a norm → The "I" is a distinction, not that which distinguishes [reference]: In § 5.5, the author refers to § 2.2.1.
+- Suffering is inconsistency among concepts → Beginning and end are a single concept distinguished by direction [reference]: In § 5.6, the author refers to § 1.3.2.
+- Suffering is inconsistency among concepts → The model introduces no properties of the phenomenon [reference]: In § 5.6, the author refers to § 1.1.9.
+- Suffering is inconsistency among concepts → The "I" is a distinction, not that which distinguishes [reference]: In § 5.6, the author refers to § 2.2.1.
+- Suffering is inconsistency among concepts → Cause and effect involve no necessity [reference]: In § 5.6, the author refers to § 1.2.1.
+- Love is distinguishing the other as oneself → Beginning and end are a single concept distinguished by direction [reference]: In § 5.7, the author refers to § 1.3.2.
+- Beauty is the distinction through which consistency is experienced → Experience is a relation among concepts [reference]: In § 5.8, the author refers to § 1.2.8.
+- Beauty is the distinction through which consistency is experienced → Beginning and end are a single concept distinguished by direction [reference]: In § 5.8, the author refers to § 1.3.2.
+- Art structures the phenomenon in a medium → Beauty is the distinction through which consistency is experienced [reference]: In § 5.9, the author refers to § 5.8.
+- Truth and falsehood exist only in relation to each other → Reality and illusion exist only in relation to each other [reference]: In § 6.2, the author refers to § 1.1.4.
+- Truth and falsehood exist only in relation to each other → Beginning and end are a single concept distinguished by direction [reference]: In § 6.2, the author refers to § 1.3.2.
+- Truth and falsehood exist only in relation to each other → The "I" is a distinction, not that which distinguishes [reference]: In § 6.2, the author refers to § 2.2.1.
+- There is no one who can be mistaken → The model introduces no properties of the phenomenon [reference]: In § 6.3, the author refers to § 1.1.9.
+- Error is inconsistency among concepts → The model introduces no properties of the phenomenon [reference]: In § 6.4, the author refers to § 1.1.9.
+- Proof is a structure of consistency among concepts → Experience is a relation among concepts [reference]: In § 6.5, the author refers to § 1.2.8.
+- Logic is a system of distinctions → There is no first concept [reference]: In § 6.6, the author refers to § 1.2.6.
+- Logic is a system of distinctions → The model introduces no properties of the phenomenon [reference]: In § 6.6, the author refers to § 1.1.9.
+- Knowledge is not the verification of reliability → There is no first concept [reference]: In § 6.7, the author refers to § 1.2.6.
+- Knowledge is not the verification of reliability → The "I" is a distinction, not that which distinguishes [reference]: In § 6.7, the author refers to § 2.2.1.
+- Language is a system that structures the phenomenon → There is no first concept [reference]: In § 6.8, the author refers to § 1.2.6.
+- Number is a distinction → There is no first concept [reference]: In § 6.9, the author refers to § 1.2.6.
+- Science is the conceptualization of the phenomenon → Experience is a relation among concepts [reference]: In § 6.10, the author refers to § 1.2.8.
+- A theory is a concept made up of concepts → Experience is a relation among concepts [reference]: In § 6.11, the author refers to § 1.2.8.
+- A theory is a concept made up of concepts → There is no first concept [reference]: In § 6.11, the author refers to § 1.2.6.
+- Understanding is correspondence among concepts → Experience is a relation among concepts [reference]: In § 6.12, the author refers to § 1.2.8.
+- Development develops nothing → Change is not a transition [reference]: In § 7.1, the author refers to § 1.2.4.
+- Development develops nothing → Purpose is the direction of cause and effect [reference]: In § 7.1, the author refers to § 4.2.1.
+- Development develops nothing → There is no first concept [reference]: In § 7.1, the author refers to § 1.2.6.
+- Culture has no bearer → Time is not a flash, an extension, or a background [reference]: In § 7.4, the author refers to § 1.4.1.
+- Culture has no bearer → The "I" is a distinction, not that which distinguishes [reference]: In § 7.4, the author refers to § 2.2.1.
+- Society is a concept made up of concepts → The "I" is a distinction, not that which distinguishes [reference]: In § 7.5, the author refers to § 2.2.1.
+- Power belongs to no one → Cause and effect involve no necessity [reference]: In § 7.6, the author refers to § 1.2.1.
+- Power belongs to no one → The phenomenon has no free will [reference]: In § 7.6, the author refers to § 4.1.
+- AI does not exist outside experiencing → The "I" is a distinction, not that which distinguishes [reference]: In § 7.7, the author refers to § 2.2.1.
+- Learning is the refinement of concepts → Action without an agent [reference]: In § 7.8, the author refers to § 4.2.2.
+- History is a concept of the world's past → Time is not a flash, an extension, or a background [reference]: In § 7.9, the author refers to § 1.4.1.
+- History is a concept of the world's past → Learning is the refinement of concepts [reference]: In § 7.9, the author refers to § 7.8.
+- Test: Doubt → The "I" is a distinction, not that which distinguishes [reference]: In this example, the author refers to § 2.2.1.

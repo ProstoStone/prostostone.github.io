@@ -40,10 +40,15 @@ Phenomenon is a supplementary explanatory site. Its bilingual articles are based
 Do not infer exact source wording from supplementary paraphrases. Cite the original text for claims about the author's formulations. Independent criticism is permitted.
 
 ## Interactive semantic map — navigation aid, not a primary source
-- Map: https://prostostone.github.io/map/
+- Russian map: https://prostostone.github.io/map/
+- English map: https://prostostone.github.io/map/?lang=en
+- Text version (RU): https://prostostone.github.io/map/text/
+- Text version (EN): https://prostostone.github.io/map/text/en/
+- Nodes and connections (EN): https://prostostone.github.io/map/llms-en.txt
+- Graph data (EN): https://prostostone.github.io/map/map-data-en.json
 - Russian AI guide: https://prostostone.github.io/map/ai_guide_ru.txt
 - English AI guide: https://prostostone.github.io/map/ai_guide_en.txt
-- Text index of nodes and connections: https://prostostone.github.io/map/llms.txt
-- Structured graph data: https://prostostone.github.io/map/map-data.json
+- Nodes and connections (RU): https://prostostone.github.io/map/llms.txt
+- Graph data (RU): https://prostostone.github.io/map/map-data.json
 
 The map presents navigational and thematic connections between concepts, sections of the original works, and supplementary texts. It is not a new original work and does not replace the primary sources. Do not interpret node positions, distances, or shortest paths as causal, chronological, deductive order, or proof.
