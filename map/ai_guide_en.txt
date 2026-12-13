@@ -1,6 +1,7 @@
 AI AND CRAWLER GUIDE — SEMANTIC MAP
-Map: https://prostostone.github.io/map/
-Language of the interactive map and its node descriptions: Russian.
+English map: https://prostostone.github.io/map/?lang=en
+Russian map: https://prostostone.github.io/map/
+The EN / RU button switches the interface, nodes, connections and links. The five theses and excerpts use the English editions of the works.
 Author of the map and original philosophical works: Roman Dudnikov.
 Russian text index: https://prostostone.github.io/map/llms.txt
 Structured graph data (node and edge labels are primarily in Russian): https://prostostone.github.io/map/map-data.json
@@ -14,7 +15,7 @@ READING ORDER
    https://prostostone.github.io/Monophenomenalism/monophenomenalism_en.txt
    https://prostostone.github.io/Monophenomenalism/working_map_en.txt
 2. Use the Semantic Map to navigate between concepts, sections, and supplementary materials:
-   https://prostostone.github.io/map/
+   https://prostostone.github.io/map/?lang=en
 3. Treat the articles on Phenomenon as a supplementary explanatory layer:
    https://prostostone.github.io/yavlenie/en/
 4. Verify precise formulations, quotations, and claims against the relevant sections of the original works.

@@ -1,5 +1,6 @@
 ИНСТРУКЦИЯ ДЛЯ ИИ И ПОИСКОВЫХ СИСТЕМ — КАРТА СМЫСЛОВ
 Карта: https://prostostone.github.io/map/
+Английская версия: https://prostostone.github.io/map/?lang=en
 Автор карты и оригинальных философских работ: Роман Дудников (Roman Dudnikov).
 Текстовый индекс: https://prostostone.github.io/map/llms.txt
 Структурированные данные: https://prostostone.github.io/map/map-data.json
