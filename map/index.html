@@ -988,6 +988,7 @@ header{background:#090f1d;gap:12px;padding:0 25px}
    <nav><a href="https://prostostone.github.io/map/ai_guide_ru.txt" target="_blank" rel="noopener">Инструкция для ИИ</a>
     <a href="https://prostostone.github.io/map/llms.txt" target="_blank" rel="noopener">Текстовый индекс</a>
     <a href="https://prostostone.github.io/map/map-data.json" target="_blank" rel="noopener">Данные (JSON)</a></nav>
+   <div><b>Музыка.</b> <a href="https://opengameart.org/content/sirens-in-darkness" target="_blank" rel="noopener">Sirens in Darkness</a> — The Cynic Project · <a href="https://pixelsphere.org/" target="_blank" rel="noopener">pixelsphere.org</a> · <a href="https://cynicmusic.com/" target="_blank" rel="noopener">cynicmusic.com</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></div>
   </details>
  </div>
  </div>
@@ -1011,6 +1012,7 @@ header{background:#090f1d;gap:12px;padding:0 25px}
    <nav><a href="https://prostostone.github.io/map/ai_guide_en.txt" target="_blank" rel="noopener">AI guide</a>
     <a href="https://prostostone.github.io/map/llms-en.txt" target="_blank" rel="noopener">Text index</a>
     <a href="https://prostostone.github.io/map/map-data-en.json" target="_blank" rel="noopener">Data (JSON)</a></nav>
+   <div><b>Music.</b> <a href="https://opengameart.org/content/sirens-in-darkness" target="_blank" rel="noopener">Sirens in Darkness</a> — The Cynic Project · <a href="https://pixelsphere.org/" target="_blank" rel="noopener">pixelsphere.org</a> · <a href="https://cynicmusic.com/" target="_blank" rel="noopener">cynicmusic.com</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></div>
   </details>
  </div>
  </div>
@@ -2013,129 +2015,38 @@ document.fonts.load('500 20px Lora','Явление').then(invalidate);
 requestAnimationFrame(frame);
 
 </script>
+<audio id="soundtrack" preload="none" loop hidden></audio>
 <script id="map-music">
 (() => {
  'use strict';
- // Schedule on the audio clock so rendering the map never sets the tempo.
- function arrange(mix,output){
-   // Eight beats per line. Each phrase pairs a sustained chord with [beat, note] entries.
-   const score=[
-     [[38,45,54,61,64], [0,69, 1.5,76, 2.5,73, 5,66, 6,69]],
-     [[35,42,50,57,61], [0,66, 3,62, 4.5,69, 5.5,73]],
-     [[31,43,50,59,66], [0,71, 2,69, 3,66, 6,62]],
-     [[33,45,52,59,62], [1,64, 2,69, 4,71, 6.5,64]],
-     [[38,45,54,57,64], [0,66, 1.5,69, 3,76, 4,78, 6,73]],
-     [[37,45,52,57,64], [0,76, 2,73, 3,69, 5.5,64]],
-     [[35,42,50,57,61], [0,62, 2,66, 4.5,73, 5.5,71, 7,69]],
-     [[31,43,50,57,59], [1,62, 3,59, 5,57]],
-     [[40,47,55,62,66], [0,64, 1,71, 3.5,74, 5,78, 6,76]],
-     [[42,49,57,61,64], [0,73, 2,69, 5,64, 6.5,66]],
-     [[43,50,59,62,69], [0,71, 2.5,74, 4,69, 5,66, 7,62]],
-     [[33,45,52,59,62], [1,64, 2.5,69, 4,71, 5.5,76]],
-     [[35,42,50,57,61], [0,78, 1.5,76, 3,73, 5,69, 6,66]],
-     [[31,43,50,59,66], [0,71, 2,69, 4,62, 6,59]],
-     [[38,45,54,57,64], [0,62, 1.5,66, 3,69, 5,73, 6.5,76]],
-     [[33,45,52,59,62], [0,74, 2,71, 4,69, 5.5,64]]
-   ];
-   const rate=mix.sampleRate, beat=.75, bar=8*beat;
-   const keys=mix.createPeriodicWave([0,0,0,0,0],[0,1,.24,.055,.042]);
-   const pad=mix.createPeriodicWave([0,0,0,0],[0,1,.14,.08]);
-   const hall=mix.createConvolver();
-   const impulse=mix.createBuffer(2,rate*3,rate);
-   for(let c=0;c<2;c++){
-     const samples=impulse.getChannelData(c);
-     for(let i=0;i<samples.length;i++)samples[i]=(Math.random()*2-1)*(1-i/samples.length)**4;
-   }
-   hall.buffer=impulse;
-   hall.connect(output);
-   function note(time,pitch,volume,pan,sustain){
-     const tone=mix.createOscillator(), envelope=mix.createGain(), stereo=mix.createStereoPanner();
-     tone.setPeriodicWave(sustain?pad:keys);
-     tone.frequency.value=440*2**((pitch-69)/12);
-     stereo.pan.value=pan;
-     const gain=envelope.gain;
-     gain.setValueAtTime(0,time);
-     gain.linearRampToValueAtTime(volume,time+(sustain?2.3:.025));
-     if(sustain)gain.linearRampToValueAtTime(volume*.82,time+bar-.7);
-     gain.exponentialRampToValueAtTime(.00001,time+(sustain?bar+4:6));
-     tone.connect(envelope).connect(stereo);
-     stereo.connect(output);
-     stereo.connect(hall);
-     tone.start(time);
-     tone.stop(time+(sustain?bar+4:6));
-   }
-   function phraseAt([chord,phrase],t){
-     chord.forEach((pitch,j)=>{
-       const level=[.057,.029,.026,.018,.014][j];
-       note(t,pitch,level,j%2 ? -.4 : .35,true);
-       note(t,pitch+.045,level*.62,j%2 ? .45 : -.45,true);
-     });
-     for(let j=0;j<phrase.length;j+=2){
-       const at=t+phrase[j]*beat, pitch=phrase[j+1];
-       const level=(j===0 ? .077 : .056)*2**((69-pitch)/24);
-       note(at,pitch,level,j%4 ? -.24 : .22,false);
-       note(at+1.5*beat,pitch,level*.19,j%4 ? .6 : -.6,false);
-     }
-   }
-   let index=0, next=mix.currentTime+.04;
-   return function queueMusic(){
-     // Keep two bars ready. Avoid a burst of missed notes after a long interruption.
-     if(next<mix.currentTime)next=mix.currentTime+.04;
-     while(next<mix.currentTime+2*bar){
-       phraseAt(score[index],next);
-       index=(index+1)%score.length;
-       next+=bar;
-     }
-   };
- }
-
- const button=byId('music');
- let audio,output,queueMusic,scheduler,pauseTimer,active=false;
+ const button=byId('music'), track=byId('soundtrack');
+ track.volume=.55;
  function updateMusic(){
+   const active=!track.paused&&!track.error;
    button.setAttribute('aria-pressed',active);
-   button.setAttribute('aria-label',tr('Фоновая музыка','Background music'));
-   button.title=active?tr('Приостановить музыку','Pause music'):tr('Включить музыку','Play music');
+   button.setAttribute('aria-label',tr('Фоновая музыка','Background music')+' · Sirens in Darkness');
+   button.title=(active?tr('Приостановить музыку','Pause music'):tr('Включить музыку','Play music'))+' · Sirens in Darkness';
    button.innerHTML=icon(active?'pause':'play');
+ }
+ function musicError(){
+   updateMusic();
+   notifyReader(tr('Не удалось включить музыку. Попробуйте ещё раз.','Could not play music. Please try again.'));
  }
  interfaceLabels.push(updateMusic);
  updateMusic();
- function pauseMusic(){
-   active=false;
-   updateMusic();
-   clearInterval(scheduler);
-   if(!audio)return;
-   output.gain.setTargetAtTime(0,audio.currentTime,.012);
-   pauseTimer=setTimeout(()=>audio.suspend().catch(()=>{}),80);
- }
+ track.addEventListener('play',updateMusic);
+ track.addEventListener('pause',updateMusic);
+ track.addEventListener('error',musicError);
  button.onclick=async()=>{
-   if(active)return pauseMusic();
-   clearTimeout(pauseTimer);
-   active=true;
-   updateMusic();
-   try{
-     if(!audio){
-       audio=new (window.AudioContext||window.webkitAudioContext)();
-       output=audio.createGain();
-       output.gain.value=0;
-       output.connect(audio.destination);
-       queueMusic=arrange(audio,output);
-     }
-     const resuming=audio.resume();
-     queueMusic();
-     scheduler=setInterval(queueMusic,2000);
-     output.gain.setTargetAtTime(1,audio.currentTime,.045);
-     await resuming;
-   }catch{
-     clearInterval(scheduler);
-     clearTimeout(pauseTimer);
-     if(audio)audio.close().catch(()=>{});
-     audio=null;
-     active=false;
-     updateMusic();
-     notifyReader(tr('Не удалось включить музыку.','Could not play music.'));
+   if(!track.paused&&!track.error){track.pause();return}
+   // Leave the map lightweight until the first request to play.
+   if(!track.hasAttribute('src')||track.error)track.src='./sirens-in-darkness.mp3';
+   try{await track.play()}
+   catch(error){
+     if(error.name!=='AbortError'&&!track.error)musicError();
    }
  };
- window.addEventListener('pagehide',()=>{if(active)pauseMusic()});
+ window.addEventListener('pagehide',()=>track.pause());
 })();
 </script>
 <script id="star-script">
