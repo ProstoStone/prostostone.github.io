@@ -926,7 +926,8 @@ header{background:#090f1d;gap:12px;padding:0 25px}
    <div id="hint"><i data-icon="mouse"></i><span>Вращайте мышью · Приблизьте для деталей</span></div>
    <div class="actions">
     <div class="combo">
-     <button id="spin" aria-pressed="false" class="square" aria-label="Автовращение" title="Автовращение"><i data-icon="play"></i></button>
+     <button id="spin" aria-pressed="false" class="square" aria-label="Автовращение" title="Автовращение"><i data-icon="orbit"></i></button>
+     <button id="music" aria-pressed="false" class="square" aria-label="Фоновая музыка" title="Включить музыку"><i data-icon="play"></i></button>
      <button id="home" class="square" title="Исходный вид" aria-label="Исходный вид"><i data-icon="reset"></i></button>
     </div>
     <div class="combo">
@@ -971,6 +972,7 @@ header{background:#090f1d;gap:12px;padding:0 25px}
  <p>Карта связывает понятия монофеноменализма с работами Романа Дудникова и статьями сайта «Явление». Начать можно с любого вопроса. В карточках узлов есть ссылки на соответствующие тексты.</p>
  <p>В центре — «Явление». Расположение узлов служит для чтения. Расстояния и размеры условны. Линии показывают связи между понятиями и текстами, без причинного или временного порядка.</p>
  <p><b>Поворачивайте</b> карту мышью или пальцем. Колесо и жест двумя пальцами меняют масштаб. Для сдвига потяните с Shift или правой кнопкой мыши. Два пальца также перемещают карту.</p>
+ <p>Значок поворота вокруг оси внизу включает и останавливает вращение карты. Кнопка ▶ рядом управляет фоновой музыкой.</p>
  <p><b>Выберите узел</b>, чтобы увидеть соседние темы и пояснения к связям. Нажатие на линию открывает оба её конца. При увеличении появляются подписи малых узлов. Цветные метки сверху включают и скрывают группы.</p>
  <p>Кнопка <b>«Найти связь с…»</b> строит кратчайший путь до выбранного узла. Каждая линия сопровождается пояснением. Длина пути показывает число переходов по карте.</p>
  <p>Кнопка <b>«В фокусе»</b> показывает выбранный узел и всех его соседей, включая скрытые группы. В этом режиме расположение меняется для удобства чтения. Чтобы вернуться, нажмите на плашку над картой.</p>
@@ -993,6 +995,7 @@ header{background:#090f1d;gap:12px;padding:0 25px}
   <p>The map connects concepts in monophenomenalism with Roman Dudnikov’s works and articles on Phenomenon. Start with any question and follow the links in the node panels to read the relevant texts.</p>
   <p>“Phenomenon” is at the center. The layout, distances, and sizes help you read the map. Lines connect concepts and texts without implying a causal or temporal order.</p>
   <p><b>Rotate</b> by dragging with a mouse or one finger. Zoom with the wheel or pinch with two fingers. To pan, hold Shift while dragging, drag with the right mouse button, or use two fingers.</p>
+  <p>The rotation icon at the bottom starts and stops map rotation. The ▶ button next to it plays or pauses the background music.</p>
   <p><b>Select a node</b> to see related topics and explanations of the links. Select a line to explore both ends. Zoom in for more labels. Use the colored filters above the map to show or hide groups.</p>
   <p><b>Find a path to…</b> shows a shortest path to another node. Each step has an explanation. The length of the path counts the connections on the map.</p>
   <p><b>Focus</b> shows the selected node and its immediate neighbors, including hidden groups. Use the button above the map to return to the full view.</p>
@@ -1144,6 +1147,7 @@ const icons={
  book:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',
  fit:'M4 10V4H10 M14 4H20V10 M20 14V20H14 M10 20H4V14 M15 12A3 3 0 1 1 9 12 3 3 0 1 1 15 12',
  plus:'M5 12H19M12 5V19',minus:'M5 12H19',reset:'M4 4V10H10M4 10A8.3 8.3 0 1 1 5 17',
+ orbit:'M8 7.5C4.4 8.2 2 10 2 12.5c0 3 4.5 5 10 5s10-2 10-5c0-2.5-2.4-4.3-6-5 M9 14.5l3.3 3-3.3 3 M12 3V12',
  play:'M7 4L20 12 7 20Z',pause:'M8 5V19M16 5V19',mouse:'M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0ZM12 6V10',
  back:'M15 5L8 12L15 19',next:'M9 5L16 12L9 19',panel:'M3 4H21V20H3ZM14 4V20',
  link:'M8 6H5A1 1 0 0 0 4 7V19A1 1 0 0 0 5 20H17A1 1 0 0 0 18 19V16M13 4H20V11M20 4L10 14'
@@ -1825,7 +1829,7 @@ function centerOn(n){
  fly({...snapshot(),panX:0,panY:0,pivot:localView?[0,0,0]:n.xyz.slice(),zoom:localView?1:n.g==='detail'?Math.max(zoom,2.2):clamp(zoom,1,1.6)});
 }
 function stopSpin(){
- playing=false;byId('spin').innerHTML=icon('play');byId('spin').setAttribute('aria-pressed',false);
+ playing=false;byId('spin').setAttribute('aria-pressed',false);
 }
 function reset(){
  if(location.hash.startsWith('#node=')){
@@ -1973,7 +1977,7 @@ graph.addEventListener('wheel',e=>{
 },{passive:false});
 byId('spin').onclick=()=>{
  if(playing){stopSpin();return}
- clearHover();playing=true;byId('spin').setAttribute('aria-pressed',true);byId('spin').innerHTML=icon('pause');
+ clearHover();playing=true;byId('spin').setAttribute('aria-pressed',true);
 };
 byId('more').onclick=()=>zoomAt(1.25);
 byId('less').onclick=()=>zoomAt(.8);
@@ -2008,6 +2012,131 @@ document.fonts.ready.then(invalidate);
 document.fonts.load('500 20px Lora','Явление').then(invalidate);
 requestAnimationFrame(frame);
 
+</script>
+<script id="map-music">
+(() => {
+ 'use strict';
+ // Schedule on the audio clock so rendering the map never sets the tempo.
+ function arrange(mix,output){
+   // Eight beats per line. Each phrase pairs a sustained chord with [beat, note] entries.
+   const score=[
+     [[38,45,54,61,64], [0,69, 1.5,76, 2.5,73, 5,66, 6,69]],
+     [[35,42,50,57,61], [0,66, 3,62, 4.5,69, 5.5,73]],
+     [[31,43,50,59,66], [0,71, 2,69, 3,66, 6,62]],
+     [[33,45,52,59,62], [1,64, 2,69, 4,71, 6.5,64]],
+     [[38,45,54,57,64], [0,66, 1.5,69, 3,76, 4,78, 6,73]],
+     [[37,45,52,57,64], [0,76, 2,73, 3,69, 5.5,64]],
+     [[35,42,50,57,61], [0,62, 2,66, 4.5,73, 5.5,71, 7,69]],
+     [[31,43,50,57,59], [1,62, 3,59, 5,57]],
+     [[40,47,55,62,66], [0,64, 1,71, 3.5,74, 5,78, 6,76]],
+     [[42,49,57,61,64], [0,73, 2,69, 5,64, 6.5,66]],
+     [[43,50,59,62,69], [0,71, 2.5,74, 4,69, 5,66, 7,62]],
+     [[33,45,52,59,62], [1,64, 2.5,69, 4,71, 5.5,76]],
+     [[35,42,50,57,61], [0,78, 1.5,76, 3,73, 5,69, 6,66]],
+     [[31,43,50,59,66], [0,71, 2,69, 4,62, 6,59]],
+     [[38,45,54,57,64], [0,62, 1.5,66, 3,69, 5,73, 6.5,76]],
+     [[33,45,52,59,62], [0,74, 2,71, 4,69, 5.5,64]]
+   ];
+   const rate=mix.sampleRate, beat=.75, bar=8*beat;
+   const keys=mix.createPeriodicWave([0,0,0,0,0],[0,1,.24,.055,.042]);
+   const pad=mix.createPeriodicWave([0,0,0,0],[0,1,.14,.08]);
+   const hall=mix.createConvolver();
+   const impulse=mix.createBuffer(2,rate*3,rate);
+   for(let c=0;c<2;c++){
+     const samples=impulse.getChannelData(c);
+     for(let i=0;i<samples.length;i++)samples[i]=(Math.random()*2-1)*(1-i/samples.length)**4;
+   }
+   hall.buffer=impulse;
+   hall.connect(output);
+   function note(time,pitch,volume,pan,sustain){
+     const tone=mix.createOscillator(), envelope=mix.createGain(), stereo=mix.createStereoPanner();
+     tone.setPeriodicWave(sustain?pad:keys);
+     tone.frequency.value=440*2**((pitch-69)/12);
+     stereo.pan.value=pan;
+     const gain=envelope.gain;
+     gain.setValueAtTime(0,time);
+     gain.linearRampToValueAtTime(volume,time+(sustain?2.3:.025));
+     if(sustain)gain.linearRampToValueAtTime(volume*.82,time+bar-.7);
+     gain.exponentialRampToValueAtTime(.00001,time+(sustain?bar+4:6));
+     tone.connect(envelope).connect(stereo);
+     stereo.connect(output);
+     stereo.connect(hall);
+     tone.start(time);
+     tone.stop(time+(sustain?bar+4:6));
+   }
+   function phraseAt([chord,phrase],t){
+     chord.forEach((pitch,j)=>{
+       const level=[.057,.029,.026,.018,.014][j];
+       note(t,pitch,level,j%2 ? -.4 : .35,true);
+       note(t,pitch+.045,level*.62,j%2 ? .45 : -.45,true);
+     });
+     for(let j=0;j<phrase.length;j+=2){
+       const at=t+phrase[j]*beat, pitch=phrase[j+1];
+       const level=(j===0 ? .077 : .056)*2**((69-pitch)/24);
+       note(at,pitch,level,j%4 ? -.24 : .22,false);
+       note(at+1.5*beat,pitch,level*.19,j%4 ? .6 : -.6,false);
+     }
+   }
+   let index=0, next=mix.currentTime+.04;
+   return function queueMusic(){
+     // Keep two bars ready. Avoid a burst of missed notes after a long interruption.
+     if(next<mix.currentTime)next=mix.currentTime+.04;
+     while(next<mix.currentTime+2*bar){
+       phraseAt(score[index],next);
+       index=(index+1)%score.length;
+       next+=bar;
+     }
+   };
+ }
+
+ const button=byId('music');
+ let audio,output,queueMusic,scheduler,pauseTimer,active=false;
+ function updateMusic(){
+   button.setAttribute('aria-pressed',active);
+   button.setAttribute('aria-label',tr('Фоновая музыка','Background music'));
+   button.title=active?tr('Приостановить музыку','Pause music'):tr('Включить музыку','Play music');
+   button.innerHTML=icon(active?'pause':'play');
+ }
+ interfaceLabels.push(updateMusic);
+ updateMusic();
+ function pauseMusic(){
+   active=false;
+   updateMusic();
+   clearInterval(scheduler);
+   if(!audio)return;
+   output.gain.setTargetAtTime(0,audio.currentTime,.012);
+   pauseTimer=setTimeout(()=>audio.suspend().catch(()=>{}),80);
+ }
+ button.onclick=async()=>{
+   if(active)return pauseMusic();
+   clearTimeout(pauseTimer);
+   active=true;
+   updateMusic();
+   try{
+     if(!audio){
+       audio=new (window.AudioContext||window.webkitAudioContext)();
+       output=audio.createGain();
+       output.gain.value=0;
+       output.connect(audio.destination);
+       queueMusic=arrange(audio,output);
+     }
+     const resuming=audio.resume();
+     queueMusic();
+     scheduler=setInterval(queueMusic,2000);
+     output.gain.setTargetAtTime(1,audio.currentTime,.045);
+     await resuming;
+   }catch{
+     clearInterval(scheduler);
+     clearTimeout(pauseTimer);
+     if(audio)audio.close().catch(()=>{});
+     audio=null;
+     active=false;
+     updateMusic();
+     notifyReader(tr('Не удалось включить музыку.','Could not play music.'));
+   }
+ };
+ window.addEventListener('pagehide',()=>{if(active)pauseMusic()});
+})();
 </script>
 <script id="star-script">
 // A single background star. The transparent control supplies a larger touch target.
