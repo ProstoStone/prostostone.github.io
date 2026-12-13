@@ -2292,7 +2292,7 @@ const parts=()=>tr(
  ['на крыле бабочки','в сердце','на парусе','на хвосте кита','на радужке глаза','на кольце Сатурна','на ухе кошки','на серпе месяца','на склоне горы','на зубце короны','на стволе дерева','на щупальце медузы'],
  ['a butterfly wing','part of the heart','a sail','the whale’s tail','the iris','a ring of Saturn','a cat’s ear','part of the crescent','a mountain slope','a point of the crown','the trunk','a tentacle','the edge of the vase','a facial profile']
 )
-let level=0,pair,az,tilt,seen,star,muted=true,audio,drag,move,guide=false
+let level=0,pair,az,tilt,seen,star,muted=false,audio,drag,move,guide=false
 let view=-1, lastStatus, raf=0, last=-1000, pressed=false
 
 
@@ -2552,12 +2552,22 @@ function sky(){
   if(u>.84&&i%3===0){c.fillRect(x-3,y,6,.7);c.fillRect(x,y-3,.7,6)}
  }
 }
-function ring(i){
+function enableSound(){
  if(muted)return
  try{
   audio=audio||new (window.AudioContext||window.webkitAudioContext)()
-  audio.resume()
-  ;[0,7,12].forEach((n,j)=>{
+  if(audio.state!=='running')audio.resume().catch(()=>{})
+ }catch{muted=true;$('sound').hidden=true}
+}
+function closeSound(){
+ if(audio){audio.close().catch(()=>{});audio=null}
+}
+function ring(i){
+ if(muted)return
+ enableSound()
+ if(!audio)return
+ try{
+  [0,7,12].forEach((n,j)=>{
    const a=audio,o=a.createOscillator(),v=a.createGain(),t=a.currentTime+j*.11
    o.frequency.value=293.66*2**((n+3*i)/12)
    v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.055,t+.025);v.gain.exponentialRampToValueAtTime(.0001,t+1.6)
@@ -2766,7 +2776,12 @@ $('resume').onclick=()=>help(false)
 $('close').onclick=()=>root.close()
 root.oncancel=e=>{if(!$('info').hidden){e.preventDefault();help(false)}}
 root.onclick=e=>{if(e.target===root)root.close()}
-$('sound').onclick=()=>{muted=!muted;ring(0);ui()}
+$('sound').onclick=()=>{
+ muted=!muted
+ if(muted)closeSound()
+ else ring(0)
+ ui()
+}
 $('first').onclick=()=>turn(0)
 $('second').onclick=()=>turn(1)
 function compare(){
@@ -2795,13 +2810,15 @@ function tick(t){
 root.onclose=()=>{
  cancelAnimationFrame(raf)
  drag=tap=move=null
- if(audio){audio.close().catch(()=>{});audio=null}
+ closeSound()
  portal.focus({preventScroll:true})
 }
 new ResizeObserver(()=>{if(root.open)sky()}).observe(root)
 return ()=>{
  help(false)
  root.showModal()
+ // Unlock sound on the star tap, before any move or delayed reveal.
+ enableSound()
  if(!pair)start(0)
  else ui()
  sky()
