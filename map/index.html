@@ -1906,16 +1906,16 @@ function resize(){
 function colorToRgb(col){return 'rgba('+[1,3,5].map(i=>parseInt(col.slice(i,i+2),16)).join(',')+','}
 function sprite(col,core=false){
  const key=col+core;if(sprites.has(key))return sprites.get(key);
- const p=document.createElement('canvas');p.width=p.height=core?660:180;
- const pen=p.getContext('2d'),size=p.width/2;pen.translate(size,size);
+ const size=core?330:90,p=document.createElement('canvas');p.width=p.height=Math.round(size*2*1.1);
+ const pen=p.getContext('2d');pen.translate(p.width/2,p.height/2);
  const r=size/(core?3.9:4.7);
  const rgb=colorToRgb(col);
  const channels=[1,3,5].map(i=>parseInt(col.slice(i,i+2),16));
  const peak=Math.max(...channels);
  const tint='rgba('+channels.map(c=>Math.max(0,Math.round(peak-(peak-c)*1.24))).join(',')+',';
- glow(pen,0,0,tint,size,core?.36:.26);
- glow(pen,0,0,tint,r*2.55,.48);
- glow(pen,0,0,rgb,r*1.52,.52);
+ glow(pen,0,0,tint,size*1.1,(core?.36:.26)*1.2);
+ glow(pen,0,0,tint,r*2.55*1.1,.48*1.2);
+ glow(pen,0,0,rgb,r*1.52*1.1,.52*1.2);
  if(core){
    for(let j=0;j<39;j++){
      pen.beginPath();
@@ -1947,7 +1947,8 @@ function sprite(col,core=false){
  }
  const radius=core?r*.77:r;
  const g=pen.createRadialGradient(-radius*.17,-radius*.2,0,0,0,radius);
- g.addColorStop(0,'#ffffff');g.addColorStop(core?.34:.17,'#f8ffff');g.addColorStop(.63,col);g.addColorStop(1,tint+'.86)');
+ const luminous='rgb('+channels.map(c=>Math.min(255,Math.round(c*1.12))).join(',')+')';
+ g.addColorStop(0,'#ffffff');g.addColorStop(core?.38:.19,'#fcffff');g.addColorStop(.63,luminous);g.addColorStop(1,tint+'.86)');
  pen.fillStyle=g;pen.beginPath();pen.arc(0,0,radius,0,tau);pen.fill();
  sprites.set(key,p);return p;
 }
@@ -2037,7 +2038,8 @@ function network(){
    if(detail&&!n.main&&!n.near)alpha*=.76;
    ctx.globalAlpha=alpha;
    const radius=n.radius*(n.main?1.19:1),ext=radius*(special?3.9:4.7);
-   ctx.drawImage(sprite(n.color,special),n.x-ext,n.y-ext,ext*2,ext*2);
+   const glowExtent=ext*1.1;
+   ctx.drawImage(sprite(n.color,special),n.x-glowExtent,n.y-glowExtent,glowExtent*2,glowExtent*2);
    if((!detail&&n.g!=='essay'&&n.g!=='compare'&&!special)||n.main||n.near){
      ctx.lineWidth=mobile?(main?1.2:.66):main?1.7:1;
      ctx.beginPath();ctx.arc(n.x,n.y,radius*(special?1.58:1.5)+(main?4:1),0,tau);
