@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+ <rect width="64" height="64" fill="#070e19"/>
+ <g fill="none" stroke="#71efdc" stroke-width="1.15">
+  <g id="ring">
+   <ellipse cx="32" cy="32" rx="12" ry="24"/>
+   <ellipse cx="32" cy="32" rx="12" ry="24" transform="rotate(15 32 32)"/>
+   <ellipse cx="32" cy="32" rx="12" ry="24" transform="rotate(30 32 32)"/>
+  </g>
+  <use href="#ring" transform="rotate(45 32 32)"/>
+  <use href="#ring" transform="rotate(90 32 32)"/>
+  <use href="#ring" transform="rotate(135 32 32)"/>
+ </g>
+</svg>
