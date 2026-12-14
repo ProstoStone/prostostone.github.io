@@ -743,32 +743,13 @@ header,#graph{position:relative}
  #stage.sheet #legend{display:none}
  #stage.local.sheet #exitLocal{max-width:45%}
 }
-/* A lotus beside the map controls opens the immersive view. */
-#meditate{height:44px;padding:0 15px;gap:8px;font-size:13px;color:#d9e8f4}
-#meditate svg{width:20px;height:20px;color:var(--mint);stroke-width:1.45}
+#meditate{height:44px;padding:0 15px;font-size:13px;color:#d9e8f4}
 #meditate:hover,#leaveMeditation:hover{border-color:#82ebde87;background:#19425088;color:white}
 @media(min-width:861px){
  #toolbar{justify-content:flex-end}
  #hint{margin-right:auto}
 }
 @media(max-width:1210px){#hint{display:none}}
-@media(max-width:520px), (min-width:861px) and (max-width:905px){
- #meditate{width:42px;padding:0}
- #meditate span{display:none}
-}
-@media(max-width:390px){
- .actions{gap:5px}
- .combo button.square{width:35px}
- #meditate{width:40px}
- #scale{min-width:42px}
-}
-@media(max-width:355px){
- .actions{gap:4px}
- .combo button.square{width:30px}
- #meditate{width:36px}
- #scale{min-width:37px;font-size:12px}
- .sep{margin-inline:2px}
-}
 body.meditating{--bar:0px;touch-action:none}
 body.meditating main{position:fixed;inset:0;height:100%}
 body.meditating :is(header,#panel,#toolbar,#legend,#notice,#peek,#openPanel,#exitLocal){display:none!important}
@@ -843,8 +824,7 @@ button svg{pointer-events:none}
  #panel.tall{height:88%}
  #panelTop .square,.dialogTitle .square{height:34px;width:34px}
  #mobileGrip{display:flex;position:absolute;top:0;left:calc(50% - 38px);width:76px;height:34px;z-index:1;align-items:center;justify-content:center}
- #mobileGrip:before{content:'';width:17px;height:10px;background:#b9dce8;clip-path:polygon(50% 0,100% 100%,0 100%);transition:transform .22s}
- #mobileGrip[aria-expanded=true]:before{transform:rotate(180deg)}
+ #mobileGrip:before{content:'';width:38px;height:4px;background:#7d8b99;border-radius:8px}
  #panelTop{padding:32px 12px 0 16px}
  #panelContent{padding:6px 18px 22px}
  #panel h2{font-size:27px}
@@ -893,13 +873,6 @@ button svg{pointer-events:none}
   #toolbar{left:auto;right:calc(var(--sr) + 13px);bottom:max(15px,var(--sb))}
   .actions{flex-direction:column;align-items:stretch;gap:7px}
   #meditate{width:100%;padding:0}
-  .swipeHint #toolbar .actions:before{
-   content:'↑  Смахните вверх';position:absolute;bottom:100%;left:0;right:0;height:36px;
-   display:grid;place-items:center;font-size:12px;color:#b8e4ed;text-shadow:0 1px 5px #020514}
-  .swipeHint #openPanel:not([hidden])+#toolbar .actions:before{bottom:calc(100% + 50px)}
-  @media(max-height:350px){.swipeHint #openPanel:not([hidden])+#toolbar .actions:before{display:none}}
-  html[lang=en] .swipeHint #toolbar .actions:before{content:'↑  Swipe up'}
-  #meditate span{display:inline}
   .combo button.square{width:35px}
   #scale{min-width:42px}
   #openPanel{right:calc(var(--sr) + 13px);transform:none;bottom:calc(max(15px,var(--sb)) + 155px);max-width:164px}
@@ -913,6 +886,119 @@ button svg{pointer-events:none}
   body{height:calc(var(--sky) + 180px);overflow:visible}
   html:has(dialog[open]){overflow:hidden}
  }
+}
+/* Playback controls share the existing glass toolbar. */
+#player,#audioPair,#volumeAnchor{position:relative}
+#player{z-index:2}
+#audioPair{display:flex;align-items:center}
+#volumeButton[aria-expanded=true],#audioPair.announcing button{color:var(--mint);background-color:#23545475}
+#volumeButton .muted,#volumeButton.quiet .high,#volumeButton.silent :is(.high,.low){display:none}
+#volumeButton.silent .muted{display:block}
+#volumePanel,#musicTip,#audioPair.floating,#swipeZone{
+ color:#ecf6ff;background:#0b182dd9;border:1px solid #accbff40;
+ box-shadow:var(--rim),0 6px 22px #0003;border-radius:14px;
+ -webkit-backdrop-filter:blur(12px) saturate(120%);backdrop-filter:blur(12px) saturate(120%)}
+#musicTip,#volumePanel{
+ position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);
+ z-index:2;user-select:none;-webkit-user-select:none}
+#musicTip{
+ display:flex;gap:8px;align-items:center;width:max-content;padding:9px 13px;
+ font-size:12px;line-height:1.35;pointer-events:none;white-space:nowrap;letter-spacing:.03px}
+#musicTip:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px #42f0d7a1}
+#musicTip:after{
+ content:'';position:absolute;left:calc(50% - 5px);bottom:-6px;background:#0f1e32;
+ width:9px;height:9px;border:solid #accbff40;border-width:0 1px 1px 0;transform:rotate(45deg)}
+#volumePanel{
+ --length:clamp(55px,calc(100dvh - 211px - var(--sb,0px) - var(--st,0px)),127px);
+ display:grid;place-items:center;gap:3px;padding:10px 4px 8px;min-width:52px;
+ border-radius:17px;touch-action:none;cursor:default}
+#level{font-size:11px;line-height:16px;font-variant-numeric:tabular-nums;color:#c1f5ec}
+#musicLevel{
+ -webkit-appearance:none;appearance:none;writing-mode:vertical-lr;direction:rtl;
+ width:42px;height:var(--length,120px);margin:0;padding:0;border:none;border-radius:10px;
+ background:transparent;touch-action:none;cursor:pointer;outline-offset:0;
+ --rail:linear-gradient(to top,var(--mint) 0 var(--level),#7392b67a var(--level) 100%)}
+#musicLevel::-webkit-slider-runnable-track{width:4px;border-radius:3px;background:var(--rail)}
+#musicLevel::-moz-range-track{width:4px;height:100%;border-radius:3px;background:var(--rail)}
+#musicLevel::-webkit-slider-thumb{
+ -webkit-appearance:none;appearance:none;width:17px;height:17px;margin-left:-6.5px;
+ border-radius:50%;background:#dbfffa;box-shadow:0 0 10px #62eed877,0 1px 4px #010817}
+#musicLevel::-moz-range-thumb{
+ width:17px;height:17px;border:none;border-radius:50%;background:#dbfffa;box-shadow:0 0 10px #62eed877,0 1px 4px #010817}
+#audioPair.floating{
+ position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ z-index:12;padding:3px;pointer-events:auto}
+dialog #audioPair.floating{position:absolute;bottom:14px}
+#audioPair.floating .square{width:42px;height:40px}
+#audioPair.floating .square svg{width:18px;height:18px}
+#audioPair.floating #musicTip{bottom:calc(100% + 8px)}
+@media(prefers-reduced-motion:no-preference){
+ #musicTip,#volumePanel{animation:audioReveal .2s ease-out}
+ @keyframes audioReveal{from{opacity:0;transform:translate(-50%,5px)}}
+}
+@media(min-width:861px) and (max-width:1020px){
+ .actions{gap:7px}
+ #meditate{padding:0 11px}
+ .combo button.square{width:35px}
+ #scale{min-width:42px}
+}
+@media(max-width:510px){
+ .actions{gap:5px}
+ #meditate{font-size:12px;padding:0 9px;height:48px}
+ #scale{min-width:40px;font-size:12px}
+ .combo button.square{width:clamp(31px,calc((100vw - 158px)/7),42px)}
+ .sep{margin-inline:2px}
+}
+@media(max-width:372px){
+ .actions{display:grid;grid-template-columns:auto auto;gap:6px}
+ #meditate{grid-column:2;grid-row:1;height:36px;padding:0 10px}
+ #player,.actions>.combo:last-child{grid-row:2}
+ #player #musicTip{font-size:11.5px;padding:9px 8px;gap:6px;bottom:calc(100% + 10px)}
+ .combo button.square{width:clamp(30px,calc((100vw - 81px)/7),42px)}
+ #openPanel{bottom:calc(101px + max(10px,var(--sb)))}
+}
+@media(any-pointer:coarse) and (orientation:landscape){
+ /* Separate native scrolling surface, pinned alongside the fixed map. */
+ #swipeZone{
+  position:absolute;right:9px;bottom:calc(100% + 12px);width:162px;height:clamp(54px,19dvh,84px);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;
+  pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+  -webkit-touch-callout:none;white-space:pre-line;text-align:center;
+  font:12px/1.35 Inter,system-ui,sans-serif;color:#d4e5f6;text-shadow:0 1px 4px #020817;
+  border-color:#aaceff35;background:#13284452;
+  -webkit-backdrop-filter:blur(5px) saturate(120%);backdrop-filter:blur(5px) saturate(120%)}
+ #swipeZone span,#swipeZone svg{pointer-events:none}
+ #swipeZone svg{height:19px;width:19px;color:var(--mint)}
+ #swipeZone.returnBars svg{transform:rotate(180deg);order:1}
+ #swipeZone.exitScreen{touch-action:none}
+ @media(min-width:560px) and (min-height:255px) and (min-aspect-ratio:17/10){
+  #swipeZone{bottom:calc(100% + 10px);width:100%;right:0;height:clamp(43px,calc(100dvh - 211px - var(--sb) - var(--st)),86px)}
+  #player .square{width:41px}
+  #player #audioPair{order:1}
+  #player #musicTip{width:80px;text-align:center;white-space:normal;line-height:1.28;padding:5px;font-size:11.5px;color:#b1fff0}
+  #player #musicTip:before{display:none}
+  .actions:has(#player .announcing) #meditate{width:calc(100% - 90px);font-size:12px}
+  #player #volumePanel{min-width:48px;padding-inline:2px}
+  .actions:has(#player #volumePanel:not([hidden])) #meditate{width:calc(100% - 54px)}
+  .actions:has(#player #volumePanel:not([hidden])) #swipeZone{padding-right:48px;font-size:10.5px;line-height:1.25}
+  #stage #openPanel{right:calc(var(--sr) + 196px);bottom:calc(max(15px,var(--sb)) + 4px);max-width:150px}
+  @media(max-height:295px){
+   #player #volumePanel{padding-block:4px}
+   .actions:has(#player #volumePanel:not([hidden])) #swipeZone svg{display:none}
+   #swipeZone{flex-direction:row;font-size:11px;gap:4px;line-height:1.25;bottom:calc(100% + 7px)}
+  }
+ }
+}
+@media(prefers-reduced-transparency:reduce){
+ #musicTip,#volumePanel,#audioPair.floating,#swipeZone{background-color:var(--panel)}
+}
+/* A first tap on a node leaves the description clear while the music hint is up. */
+@media(orientation:portrait),(max-width:519px){
+ body>#audioPair.floating{bottom:calc((var(--vh) - var(--bar)) * .52 + 9px)}
+ body>#audioPair.floating #volumePanel{--length:clamp(72px,calc((var(--vh) - var(--bar)) * .48 - 117px),127px)}
+}
+@media(orientation:landscape) and (min-width:520px){
+ body>#audioPair.floating{left:26%}
 }
 </style>
 </head>
@@ -951,13 +1037,28 @@ button svg{pointer-events:none}
   <div id="toolbar">
    <div id="hint"><i data-icon="mouse"></i><span>Вращайте мышью · Приблизьте для деталей</span></div>
    <div class="actions">
+    <div id="swipeZone" hidden>
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-6 7 6"/><path d="m5 18 7-6 7 6" opacity=".55"/></svg>
+     <span></span>
+    </div>
     <button id="meditate" class="combo" type="button" aria-label="Медитация" title="Медитация">
-     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19C6 14 7 8 12 3C17 8 18 14 12 19ZM8 10C6 8.7 4 8.2 2 8.2C2 15 5.5 19 12 19C18.5 19 22 15 22 8.2C20 8.2 18 8.7 16 10M4 20Q12 23 20 20"/></svg>
      <span>Медитация</span>
     </button>
-    <div class="combo">
+    <div class="combo" id="player">
      <button id="spin" aria-pressed="false" class="square" aria-label="Автовращение" title="Автовращение"><i data-icon="orbit"></i></button>
-     <button id="music" aria-pressed="false" class="square" aria-label="Фоновая музыка" title="Включить музыку"><i data-icon="play"></i></button>
+     <div id="audioPair">
+      <button id="music" aria-pressed="false" class="square" aria-label="Фоновая музыка" title="Включить музыку"><i data-icon="play"></i></button>
+      <div id="volumeAnchor">
+       <button id="volumeButton" class="square" type="button" aria-expanded="false" aria-controls="volumePanel" aria-label="Громкость музыки" title="Громкость музыки">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="low" d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path class="high" d="M18.5 6a8.6 8.6 0 0 1 0 12"/><path class="muted" d="m16 10 5 5m0-5-5 5"/></svg>
+       </button>
+       <div id="volumePanel" hidden>
+        <span id="level" aria-hidden="true"></span>
+        <input id="musicLevel" type="range" min="0" max="100" step="1" value="55" aria-orientation="vertical" aria-label="Громкость музыки">
+       </div>
+      </div>
+      <div id="musicTip" role="status" hidden>Музыка включена</div>
+     </div>
      <button id="home" class="square" title="Исходный вид" aria-label="Исходный вид"><i data-icon="reset"></i></button>
     </div>
     <div class="combo">
@@ -1011,9 +1112,9 @@ button svg{pointer-events:none}
  <p>Карта связывает понятия монофеноменализма с работами Романа Дудникова и статьями сайта «Явление». Начать можно с любого вопроса. В карточках узлов есть ссылки на соответствующие тексты.</p>
  <p>В центре — «Явление». Расположение узлов служит для чтения. Расстояния и размеры условны. Линии показывают связи между понятиями и текстами, без причинного или временного порядка.</p>
  <p><b>Поворачивайте</b> карту мышью или пальцем. Колесо и жест двумя пальцами меняют масштаб. Для сдвига потяните с Shift или правой кнопкой мыши. Два пальца также перемещают карту.</p>
- <p>Значок поворота вокруг оси внизу включает и останавливает вращение карты. Кнопка рядом ставит музыку на паузу и возобновляет её. Пять композиций играют по кругу. Если браузер ограничивает автозапуск, музыка начнётся при первом действии на карте.</p>
- <p>Кнопка с лотосом включает <b>медитацию</b>. На экране остаются вращающаяся сеть и таймер. Отметки показывают минуты. После двух часов отсчёт продолжается. Пока карта на экране, сайт просит браузер не гасить дисплей. Чтобы вернуться к чтению, нажмите × или Esc.</p>
- <p>Поворачивайте сеть в любую сторону. Чтобы убрать панели браузера, проведите вверх от кнопок управления картой. Треугольник разворачивает и сворачивает описание. Если браузер не даёт развернуть медитацию на весь экран, добавьте карту на экран «Дом» и откройте с её значка.</p>
+ <p>Значок поворота вокруг оси внизу включает и останавливает вращение карты. Кнопка рядом ставит музыку на паузу и возобновляет её. Нажмите на динамик, чтобы изменить громкость. Пять композиций играют по кругу. Если браузер ограничивает автозапуск, музыка начнётся при первом действии на карте.</p>
+ <p>Нажмите <b>«Медитация»</b>, чтобы начать. На экране остаются вращающаяся сеть и таймер. Отметки показывают минуты. После двух часов отсчёт продолжается. Пока карта на экране, сайт просит браузер не гасить дисплей. Чтобы вернуться к чтению, нажмите × или Esc.</p>
+ <p>Поворачивайте сеть в любую сторону. В горизонтальном режиме потяните вверх за прозрачную область справа, чтобы скрыть панели браузера. Потяните там же вниз, чтобы вернуть их. Нажмите на полоску над описанием или потяните за неё, чтобы развернуть или свернуть текст. Если браузер не даёт развернуть медитацию на весь экран, добавьте карту на экран «Дом» и откройте с её значка.</p>
  <p><b>Выберите узел</b>, чтобы увидеть соседние темы и пояснения к связям. Нажатие на линию открывает оба её конца. При увеличении появляются подписи малых узлов. Цветные метки сверху включают и скрывают группы.</p>
  <p>Кнопка с <b>глазом</b> перед фильтрами скрывает и возвращает подписи. Когда они скрыты, наведите указатель на узел, чтобы увидеть его название. На телефоне коснитесь узла, чтобы открыть карточку.</p>
  <p>Кнопка <b>«Найти связь с…»</b> строит кратчайший путь до выбранного узла. Каждая линия сопровождается пояснением. Длина пути показывает число переходов по карте.</p>
@@ -1038,9 +1139,9 @@ button svg{pointer-events:none}
   <p>The map connects concepts in monophenomenalism with Roman Dudnikov’s works and articles on Phenomenon. Start with any question and follow the links in the node panels to read the relevant texts.</p>
   <p>“Phenomenon” is at the center. The layout, distances, and sizes help you read the map. Lines connect concepts and texts without implying a causal or temporal order.</p>
   <p><b>Rotate</b> by dragging with a mouse or one finger. Zoom with the wheel or pinch with two fingers. To pan, hold Shift while dragging, drag with the right mouse button, or use two fingers.</p>
-  <p>The rotation icon at the bottom starts and stops map rotation. The button beside it pauses or resumes the music. Five tracks play in a loop. If autoplay is blocked, music starts when you first interact with the map.</p>
-  <p>The lotus opens <b>Meditation</b>. The map rotates while the timer counts up. The marks show minutes. The timer continues after two hours. While this view is visible the site asks the browser to keep the screen awake. Press × or Esc to return to reading.</p>
-  <p>Drag the map in any direction. Swipe up from the map controls to hide browser bars. Tap the triangle to expand or collapse the description. If full screen is unavailable, add the map to your Home Screen and launch it from its icon.</p>
+  <p>The rotation icon at the bottom starts and stops map rotation. The button beside it pauses or resumes the music. Select the speaker to change the volume. Five tracks play in a loop. If autoplay is blocked, music starts when you first interact with the map.</p>
+  <p>Select <b>Meditation</b> to begin. The map rotates while the timer counts up. The marks show minutes. The timer continues after two hours. While this view is visible the site asks the browser to keep the screen awake. Press × or Esc to return to reading.</p>
+  <p>Drag the map in any direction. In landscape, swipe up on the transparent area on the right to hide the browser bars. Swipe down there to bring them back. Tap or drag the bar above the description to expand or collapse it. If full screen is unavailable, add the map to your Home Screen and launch it from its icon.</p>
   <p><b>Select a node</b> to see related topics and explanations of the links. Select a line to explore both ends. Zoom in for more labels. Use the colored filters above the map to show or hide groups.</p>
   <p>The <b>eye</b> before the filters hides or shows labels. With labels hidden, hover over a node to see its name. On a phone, tap a node to open its details.</p>
   <p><b>Find a path to…</b> shows a shortest path to another node. Each step has an explanation. The length of the path counts the connections on the map.</p>
@@ -1099,6 +1200,10 @@ bindLabel(byId('textSites'),'ariaLabel','Sites with full texts');
 bindLabel(byId('officialSite'),'href','https://prostostone.github.io/Monophenomenalism/index.html#en');
 bindLabel(byId('articlesSite'),'href','https://prostostone.github.io/yavlenie/en/');
 label('#meditate span','Meditation');
+label('#musicTip','Music is on');
+bindLabel(byId('volumeButton'),'title','Music volume');
+bindLabel(byId('volumeButton'),'ariaLabel','Music volume');
+bindLabel(byId('musicLevel'),'ariaLabel','Music volume');
 bindLabel(byId('elapsed'),'ariaLabel','Meditation time');
 for(const [id,title] of [['meditate','Meditation'],['leaveMeditation','End meditation']]){
  bindLabel(byId(id),'ariaLabel',title);
@@ -2236,6 +2341,7 @@ byId('fit').onclick=()=>{stopSpin();centerOn(selected)};
 byId('home').onclick=reset;
 byId('brand').onclick=reset;
 document.addEventListener('keydown',e=>{
+ if(e.target===byId('musicLevel')||e.defaultPrevented)return;
  if(meditation||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
  const turns={ArrowLeft:[-11,0],ArrowRight:[11,0],ArrowDown:[0,11],ArrowUp:[0,-11]};
  if(e.key in turns&&(!content.contains(e.target)||e.target===graph)){
@@ -2251,6 +2357,8 @@ const full=()=>document.fullscreenElement||document.webkitFullscreenElement;
 const enterFull=()=>root.requestFullscreen?root.requestFullscreen({navigationUI:'hide'}):root.webkitRequestFullscreen();
 const exitFull=()=> (document.exitFullscreen||document.webkitExitFullscreen).call(document);
 const tabMode=matchMedia('(display-mode:browser)');
+const swipeZone=byId('swipeZone'),touchDevice=matchMedia('(any-pointer:coarse)');
+const sideways=matchMedia('(orientation:landscape)');
 let canExpand=!!((document.fullscreenEnabled&&root.requestFullscreen)||(document.webkitFullscreenEnabled&&root.webkitRequestFullscreen));
 function screenUI(){
  const active=full()===root;
@@ -2261,8 +2369,30 @@ function screenUI(){
  scrollHint();
 }
 function scrollHint(){
- document.body.classList.toggle('swipeHint',!canExpand&&tabMode.matches&&scrollY<32);
+ const native=full()===root;
+ swipeZone.hidden=!(small.matches&&touchDevice.matches&&sideways.matches&&(native||tabMode.matches));
+ if(swipeZone.hidden)return;
+ const down=native||scrollY>24;
+ swipeZone.classList.toggle('returnBars',down);
+ swipeZone.classList.toggle('exitScreen',native);
+ const hint=down?tr('Потяните вниз\nдля возврата панелей','Swipe down to\nexit full screen')
+                :tr('Потяните вверх\nдля полного экрана','Swipe up for\nfull screen');
+ const message=swipeZone.querySelector('span');
+ if(message.textContent!==hint)message.textContent=hint;
 }
+// Browser bars respond to native scrolling. API fullscreen has no scrollable page.
+let fullDrag=null;
+swipeZone.onpointerdown=e=>{
+ if(full()!==root||!e.isPrimary)return;
+ fullDrag=e.clientY;
+ swipeZone.setPointerCapture(e.pointerId);
+};
+swipeZone.onpointercancel=()=>{fullDrag=null};
+swipeZone.onpointerup=e=>{
+ if(e.isPrimary&&fullDrag!==null&&e.clientY-fullDrag>24&&full()===root)fullButton.click();
+ fullDrag=null;
+};
+for(const query of [sideways,touchDevice])query.addEventListener('change',screenUI);
 interfaceLabels.push(screenUI);
 fullButton.onclick=async()=>{
  try{
@@ -2310,8 +2440,115 @@ const mapMusic=(()=>{
    ['calm-relax-1-synthwave-421k','Calm Relax 1 (Synthwave 421k)',.55]
  ];
  let index=0,failed=0,wanted=true,awaitGesture=false,attempt=0;
+ const pair=byId('audioPair'),player=byId('player'),tip=byId('musicTip');
+ const volumeButton=byId('volumeButton'),popover=byId('volumePanel'),slider=byId('musicLevel');
+ const key='monophenomenalism.music.volume';
+ let level=55,announced=false,tipTimer,context,gain,source;
+ try{
+   const stored=localStorage.getItem(key);
+   if(stored!==null&&/^\d{1,3}$/.test(stored))level=clamp(Number(stored),0,100);
+ }catch{}
+ // Some mobile audio elements ignore volume writes. Use the same playlist through a gain node there.
+ let nativeVolume=false;
+ try{track.volume=.55;nativeVolume=Math.abs(track.volume-.55)<.001}catch{}
+ const amplitude=()=>level/100*(songs[index][2]/.55);
+ function unlockVolume(){
+   if(nativeVolume)return;
+   const Audio=window.AudioContext||window.webkitAudioContext;
+   if(!Audio)return;
+   if(!context){
+     try{
+       context=new Audio();
+       gain=context.createGain();
+       gain.gain.value=amplitude();
+       gain.connect(context.destination);
+       source=context.createMediaElementSource(track);
+       source.connect(gain);
+     }catch{
+       context?.close().catch(()=>{});
+       context=gain=source=null;
+       return;
+     }
+   }
+   if(context.state!=='running')context.resume().catch(()=>{});
+ }
+ function applyVolume(){
+   const value=amplitude();
+   if(nativeVolume)track.volume=value;
+   else if(gain)gain.gain.setTargetAtTime(value,context.currentTime,.012);
+   track.muted=level===0;
+   slider.value=level;
+   slider.setAttribute('aria-valuetext',level+'%');
+   slider.style.setProperty('--level',level+'%');
+   byId('level').textContent=level+'%';
+   volumeButton.classList.toggle('quiet',level<45);
+   volumeButton.classList.toggle('silent',level===0);
+ }
+ function positionAudio(){
+   // If the first tap opens a sheet or dialog, keep the same two live controls with the tip.
+   const show=(!tip.hidden||!popover.hidden)&&!meditation;
+   const host=show&&(document.querySelector('dialog[open]')||
+     (byId('stage').classList.contains('sheet')&&document.body));
+   pair.classList.toggle('floating',!!host);
+   if(host){
+     if(pair.parentElement!==host)host.append(pair);
+   }else if(pair.parentElement!==player)player.insertBefore(pair,byId('home'));
+ }
+ function hideTip(){
+   clearTimeout(tipTimer);
+   tip.hidden=true;
+   pair.classList.remove('announcing');
+   positionAudio();
+ }
+ function announceMusic(){
+   if(announced||!wanted||track.paused||!level)return;
+   announced=true;
+   if(meditation||!popover.hidden)return;
+   tip.hidden=false;
+   pair.classList.add('announcing');
+   positionAudio();
+   tipTimer=setTimeout(hideTip,4800);
+ }
+ function showVolume(show){
+   popover.hidden=!show;
+   volumeButton.setAttribute('aria-expanded',show);
+   if(show)hideTip();
+   else positionAudio();
+ }
+ volumeButton.onclick=e=>{
+   showVolume(popover.hidden);
+   if(!popover.hidden&&e.detail===0)slider.focus({preventScroll:true});
+ };
+ slider.oninput=()=>{
+   level=slider.valueAsNumber;
+   applyVolume();
+   try{localStorage.setItem(key,String(level))}catch{}
+ };
+ document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&!popover.hidden){
+     e.preventDefault();e.stopPropagation();
+     showVolume(false);
+     if(volumeButton.getClientRects().length)volumeButton.focus({preventScroll:true});
+   }
+ },true);
+ document.addEventListener('pointerdown',e=>{
+   if(!popover.hidden&&!pair.contains(e.target))showVolume(false);
+   if(!pair.contains(e.target)&&pair.classList.contains('floating'))hideTip();
+ },true);
+ pair.addEventListener('focusout',e=>{
+   if(e.relatedTarget&&!pair.contains(e.relatedTarget))showVolume(false);
+ });
+ const tipView=new MutationObserver(()=>{
+   if(tip.hidden&&popover.hidden)return;
+   if(meditation){showVolume(false);hideTip()}
+   else positionAudio();
+ });
+ tipView.observe(byId('stage'),{attributes:true,attributeFilter:['class']});
+ tipView.observe(document.body,{attributes:true,attributeFilter:['class']});
+ tipView.observe(document.documentElement,{attributes:true,attributeFilter:['open'],subtree:true});
  function updateMusic(){
    const active=!track.paused&&!track.error;
+   if(!active)hideTip();
    const title=(active?tr('Приостановить музыку','Pause music'):tr('Включить музыку','Play music'))+' · '+songs[index][1];
    button.setAttribute('aria-pressed',active);
    button.setAttribute('aria-label',title);
@@ -2320,7 +2557,7 @@ const mapMusic=(()=>{
  }
  function select(i){
    index=i%songs.length;
-   track.volume=songs[index][2];
+   applyVolume();
    track.src='./'+songs[index][0]+'.mp3';
  }
  function pause(){
@@ -2357,6 +2594,7 @@ const mapMusic=(()=>{
    updateMusic();
  }
  function firstAction(event){
+   if(event.isTrusted)unlockVolume();
    if(!awaitGesture||!wanted||event.target.closest?.('#music,#meditate'))return;
    if(event.type==='keydown'&&(event.ctrlKey||event.metaKey||event.altKey||event.key==='Escape'))return;
    play();
@@ -2367,13 +2605,17 @@ const mapMusic=(()=>{
  }
  track.addEventListener('ended',()=>{if(wanted)next()});
  track.addEventListener('error',unavailable);
- track.addEventListener('playing',()=>{failed=0;updateMusic()});
+ track.addEventListener('playing',()=>{failed=0;updateMusic();announceMusic()});
  for(const type of ['play','pause'])track.addEventListener(type,updateMusic);
  interfaceLabels.push(updateMusic);
- button.onclick=()=>track.paused||track.error?play():pause();
+ button.onclick=()=>{
+   showVolume(false);
+   if(track.paused||track.error)play();else pause();
+ };
  window.addEventListener('pagehide',()=>track.pause());
  window.addEventListener('pageshow',e=>{if(e.persisted&&wanted)play()});
  updateMusic();
+ applyVolume();
  play();
  return {play,pause,get waiting(){return wanted&&awaitGesture},get active(){return !track.paused&&!track.error}};
 })();
@@ -2504,7 +2746,8 @@ paintStardust = () => {
  const belowLegend = meditation ? Math.round(height*.04) : legend.offsetTop + legend.offsetHeight
  const dock=byId('toolbar')
  const tight=small.matches&&!meditation&&!landscape.matches&&height<width*1.52
- const nextX = useRails()? Math.round(dock.offsetLeft+dock.offsetWidth*.65) : tight?22:Math.round(clamp(width*.089,30,100))
+ const nearPad = useRails()&&!swipeZone.hidden&&height<345
+ const nextX = nearPad ? Math.round(dock.offsetLeft-30) : useRails()? Math.round(dock.offsetLeft+dock.offsetWidth*.65) : tight?22:Math.round(clamp(width*.089,30,100))
  const nextY = useRails()? Math.round(clamp(height*.12,21,48)) : belowLegend + (tight?21:Math.round(clamp(height*.062,26,54)))
  if(x!==nextX || y!==nextY){
   x=nextX; y=nextY
