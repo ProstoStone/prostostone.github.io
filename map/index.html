@@ -891,7 +891,7 @@ button svg{pointer-events:none}
 #player,#audioPair,#volumeAnchor{position:relative}
 #player{z-index:2}
 #audioPair{display:flex;align-items:center}
-#volumeButton[aria-expanded=true],#audioPair.announcing button{color:var(--mint);background-color:#23545475}
+#volumeButton[aria-expanded=true],#audioPair.announcing #music{color:var(--mint);background-color:#23545475}
 #volumeButton .muted,#volumeButton.quiet .high,#volumeButton.silent :is(.high,.low){display:none}
 #volumeButton.silent .muted{display:block}
 #volumePanel,#musicTip,#audioPair.floating,#swipeZone{
@@ -902,12 +902,15 @@ button svg{pointer-events:none}
  position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);
  z-index:2;user-select:none;-webkit-user-select:none}
 #musicTip{
- display:flex;gap:8px;align-items:center;width:max-content;padding:9px 13px;
- font-size:12px;line-height:1.35;pointer-events:none;white-space:nowrap;letter-spacing:.03px}
-#musicTip:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px #42f0d7a1}
+ display:flex;gap:12px;align-items:center;justify-content:center;width:max-content;
+ left:25%;bottom:calc(100% + 16px);border-radius:20px;padding:15px 20px;
+ font-size:24px;line-height:1.28;pointer-events:none;white-space:nowrap;letter-spacing:.03px;
+ background:#0b182def;text-shadow:0 1px 3px #010817}
+:where(#volumeAnchor[hidden])+#musicTip{left:50%}
+#musicTip:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px #42f0d7a1}
 #musicTip:after{
- content:'';position:absolute;left:calc(50% - 5px);bottom:-6px;background:#0f1e32;
- width:9px;height:9px;border:solid #accbff40;border-width:0 1px 1px 0;transform:rotate(45deg)}
+ content:'';position:absolute;left:50%;bottom:-8px;background:#0c192e;
+ width:13px;height:13px;border:solid #accbff40;border-width:0 1px 1px 0;transform:translateX(-50%) rotate(45deg)}
 #volumePanel{
  --length:clamp(55px,calc(100dvh - 211px - var(--sb,0px) - var(--st,0px)),127px);
  display:grid;place-items:center;gap:3px;padding:10px 4px 8px;min-width:52px;
@@ -931,9 +934,20 @@ button svg{pointer-events:none}
 dialog #audioPair.floating{position:absolute;bottom:14px}
 #audioPair.floating .square{width:42px;height:40px}
 #audioPair.floating .square svg{width:18px;height:18px}
-#audioPair.floating #musicTip{bottom:calc(100% + 8px)}
+#audioPair.floating #musicTip{left:50%;bottom:calc(100% + 13px)}
+#audioPair.floating #volumeAnchor:not([hidden])+#musicTip:after{left:calc(50% - 21px)}
+@media(max-width:510px){
+ #musicTip{font-size:23px;padding:15px 14px;gap:10px}
+ #player:has(#volumeAnchor[hidden]) .square{width:clamp(34px,calc((100vw - 158px)/6),42px)}
+}
+@media(max-width:680px) and (orientation:landscape){
+ #musicTip{width:162px;text-align:center;white-space:normal;padding:11px 8px;font-size:23px}
+ #musicTip:before{display:none}
+}
 @media(prefers-reduced-motion:no-preference){
- #musicTip,#volumePanel{animation:audioReveal .2s ease-out}
+ #volumePanel{animation:audioReveal .2s ease-out}
+ #musicTip{animation:cueFade .18s ease-out}
+ @keyframes cueFade{from{opacity:0}}
  @keyframes audioReveal{from{opacity:0;transform:translate(-50%,5px)}}
 }
 @media(min-width:861px) and (max-width:1020px){
@@ -953,7 +967,11 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
  .actions{display:grid;grid-template-columns:auto auto;gap:6px}
  #meditate{grid-column:2;grid-row:1;height:36px;padding:0 10px}
  #player,.actions>.combo:last-child{grid-row:2}
- #player #musicTip{font-size:11.5px;padding:9px 8px;gap:6px;bottom:calc(100% + 10px)}
+ #player #audioPair{position:static}
+ #player #musicTip{left:50%;width:100%;text-align:center;white-space:normal;font-size:23px;padding:10px 4px;line-height:1.24}
+ #player #volumeAnchor:not([hidden])+#musicTip:after{left:37.5%}
+ #player #musicTip:before{display:none}
+ #player:has(#volumeAnchor[hidden]) .square{width:clamp(42px,calc((100vw - 81px)*4/21),54px)}
  .combo button.square{width:clamp(30px,calc((100vw - 81px)/7),42px)}
  #openPanel{bottom:calc(101px + max(10px,var(--sb)))}
 }
@@ -974,10 +992,13 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
  @media(min-width:560px) and (min-height:255px) and (min-aspect-ratio:17/10){
   #swipeZone{bottom:calc(100% + 10px);width:100%;right:0;height:clamp(43px,calc(100dvh - 211px - var(--sb) - var(--st)),86px)}
   #player .square{width:41px}
-  #player #audioPair{order:1}
-  #player #musicTip{width:80px;text-align:center;white-space:normal;line-height:1.28;padding:5px;font-size:11.5px;color:#b1fff0}
-  #player #musicTip:before{display:none}
-  .actions:has(#player .announcing) #meditate{width:calc(100% - 90px);font-size:12px}
+  /* On the stacked toolbar, leave the fixed swipe area and Meditation available. */
+  #player #audioPair{order:1;position:static}
+  #player:has(#volumeAnchor[hidden]) #audioPair{order:0}
+  #player #musicTip{
+   width:162px;left:auto;right:calc(100% + 14px);bottom:auto;top:calc(50% - 12px);transform:translateY(-50%);
+   text-align:center;white-space:normal;line-height:1.24;padding:11px 8px;font-size:23px}
+  #player #musicTip:before,#player #musicTip:after{display:none}
   #player #volumePanel{min-width:48px;padding-inline:2px}
   .actions:has(#player #volumePanel:not([hidden])) #meditate{width:calc(100% - 54px)}
   .actions:has(#player #volumePanel:not([hidden])) #swipeZone{padding-right:48px;font-size:10.5px;line-height:1.25}
@@ -1048,7 +1069,7 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
      <button id="spin" aria-pressed="false" class="square" aria-label="Автовращение" title="Автовращение"><i data-icon="orbit"></i></button>
      <div id="audioPair">
       <button id="music" aria-pressed="false" class="square" aria-label="Фоновая музыка" title="Включить музыку"><i data-icon="play"></i></button>
-      <div id="volumeAnchor">
+      <div id="volumeAnchor" hidden>
        <button id="volumeButton" class="square" type="button" aria-expanded="false" aria-controls="volumePanel" aria-label="Громкость музыки" title="Громкость музыки">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="low" d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path class="high" d="M18.5 6a8.6 8.6 0 0 1 0 12"/><path class="muted" d="m16 10 5 5m0-5-5 5"/></svg>
        </button>
@@ -1112,7 +1133,7 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
  <p>Карта связывает понятия монофеноменализма с работами Романа Дудникова и статьями сайта «Явление». Начать можно с любого вопроса. В карточках узлов есть ссылки на соответствующие тексты.</p>
  <p>В центре — «Явление». Расположение узлов служит для чтения. Расстояния и размеры условны. Линии показывают связи между понятиями и текстами, без причинного или временного порядка.</p>
  <p><b>Поворачивайте</b> карту мышью или пальцем. Колесо и жест двумя пальцами меняют масштаб. Для сдвига потяните с Shift или правой кнопкой мыши. Два пальца также перемещают карту.</p>
- <p>Значок поворота вокруг оси внизу включает и останавливает вращение карты. Кнопка рядом ставит музыку на паузу и возобновляет её. Нажмите на динамик, чтобы изменить громкость. Пять композиций играют по кругу. Если браузер ограничивает автозапуск, музыка начнётся при первом действии на карте.</p>
+ <p>Значок поворота вокруг оси внизу включает и останавливает вращение карты. Кнопка рядом ставит музыку на паузу и возобновляет её. <span id="volumeHelpRu">Нажмите на динамик, чтобы изменить громкость.</span> Пять композиций играют по кругу. Если браузер ограничивает автозапуск, музыка начнётся при первом действии на карте.</p>
  <p>Нажмите <b>«Медитация»</b>, чтобы начать. На экране остаются вращающаяся сеть и таймер. Отметки показывают минуты. После двух часов отсчёт продолжается. Пока карта на экране, сайт просит браузер не гасить дисплей. Чтобы вернуться к чтению, нажмите × или Esc.</p>
  <p>Поворачивайте сеть в любую сторону. В горизонтальном режиме потяните вверх за прозрачную область справа, чтобы скрыть панели браузера. Потяните там же вниз, чтобы вернуть их. Нажмите на полоску над описанием или потяните за неё, чтобы развернуть или свернуть текст. Если браузер не даёт развернуть медитацию на весь экран, добавьте карту на экран «Дом» и откройте с её значка.</p>
  <p><b>Выберите узел</b>, чтобы увидеть соседние темы и пояснения к связям. Нажатие на линию открывает оба её конца. При увеличении появляются подписи малых узлов. Цветные метки сверху включают и скрывают группы.</p>
@@ -1139,7 +1160,7 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
   <p>The map connects concepts in monophenomenalism with Roman Dudnikov’s works and articles on Phenomenon. Start with any question and follow the links in the node panels to read the relevant texts.</p>
   <p>“Phenomenon” is at the center. The layout, distances, and sizes help you read the map. Lines connect concepts and texts without implying a causal or temporal order.</p>
   <p><b>Rotate</b> by dragging with a mouse or one finger. Zoom with the wheel or pinch with two fingers. To pan, hold Shift while dragging, drag with the right mouse button, or use two fingers.</p>
-  <p>The rotation icon at the bottom starts and stops map rotation. The button beside it pauses or resumes the music. Select the speaker to change the volume. Five tracks play in a loop. If autoplay is blocked, music starts when you first interact with the map.</p>
+  <p>The rotation icon at the bottom starts and stops map rotation. The button beside it pauses or resumes the music. <span id="volumeHelpEn">Select the speaker to change the volume.</span> Five tracks play in a loop. If autoplay is blocked, music starts when you first interact with the map.</p>
   <p>Select <b>Meditation</b> to begin. The map rotates while the timer counts up. The marks show minutes. The timer continues after two hours. While this view is visible the site asks the browser to keep the screen awake. Press × or Esc to return to reading.</p>
   <p>Drag the map in any direction. In landscape, swipe up on the transparent area on the right to hide the browser bars. Swipe down there to bring them back. Tap or drag the bar above the description to expand or collapse it. If full screen is unavailable, add the map to your Home Screen and launch it from its icon.</p>
   <p><b>Select a node</b> to see related topics and explanations of the links. Select a line to explore both ends. Zoom in for more labels. Use the colored filters above the map to show or hide groups.</p>
@@ -2443,39 +2464,26 @@ const mapMusic=(()=>{
  const pair=byId('audioPair'),player=byId('player'),tip=byId('musicTip');
  const volumeButton=byId('volumeButton'),popover=byId('volumePanel'),slider=byId('musicLevel');
  const key='monophenomenalism.music.volume';
- let level=55,announced=false,tipTimer,context,gain,source;
- try{
-   const stored=localStorage.getItem(key);
-   if(stored!==null&&/^\d{1,3}$/.test(stored))level=clamp(Number(stored),0,100);
- }catch{}
- // Some mobile audio elements ignore volume writes. Use the same playlist through a gain node there.
- let nativeVolume=false;
- try{track.volume=.55;nativeVolume=Math.abs(track.volume-.55)<.001}catch{}
- const amplitude=()=>level/100*(songs[index][2]/.55);
- function unlockVolume(){
-   if(nativeVolume)return;
-   const Audio=window.AudioContext||window.webkitAudioContext;
-   if(!Audio)return;
-   if(!context){
-     try{
-       context=new Audio();
-       gain=context.createGain();
-       gain.gain.value=amplitude();
-       gain.connect(context.destination);
-       source=context.createMediaElementSource(track);
-       source.connect(gain);
-     }catch{
-       context?.close().catch(()=>{});
-       context=gain=source=null;
-       return;
-     }
-   }
-   if(context.state!=='running')context.resume().catch(()=>{});
+ // iPhone and iPad use hardware volume, including iPadOS in desktop browsing mode.
+ const appleMobile=/iPhone|iPad|iPod/i.test(navigator.userAgent)||
+   (navigator.maxTouchPoints>1&&/Mac/i.test(navigator.platform));
+ let canAdjust=false,level=55,announced=false,tipTimer;
+ if(!appleMobile){
+   try{track.volume=.55;canAdjust=Math.abs(track.volume-.55)<.001}catch{}
+ }
+ byId('volumeAnchor').hidden=!canAdjust;
+ if(canAdjust){
+   try{
+     const stored=localStorage.getItem(key);
+     if(stored!==null&&/^\d{1,3}$/.test(stored))level=clamp(Number(stored),0,100);
+   }catch{}
+ }else{
+   byId('volumeHelpRu').textContent='Громкость регулируется кнопками устройства.';
+   byId('volumeHelpEn').textContent='Use your device’s volume buttons to adjust the music.';
  }
  function applyVolume(){
-   const value=amplitude();
-   if(nativeVolume)track.volume=value;
-   else if(gain)gain.gain.setTargetAtTime(value,context.currentTime,.012);
+   if(!canAdjust)return;
+   track.volume=level/100*(songs[index][2]/.55);
    track.muted=level===0;
    slider.value=level;
    slider.setAttribute('aria-valuetext',level+'%');
@@ -2485,7 +2493,7 @@ const mapMusic=(()=>{
    volumeButton.classList.toggle('silent',level===0);
  }
  function positionAudio(){
-   // If the first tap opens a sheet or dialog, keep the same two live controls with the tip.
+   // If the first tap opens a sheet or dialog, keep the playback controls with the tip.
    const show=(!tip.hidden||!popover.hidden)&&!meditation;
    const host=show&&(document.querySelector('dialog[open]')||
      (byId('stage').classList.contains('sheet')&&document.body));
@@ -2594,7 +2602,6 @@ const mapMusic=(()=>{
    updateMusic();
  }
  function firstAction(event){
-   if(event.isTrusted)unlockVolume();
    if(!awaitGesture||!wanted||event.target.closest?.('#music,#meditate'))return;
    if(event.type==='keydown'&&(event.ctrlKey||event.metaKey||event.altKey||event.key==='Escape'))return;
    play();
