@@ -453,7 +453,7 @@ button,input,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparen
 button,a{cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 button{background:none;border:0;padding:0;line-height:1.2}
 button,input{appearance:none}
-button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+button:focus-visible,a:focus-visible,canvas:focus-visible,#graph:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
 button:disabled{opacity:.34;cursor:default}
 button:hover:not(:disabled),a:hover{color:white}
 svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -477,7 +477,7 @@ kbd{font:inherit;font-size:12px;line-height:1.3;padding:2px 6px;border:1px solid
 #libCount{font-size:13px;color:var(--muted)}
 main{display:flex;height:calc(100% - var(--bar));position:relative}
 #stage{min-width:0;flex:1;position:relative;overflow:hidden;isolation:isolate}
-canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;outline-offset:-3px}
+canvas,#graph{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;outline-offset:-3px}
 #legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 15px;position:absolute;top:15px;left:22px;right:13px;pointer-events:none}
 #legend button{font-size:13px;display:inline-flex;align-items:center;gap:7px;letter-spacing:.03px;color:var(--off);padding:8px 3px;pointer-events:auto}
 #legend button[data-group][aria-pressed=false]{opacity:.56;text-decoration:line-through}
@@ -897,9 +897,9 @@ header{background:#090f1d;gap:12px;padding:0 25px}
 }
 
 /* A single sky continues behind the controls and reading surfaces. */
-#sky{position:fixed;inset:0;pointer-events:none}
+#sky,#networkLayer{position:fixed;inset:0;pointer-events:none}
 header,#graph{position:relative}
-#meteor{position:absolute;pointer-events:none;opacity:0;top:0;left:0;transform-origin:0 50%;
+#meteor{position:fixed;pointer-events:none;opacity:0;top:var(--bar);left:0;transform-origin:0 50%;
  width:clamp(76px,10vw,156px);height:1.7px;border-radius:90%;
  background:linear-gradient(90deg,#f6ffff,#b2edffb0 18%,#9fbfff3d 56%,transparent);
  filter:drop-shadow(0 0 3px #8ecfff99)}
@@ -923,33 +923,37 @@ header,#graph{position:relative}
  header,.tool,.combo,#legend button,#peek,#notice,#panel,#finder,#help,#starlight,#sd-info{
   -webkit-backdrop-filter:blur(var(--frost,12px)) saturate(125%);
   backdrop-filter:blur(var(--frost,12px)) saturate(125%)}
- header{--frost:2px;background:linear-gradient(110deg,#15283b49,#09132636 55%,#12243b40);border-color:#bddaff26;box-shadow:0 4px 20px #0001}
+ header button,#panel,.combo,#legend button,#hint{text-shadow:0 1px 3px #010817d9,0 0 1px #01081799}
+ header,#panel,.combo,#legend button{
+  -webkit-backdrop-filter:blur(var(--frost,12px)) saturate(120%) brightness(.9);
+  backdrop-filter:blur(var(--frost,12px)) saturate(120%) brightness(.9)}
+ header{--frost:4px;background:linear-gradient(110deg,#1020345b,#0810234a 55%,#0e1e3553);border-color:#bddaff26;box-shadow:0 4px 20px #0001}
  #panel,#finder,#help{--frost:20px;
   background:linear-gradient(142deg,color-mix(in srgb,var(--accent) 6%,transparent),transparent 44%),
-    linear-gradient(160deg,#15243c52,#0a142768 55%,#10213956)}
- #panel{--frost:2.5px;border-color:#badcff40;text-shadow:0 1px 5px #01081799}
+    linear-gradient(160deg,#101d3563,#08112477 55%,#0c1a3167)}
+ #panel{--frost:5px;border-color:#badcff40}
  @media(max-width:860px){#panel{--frost:6px;background-color:#060c1b20}}
- #finder,#help{--frost:9px;background:linear-gradient(145deg,#192e478c,#101b2e61 48%,#101a2a82)}
+ #finder,#help{--frost:9px;background:linear-gradient(145deg,#16294198,#0d182a71 48%,#0d17278f)}
  #textSites a:not(:hover){background:#342c248a}
  #textSites #articlesSite:not(:hover){background:#3029498a}
  #finder::backdrop,#help::backdrop,#starlight::backdrop{background:#03091477;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
  .tool,.combo,#peek,#notice,#legend button{box-shadow:var(--rim),0 4px 14px #0002;border-color:#accbff33}
- .tool:not(:hover),.combo{background:#18294265}
- #legend button{--frost:5px;background:#10203872}
+ .tool:not(:hover),.combo{background:#14253c74}
+ #legend button{--frost:5px;background:#0e1d3380}
  #legend button:hover{border-color:#b3cae885;background:#1a293dc7}
- #openPanel,#exitLocal{background:#111e3096}
- #peek,#notice{background:#142439b3}
- #language:not(:hover){background:#1535386b;border-color:#6bfce854}
+ #openPanel,#exitLocal{background:#0e192ba1}
+ #peek,#notice{background:#122035bb}
+ #language:not(:hover){background:#1230357a;border-color:#6bfce854}
  @media(min-width:861px),(max-width:485px) and (min-height:501px){
-  #search:not(:hover){background:#233e5d60}
+  #search:not(:hover){background:#1e365670}
  }
  @media(max-width:860px){header .tool:not(#language):not(#search){box-shadow:none}}
  #libCount,.quantity{background:#92bdff24}
  #panel blockquote,.isolate,.navlinks a,#textSites a{box-shadow:var(--rim)}
- .isolate:not(:hover){background:#21334c51}
- #starlight{background:radial-gradient(ellipse at 50% 49%,#11243d91,#09132793 51%,#070d1a96 90%)}
- #starlight button:not(.square):not(.sd-primary):not(:hover){background-color:#14233878}
- #sd-info{background:#0d1624ae}
+ .isolate:not(:hover){background:#1c2e4662}
+ #starlight{background:radial-gradient(ellipse at 50% 49%,#1020399c,#0811239e 51%,#060b18a1 90%)}
+ #starlight button:not(.square):not(.sd-primary):not(:hover){background-color:#111f3386}
+ #sd-info{background:#0b1422b6}
 }
 @media(prefers-reduced-transparency:reduce){
  header,.tool,.combo,#legend button,#peek,#notice,#panel,#finder,#help,#starlight,#sd-info{
@@ -1041,7 +1045,7 @@ body.meditating :is(header,#panel,#toolbar,#legend,#notice,#peek,#openPanel,#exi
 </head>
 <body>
 <noscript>
- <style>body{overflow:auto}body>header,body>main{display:none}#plain{max-width:660px;margin:8vh auto;padding:24px}#plain p{margin:15px 0;color:var(--off)}#plain a{color:var(--mint)}#plain [lang=en]{border-top:1px solid var(--line);margin-top:30px;padding-top:26px}</style>
+ <style>body{overflow:auto}body>header,body>main,#networkLayer,#meteor{display:none}#plain{max-width:660px;margin:8vh auto;padding:24px}#plain p{margin:15px 0;color:var(--off)}#plain a{color:var(--mint)}#plain [lang=en]{border-top:1px solid var(--line);margin-top:30px;padding-top:26px}</style>
  <article id="plain">
   <h1>Монофеноменализм · Карта смыслов</h1>
   <p>Карта связывает понятия, разделы работ Романа Дудникова и дополнительные статьи. Для вращения карты требуется JavaScript. В текстовой версии можно выбрать тему и открыть источник.</p>
@@ -1052,6 +1056,8 @@ body.meditating :is(header,#panel,#toolbar,#legend,#notice,#peek,#openPanel,#exi
   </section>
  </article>
 </noscript>
+<div id="meteor" aria-hidden="true"></div>
+<canvas id="networkLayer" aria-hidden="true"></canvas>
 <header>
  <button id="brand" title="Вернуться к исходному виду"><svg id="symbol" viewBox="0 0 50 50" aria-hidden="true"></svg><div><h1>Монофеноменализм</h1><span>Карта смыслов · Роман Дудников</span></div></button>
  <button id="search" class="tool" aria-label="Поиск по карте"><i data-icon="search"></i><span>Поиск по карте</span><span class="compact">Поиск</span><kbd>/</kbd></button>
@@ -1063,8 +1069,7 @@ body.meditating :is(header,#panel,#toolbar,#legend,#notice,#peek,#openPanel,#exi
 </header>
 <main>
  <div id="stage">
-  <div id="meteor" aria-hidden="true"></div>
-  <canvas id="graph" tabindex="0" role="application" aria-label="Объёмная карта понятий и работ. Стрелки вращают, плюс и минус меняют масштаб. Нажмите косую черту для поиска и выбора узла."></canvas>
+  <div id="graph" tabindex="0" role="application" aria-label="Объёмная карта понятий и работ. Стрелки вращают, плюс и минус меняют масштаб. Нажмите косую черту для поиска и выбора узла."></div>
   <div id="legend" aria-label="Показывать на карте"></div>
   <button id="exitLocal" hidden class="tool" title="Вернуться ко всей карте"><span></span><i data-icon="x"></i></button>
   <div id="peek" role="tooltip" hidden></div>
@@ -1338,7 +1343,9 @@ const look=id=>byKey.get(id);
 const small=matchMedia('(max-width:860px)');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const graph=byId('graph'),panel=byId('panel'),content=byId('panelContent'),peek=byId('peek');
-const ctx=graph.getContext('2d');
+// The input area and labels follow the stage. Paint the network behind all glass.
+const networkCanvas=byId('networkLayer'),ctx=networkCanvas.getContext('2d');
+let viewW=0,viewH=0,barH=0;
 const active=new Set(Object.keys(groups));
 const texts=nodes.filter(n=>['work','essay','compare'].includes(n.g));
 byId('libCount').textContent=texts.length;
@@ -1846,10 +1853,12 @@ function background(){
 }
 function resize(){
  const w=graph.clientWidth,h=graph.clientHeight,d=Math.min(devicePixelRatio||1,2.4);
- if(width===w&&height===h&&dpr===d)return;
+ const vw=networkCanvas.clientWidth,vh=networkCanvas.clientHeight;
+ if(width===w&&height===h&&dpr===d&&viewW===vw&&viewH===vh)return;
  width=w;height=h;dpr=d;
- graph.width=Math.round(width*dpr);graph.height=Math.round(height*dpr);
- ctx.setTransform(dpr,0,0,dpr,0,0);
+ viewW=vw;viewH=vh;barH=vh-h;
+ networkCanvas.width=Math.round(vw*dpr);networkCanvas.height=Math.round(vh*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,barH*dpr);
  base=Math.max(.15,Math.min((width-48)/1100,(height-125)/760));
  stretch=1;
  if(width<760){
@@ -1918,7 +1927,8 @@ function project(){
    n.x=cx+u*base*depth*zoom;n.y=cy+v*base*depth*zoom*stretch;
    const size=localView?(n===selected?26:n.id==='y'?9:n.g==='detail'?5:n.r):n.r;
    n.radius=size*clamp(Math.pow(base*zoom,.45),.60,1.64)*clamp(depth,.60,1.48);
-   n.inFrame=n.x>-35&&n.x<width+35&&n.y>-35&&n.y<height+35;
+   const pad=Math.max(35,n.radius*5);
+   n.inFrame=n.x>-pad&&n.x<viewW+pad&&n.y>-barH-pad&&n.y<height+pad;
    if(n.inFrame)points.push(n);
  }
  points.sort((a,b)=>a.z-b.z);
@@ -1943,7 +1953,7 @@ function network(){
  for(const e of links){
    const {f,t}=e;
    if(!f.on||!t.on||localView&&f!==selected&&t!==selected)continue;
-   if(!(t.inFrame||f.inFrame)&&((f.x<0&&t.x<0)||(f.y<0&&t.y<0)||(f.x>width&&t.x>width)||(f.y>height&&t.y>height)))continue;
+   if(!(t.inFrame||f.inFrame)&&((f.x<0&&t.x<0)||(f.y< -barH&&t.y< -barH)||(f.x>viewW&&t.x>viewW)||(f.y>height&&t.y>height)))continue;
    const hot=route?route.parts.includes(e):picked?picked===e:focus&&(focus===f||focus===t);
    const length=Math.hypot(f.x-t.x,f.y-t.y);
    if(length<2)continue;
@@ -2005,8 +2015,9 @@ function paintLabels(){
  }
  const compact=small.matches||width<690;
  const rank=n=>(route&&n.main?650:n===selected&&highlight?500:highlight&&selected.links.has(n.id)?220:0)+n.score+n.z/30;
- const ordered=points.filter(n=>localView||active.size===1||n.g!=='detail'||n.main||n.near||base*zoom>1.13).sort((a,b)=>rank(b)-rank(a));
- const blocks=points.filter(n=>n.g!=='detail'||n.main).map(n=>{
+ const visible=points.filter(n=>n.x>-35&&n.x<width+35&&n.y>-35&&n.y<height+35);
+ const ordered=visible.filter(n=>localView||active.size===1||n.g!=='detail'||n.main||n.near||base*zoom>1.13).sort((a,b)=>rank(b)-rank(a));
+ const blocks=visible.filter(n=>n.g!=='detail'||n.main).map(n=>{
    const s=n.radius+3;
    return {x:n.x-s,y:n.y-s,w:s*2,h:s*2,main:n.main};
  });
@@ -2069,7 +2080,7 @@ function drawStarLayer(render){
  }finally{ctx.restore()}
 }
 function draw(){
- ctx.clearRect(0,0,width,height);
+ ctx.clearRect(0,-barH,viewW,viewH);
  drawStarLayer(paintStardust);
  project();network();paintLabels();
  if(meditation){dirty=false;return}
@@ -2136,7 +2147,7 @@ function frame(now){
     if(t===1)anim=null;
     invalidate();
  }else if(playing&&!document.hidden&&!dragging&&!byId("starlight")?.open){
-    az+=Math.min(now-prevTime,60)*.000135;invalidate();
+    az+=Math.min(now-prevTime,60)*.0000945;invalidate();
  }
  prevTime=now;
  if(dirty&&width>0&&height>0)draw();
@@ -2316,7 +2327,9 @@ function followIndexLink(){
 }
 followIndexLink();
 window.addEventListener('hashchange',followIndexLink);
-new ResizeObserver(resize).observe(graph);
+const resizeMap=new ResizeObserver(resize);
+resizeMap.observe(graph);
+resizeMap.observe(networkCanvas);
 document.fonts.ready.then(invalidate);
 document.fonts.load('350 15px MapInter','Явление Phenomenon ā').then(invalidate);
 requestAnimationFrame(frame);
