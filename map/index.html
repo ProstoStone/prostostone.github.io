@@ -1069,7 +1069,7 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
      <span>Медитация</span>
     </button>
     <div class="combo" id="player">
-     <button id="spin" aria-pressed="false" class="square" aria-label="Автовращение" title="Автовращение"><i data-icon="orbit"></i></button>
+     <button id="spin" aria-pressed="true" class="square" aria-label="Автовращение" title="Автовращение"><i data-icon="orbit"></i></button>
      <div id="audioPair">
       <button id="music" aria-pressed="false" class="square" aria-label="Фоновая музыка" title="Включить музыку"><i data-icon="play"></i></button>
       <div id="volumeAnchor" hidden>
@@ -1425,7 +1425,7 @@ const links=edges.map(([a,b,info,kind],i)=>{
  f.links.set(b,e);t.links.set(a,e);return e;
 });
 let selected=look('y'),future=[],past=[],highlight=false,edgeFocus=null,route=null;
-let width=0,height=0,base=1,zoom=homeZoom(),az=0,el=0,panX=0,panY=0,pivot=[0,0,0],anim=null,playing=false;
+let width=0,height=0,base=1,zoom=homeZoom(),az=0,el=0,panX=0,panY=0,pivot=[0,0,0],anim=null,playing=true;
 let meditation=null;
 let labelsVisible=true,namePointer=null;
 let dirty=true,hover=null,hoverEdge=null,labels=[],points=[],curves=[],dragging=false,prevTime=0;
