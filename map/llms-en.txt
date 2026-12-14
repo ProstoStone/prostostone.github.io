@@ -1,5 +1,11 @@
 # Semantic map · Monophenomenalism
 Roman Dudnikov · English · 187 nodes · 500 connections
+
+## Graph data license
+The map graph data — 187 nodes, their titles and descriptions, 500 connections and their explanations, plus their JSON and TXT representations — are dedicated to the public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+You may copy, modify, distribute and use these data, including commercially, without asking permission or providing attribution. A source link is welcome but not required.
+This applies only to the map graph data. It does not apply to the three official philosophical works, articles on the Phenomenon website, software code, interface, design or fonts.
+
 Interactive map — https://prostostone.github.io/map/?lang=en
 Text version — https://prostostone.github.io/map/text/en/
 Guide to sources and interpretation — https://prostostone.github.io/map/ai_guide_en.txt
