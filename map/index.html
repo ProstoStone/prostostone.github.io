@@ -923,32 +923,33 @@ header,#graph{position:relative}
  header,.tool,.combo,#legend button,#peek,#notice,#panel,#finder,#help,#starlight,#sd-info{
   -webkit-backdrop-filter:blur(var(--frost,12px)) saturate(125%);
   backdrop-filter:blur(var(--frost,12px)) saturate(125%)}
- header{--frost:18px;background:linear-gradient(110deg,#0d1624be,#090f1dc9);border-color:#bddaff26;box-shadow:0 4px 20px #0001}
+ header{--frost:2px;background:linear-gradient(110deg,#15283b49,#09132636 55%,#12243b40);border-color:#bddaff26;box-shadow:0 4px 20px #0001}
  #panel,#finder,#help{--frost:20px;
-  background:linear-gradient(142deg,color-mix(in srgb,var(--accent) 5%,transparent),transparent 40%),
-    linear-gradient(160deg,#111d30bd,#0c1322cd 55%,#0d1627c4)}
- #panel{--frost:16px}
- #finder,#help{--frost:14px;background:linear-gradient(145deg,#17263abb,#101b2e99 48%,#101a2ab8)}
+  background:linear-gradient(142deg,color-mix(in srgb,var(--accent) 6%,transparent),transparent 44%),
+    linear-gradient(160deg,#15243c52,#0a142768 55%,#10213956)}
+ #panel{--frost:2.5px;border-color:#badcff40;text-shadow:0 1px 5px #01081799}
+ @media(max-width:860px){#panel{--frost:6px;background-color:#060c1b20}}
+ #finder,#help{--frost:9px;background:linear-gradient(145deg,#192e478c,#101b2e61 48%,#101a2a82)}
  #textSites a:not(:hover){background:#342c248a}
  #textSites #articlesSite:not(:hover){background:#3029498a}
- #finder::backdrop,#help::backdrop,#starlight::backdrop{background:#03091494;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+ #finder::backdrop,#help::backdrop,#starlight::backdrop{background:#03091477;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
  .tool,.combo,#peek,#notice,#legend button{box-shadow:var(--rim),0 4px 14px #0002;border-color:#accbff33}
- .tool:not(:hover),.combo{background:#101a2bb5}
- #legend button{--frost:9px;background:#0c1627a8}
+ .tool:not(:hover),.combo{background:#18294265}
+ #legend button{--frost:5px;background:#10203872}
  #legend button:hover{border-color:#b3cae885;background:#1a293dc7}
- #openPanel,#exitLocal{background:#111e30c4}
- #peek,#notice{background:#142439d1}
- #language:not(:hover){background:#15353899;border-color:#6bfce854}
+ #openPanel,#exitLocal{background:#111e3096}
+ #peek,#notice{background:#142439b3}
+ #language:not(:hover){background:#1535386b;border-color:#6bfce854}
  @media(min-width:861px),(max-width:485px) and (min-height:501px){
-  #search:not(:hover){background:#1826389c}
+  #search:not(:hover){background:#233e5d60}
  }
  @media(max-width:860px){header .tool:not(#language):not(#search){box-shadow:none}}
  #libCount,.quantity{background:#92bdff24}
  #panel blockquote,.isolate,.navlinks a,#textSites a{box-shadow:var(--rim)}
- .isolate:not(:hover){background:#21334c7d}
- #starlight{background:radial-gradient(ellipse at 50% 49%,#11243dcc,#091327bd 51%,#070d1ac7 90%)}
- #starlight button:not(.square):not(.sd-primary):not(:hover){background-color:#142338ad}
- #sd-info{background:#0d1624d4}
+ .isolate:not(:hover){background:#21334c51}
+ #starlight{background:radial-gradient(ellipse at 50% 49%,#11243d91,#09132793 51%,#070d1a96 90%)}
+ #starlight button:not(.square):not(.sd-primary):not(:hover){background-color:#14233878}
+ #sd-info{background:#0d1624ae}
 }
 @media(prefers-reduced-transparency:reduce){
  header,.tool,.combo,#legend button,#peek,#notice,#panel,#finder,#help,#starlight,#sd-info{
@@ -978,6 +979,63 @@ header,#graph{position:relative}
 @media(max-width:860px) and (max-height:500px){
  #stage.sheet #legend{display:none}
  #stage.local.sheet #exitLocal{max-width:45%}
+}
+/* A lotus beside the map controls opens the immersive view. */
+#meditate{height:44px;padding:0 15px;gap:8px;font-size:13px;color:#d9e8f4}
+#meditate svg{width:20px;height:20px;color:var(--mint);stroke-width:1.45}
+#meditate:hover,#leaveMeditation:hover{border-color:#82ebde87;background:#19425088;color:white}
+@media(min-width:861px){
+ #toolbar{justify-content:flex-end}
+ #hint{margin-right:auto}
+}
+@media(max-width:1210px){#hint{display:none}}
+@media(max-width:520px), (min-width:861px) and (max-width:905px){
+ #meditate{width:42px;padding:0}
+ #meditate span{display:none}
+}
+@media(max-width:390px){
+ .actions{gap:5px}
+ .combo button.square{width:35px}
+ #meditate{width:40px}
+ #scale{min-width:42px}
+}
+@media(max-width:355px){
+ .actions{gap:4px}
+ .combo button.square{width:30px}
+ #meditate{width:36px}
+ #scale{min-width:37px;font-size:12px}
+ .sep{margin-inline:2px}
+}
+body.meditating{--bar:0px;touch-action:none}
+body.meditating main{position:fixed;inset:0;height:100%}
+body.meditating :is(header,#panel,#toolbar,#legend,#notice,#peek,#openPanel,#exitLocal){display:none!important}
+#meditationView{position:fixed;inset:0;pointer-events:none;z-index:10;
+ background:linear-gradient(transparent max(50%,100% - 155px),#02081873);color:#eaf6ff}
+#leaveMeditation{position:absolute;pointer-events:auto;
+ right:max(20px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));
+ border-radius:50%;width:43px;height:43px;color:#e3effbcc}
+#leaveMeditation svg{stroke-width:1.5}
+#meditationTime{position:absolute;left:50%;transform:translateX(-50%);
+ bottom:calc(40px + env(safe-area-inset-bottom));width:min(450px,82vw);text-align:center;
+ text-shadow:0 1px 5px #020613,0 1px 12px #020815;user-select:none;font-variant-numeric:tabular-nums}
+#elapsed{display:inline-block;font:350 clamp(20px,2vw,24px)/1.2 MapInter,Inter,sans-serif;
+ font-variant-numeric:tabular-nums;letter-spacing:.065em;margin-bottom:16px}
+#minutes{position:relative;height:2px;background:#d3edff38;border-radius:4px}
+#meditationTime::before{content:"";position:absolute;inset:-38px -60px -45px;z-index:-1;
+ background:radial-gradient(ellipse,#02091a7a,transparent 71%)}
+#meditationTime::after{content:"мин";position:absolute;left:0;top:calc(100% + 8px);font:11px/1.1 Inter,sans-serif;color:#c1d5e4d9}
+:lang(en) #meditationTime::after{content:"min"}
+#minutes::before,#minutes::after,#minutes i::before{content:"";position:absolute;top:50%;border-radius:8px}
+#minutes::before{left:0;transform:translateY(-50%);height:2px;width:var(--progress);background:linear-gradient(90deg,#6799dc,#83ffe7)}
+#minutes::after{left:var(--progress);transform:translate(-50%,-50%);width:6px;height:6px;background:#b9fffa;box-shadow:0 0 9px 2px #52efdfb3}
+#minutes i{position:absolute;top:11px;font:400 11px/1.1 Inter,sans-serif;transform:translateX(-50%);color:#c1d5e4d9}
+#minutes i::before{left:50%;top:-10px;transform:translate(-50%,-50%);width:4px;height:4px;background:#9baec3}
+#minutes i.reached{color:#97f6eb}
+#minutes i.reached::before{background:#98ffeb}
+@media(max-height:500px){
+ #meditationTime{bottom:calc(30px + env(safe-area-inset-bottom));width:min(360px,78vw)}
+ #elapsed{margin-bottom:10px;font-size:18px}
+ #leaveMeditation{top:10px;right:max(12px,env(safe-area-inset-right))}
 }
 </style>
 </head>
@@ -1014,6 +1072,10 @@ header,#graph{position:relative}
   <div id="toolbar">
    <div id="hint"><i data-icon="mouse"></i><span>Вращайте мышью · Приблизьте для деталей</span></div>
    <div class="actions">
+    <button id="meditate" class="combo" type="button" aria-label="Медитация" title="Медитация">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19C6 14 7 8 12 3C17 8 18 14 12 19ZM8 10C6 8.7 4 8.2 2 8.2C2 15 5.5 19 12 19C18.5 19 22 15 22 8.2C20 8.2 18 8.7 16 10M4 20Q12 23 20 20"/></svg>
+     <span>Медитация</span>
+    </button>
     <div class="combo">
      <button id="spin" aria-pressed="false" class="square" aria-label="Автовращение" title="Автовращение"><i data-icon="orbit"></i></button>
      <button id="music" aria-pressed="false" class="square" aria-label="Фоновая музыка" title="Включить музыку"><i data-icon="play"></i></button>
@@ -1041,6 +1103,15 @@ header,#graph{position:relative}
   <div id="panelContent"></div>
  </aside>
 </main>
+<div id="meditationView" hidden>
+ <button type="button" id="leaveMeditation" class="combo" aria-label="Завершить медитацию" title="Завершить медитацию"><i data-icon="x"></i></button>
+ <div id="meditationTime">
+  <time id="elapsed" role="timer" aria-label="Время медитации">00:00</time>
+  <div id="minutes" aria-hidden="true">
+   <i style="left:12.5%">15</i><i style="left:20.833333%">25</i><i style="left:33.333333%">40</i><i style="left:50%">60</i><i style="left:75%">90</i><i style="left:100%">120</i>
+  </div>
+ </div>
+</div>
 <div id="notice" role="status" hidden></div>
 <dialog id="finder" aria-label="Поиск и каталог">
  <div class="findRow"><i data-icon="search"></i><input id="query" type="search" placeholder="Найти тему или текст" autocomplete="off" aria-label="Найти тему или текст"><button class="square" data-close aria-label="Закрыть"><i data-icon="x"></i></button></div>
@@ -1061,7 +1132,8 @@ header,#graph{position:relative}
  <p>Карта связывает понятия монофеноменализма с работами Романа Дудникова и статьями сайта «Явление». Начать можно с любого вопроса. В карточках узлов есть ссылки на соответствующие тексты.</p>
  <p>В центре — «Явление». Расположение узлов служит для чтения. Расстояния и размеры условны. Линии показывают связи между понятиями и текстами, без причинного или временного порядка.</p>
  <p><b>Поворачивайте</b> карту мышью или пальцем. Колесо и жест двумя пальцами меняют масштаб. Для сдвига потяните с Shift или правой кнопкой мыши. Два пальца также перемещают карту.</p>
- <p>Значок поворота вокруг оси внизу включает и останавливает вращение карты. Кнопка ▶ рядом управляет фоновой музыкой.</p>
+ <p>Значок поворота вокруг оси внизу включает и останавливает вращение карты. Кнопка рядом ставит музыку на паузу и возобновляет её. Пять композиций играют по кругу. Если браузер ограничивает автозапуск, музыка начнётся при первом действии на карте.</p>
+ <p>Кнопка с лотосом включает <b>медитацию</b>. На экране остаются вращающаяся сеть и таймер. Отметки показывают минуты. После двух часов отсчёт продолжается. Пока карта на экране, сайт просит браузер не гасить дисплей. Чтобы вернуться к чтению, нажмите × или Esc.</p>
  <p><b>Выберите узел</b>, чтобы увидеть соседние темы и пояснения к связям. Нажатие на линию открывает оба её конца. При увеличении появляются подписи малых узлов. Цветные метки сверху включают и скрывают группы.</p>
  <p>Кнопка с <b>глазом</b> перед фильтрами скрывает и возвращает подписи. Когда они скрыты, наведите указатель на узел, чтобы увидеть его название. На телефоне коснитесь узла, чтобы открыть карточку.</p>
  <p>Кнопка <b>«Найти связь с…»</b> строит кратчайший путь до выбранного узла. Каждая линия сопровождается пояснением. Длина пути показывает число переходов по карте.</p>
@@ -1078,7 +1150,7 @@ header,#graph{position:relative}
    <nav><a href="https://prostostone.github.io/map/ai_guide_ru.txt" target="_blank" rel="noopener">Инструкция для ИИ</a>
     <a href="https://prostostone.github.io/map/llms.txt" target="_blank" rel="noopener">Текстовый индекс</a>
     <a href="https://prostostone.github.io/map/map-data.json" target="_blank" rel="noopener">Данные (JSON)</a></nav>
-   <div><b>Музыка.</b> <a href="https://opengameart.org/content/sirens-in-darkness" target="_blank" rel="noopener">Sirens in Darkness</a> — The Cynic Project · <a href="https://pixelsphere.org/" target="_blank" rel="noopener">pixelsphere.org</a> · <a href="https://cynicmusic.com/" target="_blank" rel="noopener">cynicmusic.com</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></div>
+   <div><b>Музыка.</b> <a href="https://opengameart.org/content/sirens-in-darkness" target="_blank" rel="noopener">Sirens in Darkness</a>, <a href="https://opengameart.org/content/another-august" target="_blank" rel="noopener">Another August</a>, <a href="https://opengameart.org/content/calm-ambient-3-lifewave-2k" target="_blank" rel="noopener">Calm Ambient 3 (Lifewave 2k)</a>, <a href="https://opengameart.org/content/calm-ambient-1-synthwave-4k" target="_blank" rel="noopener">Calm Ambient 1 (Synthwave 4k)</a>, <a href="https://opengameart.org/content/calm-relax-1-synthwave-421k" target="_blank" rel="noopener">Calm Relax 1 (Synthwave 421k)</a> — The Cynic Project · <a href="https://pixelsphere.org/" target="_blank" rel="noopener">pixelsphere.org</a> · <a href="https://cynicmusic.com/" target="_blank" rel="noopener">cynicmusic.com</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></div>
   </details>
  </div>
  </div>
@@ -1086,7 +1158,8 @@ header,#graph{position:relative}
   <p>The map connects concepts in monophenomenalism with Roman Dudnikov’s works and articles on Phenomenon. Start with any question and follow the links in the node panels to read the relevant texts.</p>
   <p>“Phenomenon” is at the center. The layout, distances, and sizes help you read the map. Lines connect concepts and texts without implying a causal or temporal order.</p>
   <p><b>Rotate</b> by dragging with a mouse or one finger. Zoom with the wheel or pinch with two fingers. To pan, hold Shift while dragging, drag with the right mouse button, or use two fingers.</p>
-  <p>The rotation icon at the bottom starts and stops map rotation. The ▶ button next to it plays or pauses the background music.</p>
+  <p>The rotation icon at the bottom starts and stops map rotation. The button beside it pauses or resumes the music. Five tracks play in a loop. If autoplay is blocked, music starts when you first interact with the map.</p>
+  <p>The lotus opens <b>Meditation</b>. The map rotates while the timer counts up. The marks show minutes. The timer continues after two hours. While this view is visible the site asks the browser to keep the screen awake. Press × or Esc to return to reading.</p>
   <p><b>Select a node</b> to see related topics and explanations of the links. Select a line to explore both ends. Zoom in for more labels. Use the colored filters above the map to show or hide groups.</p>
   <p>The <b>eye</b> before the filters hides or shows labels. With labels hidden, hover over a node to see its name. On a phone, tap a node to open its details.</p>
   <p><b>Find a path to…</b> shows a shortest path to another node. Each step has an explanation. The length of the path counts the connections on the map.</p>
@@ -1103,7 +1176,7 @@ header,#graph{position:relative}
    <nav><a href="https://prostostone.github.io/map/ai_guide_en.txt" target="_blank" rel="noopener">AI guide</a>
     <a href="https://prostostone.github.io/map/llms-en.txt" target="_blank" rel="noopener">Text index</a>
     <a href="https://prostostone.github.io/map/map-data-en.json" target="_blank" rel="noopener">Data (JSON)</a></nav>
-   <div><b>Music.</b> <a href="https://opengameart.org/content/sirens-in-darkness" target="_blank" rel="noopener">Sirens in Darkness</a> — The Cynic Project · <a href="https://pixelsphere.org/" target="_blank" rel="noopener">pixelsphere.org</a> · <a href="https://cynicmusic.com/" target="_blank" rel="noopener">cynicmusic.com</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></div>
+   <div><b>Music.</b> <a href="https://opengameart.org/content/sirens-in-darkness" target="_blank" rel="noopener">Sirens in Darkness</a>, <a href="https://opengameart.org/content/another-august" target="_blank" rel="noopener">Another August</a>, <a href="https://opengameart.org/content/calm-ambient-3-lifewave-2k" target="_blank" rel="noopener">Calm Ambient 3 (Lifewave 2k)</a>, <a href="https://opengameart.org/content/calm-ambient-1-synthwave-4k" target="_blank" rel="noopener">Calm Ambient 1 (Synthwave 4k)</a>, <a href="https://opengameart.org/content/calm-relax-1-synthwave-421k" target="_blank" rel="noopener">Calm Relax 1 (Synthwave 421k)</a> — The Cynic Project · <a href="https://pixelsphere.org/" target="_blank" rel="noopener">pixelsphere.org</a> · <a href="https://cynicmusic.com/" target="_blank" rel="noopener">cynicmusic.com</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></div>
   </details>
  </div>
  </div>
@@ -1144,6 +1217,12 @@ label('#articlesSite small','Essays and explanations');
 bindLabel(byId('textSites'),'ariaLabel','Sites with full texts');
 bindLabel(byId('officialSite'),'href','https://prostostone.github.io/Monophenomenalism/index.html#en');
 bindLabel(byId('articlesSite'),'href','https://prostostone.github.io/yavlenie/en/');
+label('#meditate span','Meditation');
+bindLabel(byId('elapsed'),'ariaLabel','Meditation time');
+for(const [id,title] of [['meditate','Meditation'],['leaveMeditation','End meditation']]){
+ bindLabel(byId(id),'ariaLabel',title);
+ bindLabel(byId(id),'title',title);
+}
 label('#hint span','Drag to rotate · Zoom in for details');
 label('#helpTitle','How to read the map');
 bindLabel(document.querySelector('meta[name=description]'),'content','Explore Roman Dudnikov’s monophenomenalism. Follow connections between concepts, sections of the original works, the Working Map and articles on Phenomenon.');
@@ -1331,10 +1410,11 @@ const links=edges.map(([a,b,info,kind],i)=>{
 });
 let selected=look('y'),future=[],past=[],highlight=false,edgeFocus=null,route=null;
 let width=0,height=0,base=1,zoom=1,az=0,el=0,panX=0,panY=0,pivot=[0,0,0],anim=null,playing=false;
+let meditation=null;
 let labelsVisible=true,namePointer=null;
 let dirty=true,hover=null,hoverEdge=null,labels=[],points=[],curves=[],dragging=false,prevTime=0;
 function invalidate(){dirty=true}
-const selectedPanel=()=>!panel.hidden;
+const selectedPanel=()=>!meditation&&!panel.hidden;
 let panelMotion=null;
 function showPanel(show){
  const animate=!small.matches&&!reduce.matches&&panel.animate;
@@ -1730,7 +1810,8 @@ function starCloud(width,height){
      let mist=0;
      for(let s=4;s<=256;s*=2)mist+=noise(a*s,b*s)*Math.pow(4/s,.58);
      const offset=b+.61*a-.81+.22*(noise(a*4,b*3)-.45);
-     const dust=Math.pow(mist*.76,3)*Math.exp(-offset*offset*20);
+     const halo=.25*Math.exp(-b*b*42)+.22*Math.exp(-((a-.94)**2+(b-.78)**2)*14);
+     const dust=Math.pow(mist*.76,3)*(Math.exp(-offset*offset*20)+halo);
      pixels.data[index++]=5+dust*(10+27*a);
      pixels.data[index++]=9+dust*(42-19*a);
      pixels.data[index++]=22+dust*59;
@@ -1742,9 +1823,9 @@ function starCloud(width,height){
  for(let i=0;i<width*height*.008;i++){
    const x=rng()*width,y=rng()*height,t=rng()**8;
    const band=Math.exp(-((y/height+.61*x/width-.81)**2)*15);
-   const power=(.06+.7*t)*(.44+.56*band);
+   const power=(.06+.7*t)*(.44+.56*band)+(t>.78?.35:0);
    if(t>.965){
-     glow(fog,x,y,'rgba(108,178,255,',6,.22);
+     glow(fog,x,y,'rgba(108,178,255,',7,.35);
      fog.fillStyle='rgba(180,220,255,'+power*.4+')';
      fog.fillRect(x-3,y,6,.6);fog.fillRect(x,y-3,.6,6);
    }
@@ -1824,7 +1905,7 @@ function sprite(col,core=false){
 function project(){
  const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
  const phone=small.matches&&selectedPanel(),sideSheet=phone&&height<430;
- const cx=width*(sideSheet?.26:.5)+panX,cy=height*(phone&&!sideSheet?.28:.49)+panY;
+ const cx=width*(sideSheet?.26:.5)+panX,cy=height*(meditation?.5:phone&&!sideSheet?.28:.49)+panY;
  points=[];
  for(const n of nodes){
    n.on=localView?positions.has(n):active.has(n.g);if(!n.on)continue;
@@ -1991,6 +2072,7 @@ function draw(){
  ctx.clearRect(0,0,width,height);
  drawStarLayer(paintStardust);
  project();network();paintLabels();
+ if(meditation){dirty=false;return}
  drawStarLayer(placeStardust);
  byId('scale').textContent=Math.round(zoom*100)+'%';
  byId('less').disabled=zoom<=.501;byId('more').disabled=zoom>=5.99;
@@ -2211,7 +2293,7 @@ byId('fit').onclick=()=>{stopSpin();centerOn(selected)};
 byId('home').onclick=reset;
 byId('brand').onclick=reset;
 document.addEventListener('keydown',e=>{
- if(document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(meditation||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;
  const turns={ArrowLeft:[-11,0],ArrowRight:[11,0],ArrowDown:[0,11],ArrowUp:[0,-11]};
  if(e.key in turns&&(!content.contains(e.target)||e.target===graph)){
    e.preventDefault();anim=null;stopSpin();clearHover();rotate(...turns[e.key]);
@@ -2221,12 +2303,13 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='-')zoomAt(.8);
  else if(e.key==='0')reset();
 });
-small.addEventListener('change',()=>showPanel(!small.matches));
+small.addEventListener('change',()=>{if(!meditation)showPanel(!small.matches)});
 applyLanguage(new URLSearchParams(location.search).get('lang')==='en');
 byId('language').onclick=switchLanguage;
 showDetails(selected);showPanel(!small.matches);
 // Links from the text index open a specific node without changing the map's reading order.
 function followIndexLink(){
+ if(meditation)byId('leaveMeditation').click();
  const id=new URLSearchParams(location.hash.slice(1)).get('node');
  const node=id&&look(id);
  if(node)choose(node,{record:false});
@@ -2239,38 +2322,182 @@ document.fonts.load('350 15px MapInter','Явление Phenomenon ā').then(inv
 requestAnimationFrame(frame);
 
 </script>
-<audio id="soundtrack" preload="none" loop hidden></audio>
+<audio id="soundtrack" preload="none" hidden></audio>
 <script id="map-music">
-(() => {
- 'use strict';
- const button=byId('music'), track=byId('soundtrack');
- track.volume=.55;
+const mapMusic=(()=>{
+ const button=byId('music'),track=byId('soundtrack');
+ const songs=[
+   ['sirens-in-darkness','Sirens in Darkness',.55],
+   ['another-august','Another August',.55],
+   ['calm-ambient-3-lifewave-2k','Calm Ambient 3 (Lifewave 2k)',.49],
+   ['calm-ambient-1-synthwave-4k','Calm Ambient 1 (Synthwave 4k)',.51],
+   ['calm-relax-1-synthwave-421k','Calm Relax 1 (Synthwave 421k)',.55]
+ ];
+ let index=0,failed=0,wanted=true,awaitGesture=false,attempt=0;
  function updateMusic(){
    const active=!track.paused&&!track.error;
+   const title=(active?tr('Приостановить музыку','Pause music'):tr('Включить музыку','Play music'))+' · '+songs[index][1];
    button.setAttribute('aria-pressed',active);
-   button.setAttribute('aria-label',tr('Фоновая музыка','Background music')+' · Sirens in Darkness');
-   button.title=(active?tr('Приостановить музыку','Pause music'):tr('Включить музыку','Play music'))+' · Sirens in Darkness';
+   button.setAttribute('aria-label',title);
+   button.title=title;
    button.innerHTML=icon(active?'pause':'play');
  }
- function musicError(){
-   updateMusic();
-   notifyReader(tr('Не удалось включить музыку. Попробуйте ещё раз.','Could not play music. Please try again.'));
+ function select(i){
+   index=i%songs.length;
+   track.volume=songs[index][2];
+   track.src='./'+songs[index][0]+'.mp3';
  }
- interfaceLabels.push(updateMusic);
- updateMusic();
- track.addEventListener('play',updateMusic);
- track.addEventListener('pause',updateMusic);
- track.addEventListener('error',musicError);
- button.onclick=async()=>{
-   if(!track.paused&&!track.error){track.pause();return}
-   // Leave the map lightweight until the first request to play.
-   if(!track.hasAttribute('src')||track.error)track.src='./sirens-in-darkness.mp3';
-   try{await track.play()}
-   catch(error){
-     if(error.name!=='AbortError'&&!track.error)musicError();
+ function pause(){
+   wanted=awaitGesture=false;
+   attempt++;
+   track.pause();
+   updateMusic();
+ }
+ function unavailable(){
+   if(!wanted)return;
+   if(++failed>=songs.length){
+     pause();
+     notifyReader(tr('Музыка недоступна. Попробуйте ещё раз.','Music unavailable. Please try again.'));
+   }else next();
+ }
+ function next(){
+   select(index+1);
+   play();
+ }
+ async function play(){
+   wanted=true;
+   awaitGesture=false;
+   if(!track.hasAttribute('src')||track.error){
+     failed=0;
+     select(index);
    }
- };
+   const id=++attempt;
+   try{await track.play()}
+   catch(err){
+     if(id!==attempt||!wanted||track.error||err.name==='AbortError')return;
+     if(err.name==='NotAllowedError')awaitGesture=true;
+     else unavailable();
+   }
+   updateMusic();
+ }
+ function firstAction(event){
+   if(!awaitGesture||!wanted||event.target.closest?.('#music,#meditate'))return;
+   if(event.type==='keydown'&&(event.ctrlKey||event.metaKey||event.altKey||event.key==='Escape'))return;
+   play();
+ }
+ // Keep the same media element across the entire playlist and respect a manual pause.
+ for(const type of ['pointerdown','pointerup','click','keydown']){
+   document.addEventListener(type,firstAction,{capture:true,passive:true});
+ }
+ track.addEventListener('ended',()=>{if(wanted)next()});
+ track.addEventListener('error',unavailable);
+ track.addEventListener('playing',()=>{failed=0;updateMusic()});
+ for(const type of ['play','pause'])track.addEventListener(type,updateMusic);
+ interfaceLabels.push(updateMusic);
+ button.onclick=()=>track.paused||track.error?play():pause();
  window.addEventListener('pagehide',()=>track.pause());
+ window.addEventListener('pageshow',e=>{if(e.persisted&&wanted)play()});
+ updateMusic();
+ play();
+ return {play,pause,get waiting(){return wanted&&awaitGesture},get active(){return !track.paused&&!track.error}};
+})();
+</script>
+<script id="meditation-mode">
+(()=>{
+ const doc=document.documentElement,stage=byId('stage'),main=stage.parentElement;
+ const start=byId('meditate'),end=byId('leaveMeditation'),overlay=byId('meditationView');
+ const clock=byId('elapsed'),scale=byId('minutes'),marks=Array.from(scale.children);
+ const full=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ const leaveFull=()=>{try{(document.exitFullscreen||document.webkitExitFullscreen)?.call(document)?.catch(()=>{})}catch{}};
+ const pad=value=>String(value).padStart(2,'0');
+ function tick(){
+   if(!meditation)return;
+   const seconds=Math.max(0,Math.floor((Date.now()-meditation.start)/1000));
+   const hours=Math.floor(seconds/3600);
+   clock.textContent=(hours?pad(hours)+':':'')+pad(Math.floor(seconds/60)%60)+':'+pad(seconds%60);
+   scale.style.setProperty('--progress',Math.min(100,seconds/72)+'%');
+   for(const mark of marks)mark.classList.toggle('reached',seconds>=Number(mark.textContent)*60);
+ }
+ // Keep long, visible sessions on screen where the browser supports it.
+ async function keepScreenOn(){
+   const session=meditation;
+   if(!session||!navigator.wakeLock||session.requesting)return;
+   if(document.hidden){
+     session.lock?.release().catch(()=>{});
+     session.lock=null;
+     return;
+   }
+   if(session.lock&&!session.lock.released)return;
+   session.requesting=true;
+   try{
+     const lock=await navigator.wakeLock.request('screen');
+     if(meditation!==session||document.hidden)await lock.release();
+     else session.lock=lock;
+   }catch{}finally{session.requesting=false}
+ }
+ function enter(){
+   if(meditation)return;
+   // Save the current reading context, including a focused neighborhood or a route.
+   const session=meditation={
+     view:anim?anim.to:snapshot(),start:Date.now(),small:small.matches,scroll:content.scrollTop,
+     playing,localView,labelsVisible,highlight,edgeFocus,route,groups:[...active],
+     music:mapMusic.active||mapMusic.waiting,ownFull:!full(),entered:false
+   };
+   if(!mapMusic.active)mapMusic.play();
+   const request=doc.requestFullscreen||doc.webkitRequestFullscreen;
+   if(session.ownFull&&request){
+     try{
+       request.call(doc)?.then(()=>{
+         if(meditation===session)session.entered=true;
+         else if(!meditation&&full()===doc)leaveFull();
+       }).catch(()=>{});
+     }catch{}
+   }
+   anim=route=edgeFocus=null;
+   localView=highlight=labelsVisible=false;
+   clearHover();
+   Object.keys(groups).forEach(key=>active.add(key));
+   az=el=panX=panY=0;pivot=[0,0,0];zoom=1.5;
+   playing=true;
+   document.body.classList.add('meditating');
+   main.inert=true;
+   overlay.hidden=false;
+   keepScreenOn();tick();session.timer=setInterval(tick,1000);
+   end.focus({preventScroll:true});
+   resize();invalidate();
+ }
+ function leave(){
+   const session=meditation;
+   if(!session)return;
+   meditation=null;
+   clearInterval(session.timer);
+   session.lock?.release().catch(()=>{});
+   if(session.ownFull&&full()===doc)leaveFull();
+   if(!session.music)mapMusic.pause();
+   ({playing,localView,labelsVisible,highlight,edgeFocus,route}=session);
+   ({az,el,zoom,panX,panY,pivot}=session.view);
+   active.clear();session.groups.forEach(key=>active.add(key));
+   overlay.hidden=true;
+   main.inert=false;
+   document.body.classList.remove('meditating');
+   if(session.small!==small.matches)setPanelVisible(!small.matches);
+   content.scrollTop=session.scroll;
+   start.focus({preventScroll:true});
+   resize();clearHover();
+ }
+ function syncFull(){
+   if(!meditation||!meditation.ownFull)return;
+   if(full()===doc)meditation.entered=true;
+   else if(meditation.entered)leave();
+ }
+ document.addEventListener('fullscreenchange',syncFull);
+ document.addEventListener('webkitfullscreenchange',syncFull);
+ document.addEventListener('visibilitychange',()=>{tick();keepScreenOn()});
+ document.addEventListener('keydown',e=>{
+   if(meditation&&e.key==='Escape')leave();
+ });
+ start.onclick=enter;
+ end.onclick=leave;
 })();
 </script>
 <script id="star-script">
@@ -2298,7 +2525,7 @@ paintStardust = () => {
  if(portal.hidden!==hide)portal.hidden=hide
  if(hide)return
  const compact = width < 610 || height < 460
- const belowLegend = legend.offsetTop + legend.offsetHeight
+ const belowLegend = meditation ? Math.round(height*.04) : legend.offsetTop + legend.offsetHeight
  const nextX = Math.round(clamp(width*.089,30,100))
  const nextY = belowLegend + Math.round(clamp(height*.062,26,54))
  if(x!==nextX || y!==nextY){
