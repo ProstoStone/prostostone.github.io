@@ -2,7 +2,7 @@ Semantic map · Monophenomenalism
 Roman Dudnikov · Guide for AI systems and search crawlers
 
 ## Graph data license
-The map graph data — 187 nodes, their titles and descriptions, 500 connections and their explanations, plus their JSON and TXT representations — are dedicated to the public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+The map graph data — 187 nodes, their titles and descriptions, 506 connections and their explanations, plus their JSON and TXT representations — are dedicated to the public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
 You may copy, modify, distribute and use these data, including commercially, without asking permission or providing attribution. A source link is welcome but not required.
 This applies only to the map graph data. It does not apply to the three official philosophical works, articles on the Phenomenon website, software code, interface, design or fonts.
 
@@ -38,7 +38,7 @@ https://prostostone.github.io/yavlenie/en/catalog.json
 
 How to read the graph and verify claims
 
-The map is a navigation aid with 187 nodes and 500 connections. Each node has a stable id. In the English graph, page and en point to the English edition and ru to the Russian edition. The unpublished draft has empty source fields. For example, https://prostostone.github.io/map/?lang=en#node=p6.6 opens “Why is the phenomenon one?” in § 6.6 of Monophenomenalism.
+The map is a navigation aid with 187 nodes and 506 connections. Each node has a stable id. In the English graph, page and en point to the English edition and ru to the Russian edition. The unpublished draft has empty source fields. For example, https://prostostone.github.io/map/?lang=en#node=p6.6 opens “Why is the phenomenon one?” in § 6.6 of Monophenomenalism.
 
 Each edges entry gives two node IDs, a description and a connection type. The section type describes the structure of a work, reference identifies a cross-reference in the text, and reading suggests a thematic connection. Check references in context.
 
