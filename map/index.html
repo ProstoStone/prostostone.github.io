@@ -902,15 +902,16 @@ button svg{pointer-events:none}
  position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);
  z-index:2;user-select:none;-webkit-user-select:none}
 #musicTip{
- display:flex;gap:12px;align-items:center;justify-content:center;width:max-content;
- left:25%;bottom:calc(100% + 16px);border-radius:20px;padding:15px 20px;
- font-size:24px;line-height:1.28;pointer-events:none;white-space:nowrap;letter-spacing:.03px;
- background:#0b182def;text-shadow:0 1px 3px #010817}
+ display:flex;gap:8px;align-items:center;justify-content:center;width:max-content;
+ left:25%;bottom:calc(100% + 12px);border:0;border-radius:13px;padding:11px 14px;
+ font-size:16.8px;line-height:1.28;pointer-events:none;white-space:nowrap;letter-spacing:.03px;
+ background:rgba(0,0,0,.72);color:#fff;box-shadow:0 4px 16px #0003;text-shadow:none;
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 :where(#volumeAnchor[hidden])+#musicTip{left:50%}
-#musicTip:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px #42f0d7a1}
+#musicTip:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px #42f0d7a1}
 #musicTip:after{
- content:'';position:absolute;left:50%;bottom:-8px;background:#0c192e;
- width:13px;height:13px;border:solid #accbff40;border-width:0 1px 1px 0;transform:translateX(-50%) rotate(45deg)}
+ content:'';position:absolute;left:50%;top:100%;background:inherit;
+ width:14px;height:7px;clip-path:polygon(0 0,100% 0,50% 100%);transform:translateX(-50%)}
 #volumePanel{
  --length:clamp(55px,calc(100dvh - 211px - var(--sb,0px) - var(--st,0px)),127px);
  display:grid;place-items:center;gap:3px;padding:10px 4px 8px;min-width:52px;
@@ -937,11 +938,11 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
 #audioPair.floating #musicTip{left:50%;bottom:calc(100% + 13px)}
 #audioPair.floating #volumeAnchor:not([hidden])+#musicTip:after{left:calc(50% - 21px)}
 @media(max-width:510px){
- #musicTip{font-size:23px;padding:15px 14px;gap:10px}
+ #musicTip{font-size:16.1px;padding:11px 10px;gap:7px}
  #player:has(#volumeAnchor[hidden]) .square{width:clamp(34px,calc((100vw - 158px)/6),42px)}
 }
 @media(max-width:680px) and (orientation:landscape){
- #musicTip{width:162px;text-align:center;white-space:normal;padding:11px 8px;font-size:23px}
+ #musicTip{width:114px;text-align:center;white-space:normal;padding:8px 6px;font-size:16.1px}
  #musicTip:before{display:none}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -968,8 +969,8 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
  #meditate{grid-column:2;grid-row:1;height:36px;padding:0 10px}
  #player,.actions>.combo:last-child{grid-row:2}
  #player #audioPair{position:static}
- #player #musicTip{left:50%;width:100%;text-align:center;white-space:normal;font-size:23px;padding:10px 4px;line-height:1.24}
- #player #volumeAnchor:not([hidden])+#musicTip:after{left:37.5%}
+ #player #musicTip{left:50%;width:70%;text-align:center;white-space:normal;font-size:16.1px;padding:7px 3px;line-height:1.24}
+ #player #volumeAnchor:not([hidden])+#musicTip{left:37.5%}
  #player #musicTip:before{display:none}
  #player:has(#volumeAnchor[hidden]) .square{width:clamp(42px,calc((100vw - 81px)*4/21),54px)}
  .combo button.square{width:clamp(30px,calc((100vw - 81px)/7),42px)}
@@ -996,8 +997,8 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
   #player #audioPair{order:1;position:static}
   #player:has(#volumeAnchor[hidden]) #audioPair{order:0}
   #player #musicTip{
-   width:162px;left:auto;right:calc(100% + 14px);bottom:auto;top:calc(50% - 12px);transform:translateY(-50%);
-   text-align:center;white-space:normal;line-height:1.24;padding:11px 8px;font-size:23px}
+   width:114px;left:auto;right:calc(100% + 11px);bottom:auto;top:50%;transform:translateY(-50%);
+   text-align:center;white-space:normal;line-height:1.24;padding:8px 6px;font-size:16.1px}
   #player #musicTip:before,#player #musicTip:after{display:none}
   #player #volumePanel{min-width:48px;padding-inline:2px}
   .actions:has(#player #volumePanel:not([hidden])) #meditate{width:calc(100% - 54px)}
@@ -1011,7 +1012,8 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
  }
 }
 @media(prefers-reduced-transparency:reduce){
- #musicTip,#volumePanel,#audioPair.floating,#swipeZone{background-color:var(--panel)}
+ #musicTip{background-color:#000}
+ #volumePanel,#audioPair.floating,#swipeZone{background-color:var(--panel)}
 }
 /* A first tap on a node leaves the description clear while the music hint is up. */
 @media(orientation:portrait),(max-width:519px){
