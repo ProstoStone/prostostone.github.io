@@ -1956,6 +1956,7 @@ function project(){
  const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
  const phone=small.matches&&selectedPanel(),sideSheet=phone&&landscape.matches;
  const yScale=unitY(),sizeScale=small.matches?clamp(.85+(base-.38)*.6,.85,1):1;
+ const radiusScale=clamp(Math.pow(base*zoom,.45),.60,1.64);
  const cx=width*(sideSheet?.26:.5)+panX,cy=height*(meditation?.5:phone&&!sideSheet?.28:.49)+panY;
  points=[];
  for(const n of nodes){
@@ -1968,7 +1969,7 @@ function project(){
    const depth=dist/(dist-n.z);
    n.x=cx+u*base*depth*zoom;n.y=cy+v*base*depth*zoom*yScale;
    const size=localView?(n===selected?26:n.id==='y'?9:n.g==='detail'?5:n.r):n.r;
-   n.radius=size*sizeScale*clamp(Math.pow(base*zoom,.45),.60,1.64)*clamp(depth,.60,1.48);
+   n.radius=size*sizeScale*radiusScale*clamp(depth,.60,1.48);
    const pad=Math.max(35,n.radius*5);
    n.inFrame=n.x>-pad&&n.x<viewW+pad&&n.y>-barH-pad&&n.y<height+pad;
    if(n.inFrame)points.push(n);
@@ -2198,18 +2199,40 @@ function reset(){
  az%=tau;if(az>Math.PI)az-=tau;if(az< -Math.PI)az+=tau;
  fly({az:0,el:0,panX:0,panY:0,zoom:homeZoom(),pivot:[0,0,0]});
 }
+// Keep automatic rotation time-based, while sampling the canvas at a lower rate.
+let autoPeriod=0,nextAutoDraw=0;
 function frame(now){
+ const elapsed=Math.min(Math.max(0,now-prevTime),60);
+ prevTime=now;
+ if(document.hidden){
+   autoPeriod=0;
+   requestAnimationFrame(frame);
+   return;
+ }
  if(anim){
+    autoPeriod=0;
     const t=clamp((now-anim.at)/480,0,1),k=1-Math.pow(1-t,3),{from,to}=anim;
     const move=(a,b)=>a+(b-a)*k;
     az=move(from.az,to.az);el=move(from.el,to.el);panX=move(from.panX,to.panX);panY=move(from.panY,to.panY);
     zoom=move(from.zoom,to.zoom);pivot=from.pivot.map((v,i)=>move(v,to.pivot[i]));
     if(t===1)anim=null;
     invalidate();
- }else if(playing&&!document.hidden&&!dragging&&!byId("starlight")?.open){
-    az+=Math.min(now-prevTime,60)*.0000945;invalidate();
+ }else if(playing&&!dragging&&!byId("starlight")?.open){
+    // Preserve the original angular velocity independently of the draw rate.
+    az+=elapsed*.0000945;
+    const period=1000/(meditation?30:60);
+    if(autoPeriod!==period){autoPeriod=period;nextAutoDraw=now}
+    // An anchored deadline avoids accumulating rounding error on 60/120/144 Hz displays.
+    if(now+.5>=nextAutoDraw){
+      nextAutoDraw+=(Math.floor((now+.5-nextAutoDraw)/period)+1)*period;
+      invalidate();
+    }else if(dirty){
+      // A user action or resize still renders on the very next display frame.
+      nextAutoDraw=now+period;
+    }
+ }else{
+    autoPeriod=0;
  }
- prevTime=now;
  if(dirty&&width>0&&height>0)draw();
  requestAnimationFrame(frame);
 }
