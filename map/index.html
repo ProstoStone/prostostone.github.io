@@ -1349,7 +1349,7 @@ const small=matchMedia('(max-width:860px),(pointer:coarse) and (max-width:1366px
 const landscape=matchMedia('(orientation:landscape) and (min-width:520px)');
 const rails=matchMedia('(min-width:560px) and (min-height:255px) and (min-aspect-ratio:17/10)');
 const useRails=()=>small.matches&&rails.matches&&!meditation;
-const homeZoom=()=>small.matches?1.25:1;
+const homeZoom=()=>small.matches?1.5:1.25;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const graph=byId('graph'),panel=byId('panel'),content=byId('panelContent'),peek=byId('peek');
 // The input area and labels follow the stage. Paint the network behind all glass.
@@ -2428,7 +2428,7 @@ window.addEventListener('scroll',scrollHint,{passive:true});
 tabMode.addEventListener('change',screenUI);
 small.addEventListener('change',()=>{
  if(meditation)return;
- if(!localView&&!highlight&&zoom===(small.matches?1:1.25))zoom=homeZoom();
+ if(!localView&&!highlight&&zoom===(small.matches?1.25:1.5))zoom=homeZoom();
  showPanel(!small.matches);
 });
 applyLanguage(new URLSearchParams(location.search).get('lang')==='en');
@@ -2685,7 +2685,7 @@ const mapMusic=(()=>{
    localView=highlight=labelsVisible=false;
    clearHover();
    Object.keys(groups).forEach(key=>active.add(key));
-   az=el=panX=panY=0;pivot=[0,0,0];zoom=1.5;
+   az=el=panX=panY=0;pivot=[0,0,0];zoom=small.matches?2:1.5;
    playing=true;
    document.body.classList.add('meditating');
    main.inert=true;
