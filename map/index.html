@@ -401,22 +401,6 @@ dialog::backdrop{background:#030914af;backdrop-filter:blur(7px)}
  :root{--bar:73px}
  #panel{position:absolute;z-index:4;bottom:0;left:0;width:100%;height:52%;border:1px solid #334453;border-radius:22px 22px 0 0;box-shadow:0 -16px 70px #0006;transition:height .28s}
  #panel.tall{height:88%}
- #mobileGrip{display:flex;position:absolute;top:0;left:calc(50% - 32px);width:64px;height:22px;align-items:center;justify-content:center}
- #mobileGrip:before{content:'';width:38px;height:4px;background:#7d8b99;border-radius:8px}
- #panelTop{padding:14px 14px 0 18px}
- #panelContent{padding:4px 19px 26px}
- #toolbar{justify-content:center}
- #hint{display:none}
- #brand h1{font-size:22px}
- #brand svg{width:37px;height:37px}
- #brand span{font-size:12px}
- header{gap:5px;padding:0 12px}
- #brand{gap:9px}
- #search,#library{border:0;background:transparent;min-width:0;width:37px;height:42px;padding:0;justify-content:center}
- #search span,#search kbd,#library span{display:none}
- #legend{top:9px;left:12px;right:9px;gap:1px 9px;justify-content:center}
- #legend button{font-size:12px;gap:5px}
- #openPanel{top:auto;bottom:74px;right:50%;transform:translateX(50%);height:34px}
  .combo button.square{height:42px;width:42px}
  #openPanel span{font-size:13px}
  #toolbar{bottom:max(15px,env(safe-area-inset-bottom))}
@@ -484,20 +468,6 @@ header{background:#090f1d;gap:12px;padding:0 25px}
  #panelContent{padding:10px 18px}
 }
 @media(max-width:860px){
- :root{--bar:68px}
- header{gap:2px;padding:0 10px}
- #brand h1{font-size:clamp(16px,4.8vw,23px)}
- #brand span{font-size:clamp(10px,2.75vw,12px);letter-spacing:0}
- #search,#library,#saved,#info,#thesisBtn{width:36px;border:0;padding:0;background:transparent}
- #thesisBtn span{display:none}
- #legend{top:10px;gap:5px;left:4px;right:4px}
- #legend button{font-size:11px;padding:6px 8px;gap:5px}
- #panelTop{padding:14px 14px 0 18px}
- #panelContent{padding:5px 18px 25px}
- #panel h2{font-size:28px}
- #panel blockquote{margin:10px 0;padding:12px 14px;font-size:18px}
- #toolbar{bottom:max(13px,env(safe-area-inset-bottom))}
- #openPanel{bottom:74px}
  #stage.sheet #toolbar{display:none}
  #exitLocal{height:36px;top:10px}
 }
@@ -512,12 +482,7 @@ header{background:#090f1d;gap:12px;padding:0 25px}
  .isolate,.pathFind{padding:0 8px}
 }
 
-#mobileGrip{touch-action:none;cursor:ns-resize}
-@media(min-width:381px) and (max-width:415px){
- header{padding:0 7px;gap:0}
- #brand h1{font-size:17px}
- #brand span{font-size:10px}
-}
+#mobileGrip{touch-action:none}
 @media(max-height:500px) and (max-width:860px){
  :root{--bar:50px}
  #legend{top:4px;gap:4px}
@@ -851,6 +816,10 @@ button svg{pointer-events:none}
  #sky{height:var(--sky)}
  header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;
   padding:var(--st) calc(8px + var(--sr)) 0 calc(8px + var(--sl));gap:0}
+ #mapFull{color:var(--mint);width:38px;height:40px}
+ #mapFull[aria-pressed=true] path:first-child,#mapFull[aria-pressed=false] path:last-child{display:none}
+ @media(max-width:739px){header:has(#mapFull:not([hidden])) #brand div{display:none}}
+ @media(max-width:349px){header:has(#mapFull:not([hidden])) .square,header:has(#mapFull:not([hidden])) .tool{width:33px!important}}
  #brand{gap:9px;margin:0;height:100%;min-width:40px;justify-content:center}
  #brand svg{display:block;width:31px;height:31px}
  #brand h1{font-size:18px;white-space:nowrap;letter-spacing:-.4px}
@@ -873,7 +842,10 @@ button svg{pointer-events:none}
   border-radius:21px 21px 0 0;transition:height .25s ease-out;padding-bottom:var(--sb)}
  #panel.tall{height:88%}
  #panelTop .square,.dialogTitle .square{height:34px;width:34px}
- #panelTop{padding:14px 12px 0 16px}
+ #mobileGrip{display:flex;position:absolute;top:0;left:calc(50% - 38px);width:76px;height:34px;z-index:1;align-items:center;justify-content:center}
+ #mobileGrip:before{content:'';width:17px;height:10px;background:#b9dce8;clip-path:polygon(50% 0,100% 100%,0 100%);transition:transform .22s}
+ #mobileGrip[aria-expanded=true]:before{transform:rotate(180deg)}
+ #panelTop{padding:32px 12px 0 16px}
  #panelContent{padding:6px 18px 22px}
  #panel h2{font-size:27px}
  #panel .summary{font-size:15px}
@@ -921,6 +893,12 @@ button svg{pointer-events:none}
   #toolbar{left:auto;right:calc(var(--sr) + 13px);bottom:max(15px,var(--sb))}
   .actions{flex-direction:column;align-items:stretch;gap:7px}
   #meditate{width:100%;padding:0}
+  .swipeHint #toolbar .actions:before{
+   content:'↑  Смахните вверх';position:absolute;bottom:100%;left:0;right:0;height:36px;
+   display:grid;place-items:center;font-size:12px;color:#b8e4ed;text-shadow:0 1px 5px #020514}
+  .swipeHint #openPanel:not([hidden])+#toolbar .actions:before{bottom:calc(100% + 50px)}
+  @media(max-height:350px){.swipeHint #openPanel:not([hidden])+#toolbar .actions:before{display:none}}
+  html[lang=en] .swipeHint #toolbar .actions:before{content:'↑  Swipe up'}
   #meditate span{display:inline}
   .combo button.square{width:35px}
   #scale{min-width:42px}
@@ -929,9 +907,10 @@ button svg{pointer-events:none}
  /* A real document scroll lets mobile browser chrome collapse. Only the map and its tools stay fixed. */
  @media(any-pointer:coarse) and (display-mode:browser){
   html{overflow-x:hidden;overflow-y:auto;scrollbar-width:none;touch-action:manipulation}
+  html,body{overscroll-behavior-y:none}
+  .actions,body.meditating{touch-action:pan-y}
   html::-webkit-scrollbar{display:none}
   body{height:calc(var(--sky) + 180px);overflow:visible}
-  body.meditating,body.pagePan #graph{touch-action:pan-y}
   html:has(dialog[open]){overflow:hidden}
  }
 }
@@ -954,6 +933,7 @@ button svg{pointer-events:none}
 <canvas id="networkLayer" aria-hidden="true"></canvas>
 <header>
  <button id="brand" aria-label="Вернуться к исходному виду" title="Вернуться к исходному виду"><svg id="symbol" viewBox="0 0 50 50" aria-hidden="true"></svg><div><h1>Монофеноменализм</h1><span>Карта смыслов · Роман Дудников</span></div></button>
+ <button id="mapFull" class="square" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/><path d="M3 9H9V3M15 3V9H21M21 15H15V21M9 21V15H3"/></svg></button>
  <button id="search" class="tool" aria-label="Поиск по карте"><i data-icon="search"></i><span>Поиск по карте</span><span class="compact">Поиск</span><kbd>/</kbd></button>
  <button id="thesisBtn" class="tool" title="Пять тезисов модели" aria-label="Пять тезисов модели"><i data-icon="layers"></i><span>Тезисы</span></button>
  <button id="library" class="tool" aria-label="Список текстов"><i data-icon="book"></i><span>Тексты</span><span id="libCount"></span></button>
@@ -991,7 +971,7 @@ button svg{pointer-events:none}
   </div>
  </div>
  <aside id="panel" aria-label="Описание и связи" hidden>
-  <button id="mobileGrip" aria-label="Изменить высоту описания"></button>
+  <button id="mobileGrip" aria-controls="panelContent" aria-expanded="false" aria-label="Развернуть описание"></button>
   <div id="panelTop">
    <span id="status"></span>
    <button id="save" class="square" aria-label="Добавить в закладки"><i data-icon="save"></i></button>
@@ -1033,7 +1013,7 @@ button svg{pointer-events:none}
  <p><b>Поворачивайте</b> карту мышью или пальцем. Колесо и жест двумя пальцами меняют масштаб. Для сдвига потяните с Shift или правой кнопкой мыши. Два пальца также перемещают карту.</p>
  <p>Значок поворота вокруг оси внизу включает и останавливает вращение карты. Кнопка рядом ставит музыку на паузу и возобновляет её. Пять композиций играют по кругу. Если браузер ограничивает автозапуск, музыка начнётся при первом действии на карте.</p>
  <p>Кнопка с лотосом включает <b>медитацию</b>. На экране остаются вращающаяся сеть и таймер. Отметки показывают минуты. После двух часов отсчёт продолжается. Пока карта на экране, сайт просит браузер не гасить дисплей. Чтобы вернуться к чтению, нажмите × или Esc.</p>
- <p>На телефоне проведите вверх по карте, чтобы свернуть панели браузера. Для вращения начните движение вбок. Если браузер не даёт развернуть медитацию на весь экран, добавьте карту на экран «Дом» и откройте с её значка.</p>
+ <p>Поворачивайте сеть в любую сторону. Чтобы убрать панели браузера, проведите вверх от кнопок управления картой. Треугольник разворачивает и сворачивает описание. Если браузер не даёт развернуть медитацию на весь экран, добавьте карту на экран «Дом» и откройте с её значка.</p>
  <p><b>Выберите узел</b>, чтобы увидеть соседние темы и пояснения к связям. Нажатие на линию открывает оба её конца. При увеличении появляются подписи малых узлов. Цветные метки сверху включают и скрывают группы.</p>
  <p>Кнопка с <b>глазом</b> перед фильтрами скрывает и возвращает подписи. Когда они скрыты, наведите указатель на узел, чтобы увидеть его название. На телефоне коснитесь узла, чтобы открыть карточку.</p>
  <p>Кнопка <b>«Найти связь с…»</b> строит кратчайший путь до выбранного узла. Каждая линия сопровождается пояснением. Длина пути показывает число переходов по карте.</p>
@@ -1060,7 +1040,7 @@ button svg{pointer-events:none}
   <p><b>Rotate</b> by dragging with a mouse or one finger. Zoom with the wheel or pinch with two fingers. To pan, hold Shift while dragging, drag with the right mouse button, or use two fingers.</p>
   <p>The rotation icon at the bottom starts and stops map rotation. The button beside it pauses or resumes the music. Five tracks play in a loop. If autoplay is blocked, music starts when you first interact with the map.</p>
   <p>The lotus opens <b>Meditation</b>. The map rotates while the timer counts up. The marks show minutes. The timer continues after two hours. While this view is visible the site asks the browser to keep the screen awake. Press × or Esc to return to reading.</p>
-  <p>On a phone, swipe up to collapse the browser bars. Start dragging sideways to rotate the map. If full screen is unavailable, add the map to your Home Screen and launch it from its icon.</p>
+  <p>Drag the map in any direction. Swipe up from the map controls to hide browser bars. Tap the triangle to expand or collapse the description. If full screen is unavailable, add the map to your Home Screen and launch it from its icon.</p>
   <p><b>Select a node</b> to see related topics and explanations of the links. Select a line to explore both ends. Zoom in for more labels. Use the colored filters above the map to show or hide groups.</p>
   <p>The <b>eye</b> before the filters hides or shows labels. With labels hidden, hover over a node to see its name. On a phone, tap a node to open its details.</p>
   <p><b>Find a path to…</b> shows a shortest path to another node. Each step has an explanation. The length of the path counts the connections on the map.</p>
@@ -1139,7 +1119,7 @@ const instructions={
  graph:'3D map of concepts and texts. Use the arrow keys to rotate, plus and minus to zoom, and the slash key to search and select a node.',
  legend:'Show on the map',exitLocal:'Return to the full map',spin:'Auto-rotate',
  home:'Reset view',less:'Zoom out',more:'Zoom in',fit:'Center on the selected node',
- panel:'Description and connections',mobileGrip:'Adjust the height of the description',
+ panel:'Description and connections',
  back:'Previous node',forward:'Next node',close:'Hide description',
  finder:'Search and browse',query:'Find a topic or text'
 };
@@ -1346,7 +1326,7 @@ function setPanelVisible(show){
  refreshView();
  panel.hidden=!show;byId('openPanel').hidden=show||(!highlight&&small.matches&&!localView);
  byId('openPanel').querySelector('span').textContent=selected.short;
- if(!show)panel.classList.remove('tall');
+ if(!show)expandSheet(false);
  invalidate();
  resize();
 }
@@ -1480,11 +1460,21 @@ function redo(){if(future.length){past.push(selected);choose(future.pop(),{recor
 byId('back').onclick=undo;byId('forward').onclick=redo;
 byId('close').onclick=()=>{edgeFocus=null;route=null;showPanel(false);highlight=false;invalidate()};
 panel.addEventListener('transitionend',invalidate);
+const grip=byId('mobileGrip');
+function gripLabel(){
+ const open=panel.classList.contains('tall');
+ grip.setAttribute('aria-expanded',open);
+ grip.setAttribute('aria-label',open?tr('Свернуть описание','Collapse description'):tr('Развернуть описание','Expand description'));
+}
+interfaceLabels.push(gripLabel);
+function expandSheet(open){
+ panel.classList.toggle('tall',open);
+ gripLabel();invalidate();
+}
 let gripMoved=false;
-byId('mobileGrip').onclick=event=>{
+grip.onclick=event=>{
  if(gripMoved&&event.detail)return;
- panel.classList.toggle('tall');
- invalidate();
+ expandSheet(!panel.classList.contains('tall'));
 };
 byId('openPanel').onclick=()=>choose(selected);
 content.onclick=ev=>{
@@ -1588,18 +1578,17 @@ function setLocal(on){
  invalidate();
 }
 byId('exitLocal').onclick=()=>setLocal(false);
-byId('mobileGrip').onpointerdown=e=>{
+grip.onpointerdown=e=>{
  gripMoved=false;
  const handle=e.currentTarget;
  const start=e.clientY;
  handle.setPointerCapture(e.pointerId);
  handle.onpointerup=event=>{
    const distance=event.clientY-start;
-   if(Math.abs(distance)<20)return;
+   if(Math.abs(distance)<14)return;
    gripMoved=true;
    if(distance>75&&!panel.classList.contains('tall'))byId('close').click();
-   else panel.classList.toggle('tall',distance<0);
-   invalidate();
+   else expandSheet(distance<0);
  };
 };
 
@@ -1684,7 +1673,7 @@ function showPath(target){
  for(let n=target;n;n=previous.get(n))chain.unshift(n);
  const parts=chain.slice(1).map((n,i)=>n.links.get(chain[i].id));
  chain.forEach(n=>active.add(n.g));
- route={chain,parts};highlight=true;panel.classList.remove('tall');
+ route={chain,parts};highlight=true;expandSheet(false);
  showPanel(true);updateButtons();
  renderPath(route);
  const midpoint=[],span=[];
@@ -1779,7 +1768,7 @@ function resize(){
  base=small.matches?Math.min((w-18)/1120,h/1190)
    :w<760?Math.max(.19,Math.min((w-14)/1080,(h-125)/760))
    :Math.max(.15,Math.min((w-48)/1100,(h-125)/760));
- background();pagePan();clearHover();invalidate();
+ background();screenUI();clearHover();invalidate();
 }
 function colorToRgb(col){return 'rgba('+[1,3,5].map(i=>parseInt(col.slice(i,i+2),16)).join(',')+','}
 function sprite(col,core=false){
@@ -2174,13 +2163,8 @@ function rotate(dx,dy){
 function moveBy(dx,dy){
  panX+=dx;panY+=dy;invalidate();
 }
-// Yield the first vertical swipe to browser chrome. Keep gestures on the graph after it folds away.
-function pagePan(){
- document.body.classList.toggle('pagePan',scrollY<32||(viewH+2<vignette.clientHeight&&scrollY<160));
-}
-window.addEventListener('scroll',pagePan,{passive:true});
-window.addEventListener('resize',pagePan,{passive:true});
-window.addEventListener('pageshow',pagePan);
+// Drag the globe in either direction, including the first gesture after loading.
+graph.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 graph.addEventListener('touchstart',e=>{
  if(e.touches.length>1&&e.cancelable)e.preventDefault();
 },{passive:false});
@@ -2213,8 +2197,6 @@ graph.onpointermove=e=>{
    if(dist(old)>1)zoomAt(dist(p)/dist(old),(other.x+old.x)/2,(other.y+old.y)/2);
    moveBy((p.x-old.x)*.5,(p.y-old.y)*.5);return;
  }
- if(!moved&&pointers.size===1&&e.pointerType==='touch'&&document.body.classList.contains('pagePan')&&
-    Math.abs(origin.y-p.y)>Math.abs(origin.x-p.x)&&getComputedStyle(graph).touchAction==='pan-y')return;
  if(Math.hypot(origin.x-p.x,origin.y-p.y)>4)moved=true;
  if(!moved)return;
  if(playing)stopSpin();
@@ -2264,6 +2246,32 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='-')zoomAt(.8);
  else if(e.key==='0')reset();
 });
+const fullButton=byId('mapFull'),root=document.documentElement;
+const full=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const enterFull=()=>root.requestFullscreen?root.requestFullscreen({navigationUI:'hide'}):root.webkitRequestFullscreen();
+const exitFull=()=> (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+const tabMode=matchMedia('(display-mode:browser)');
+let canExpand=!!((document.fullscreenEnabled&&root.requestFullscreen)||(document.webkitFullscreenEnabled&&root.webkitRequestFullscreen));
+function screenUI(){
+ const active=full()===root;
+ fullButton.hidden=!small.matches||(!active&&(!landscape.matches||!canExpand||!tabMode.matches));
+ fullButton.setAttribute('aria-pressed',active);
+ fullButton.title=active?tr('Выйти из полного экрана','Exit full screen'):tr('На весь экран','Full screen');
+ fullButton.setAttribute('aria-label',fullButton.title);
+ scrollHint();
+}
+function scrollHint(){
+ document.body.classList.toggle('swipeHint',!canExpand&&tabMode.matches&&scrollY<32);
+}
+interfaceLabels.push(screenUI);
+fullButton.onclick=async()=>{
+ try{
+  if(full())await exitFull();else await enterFull();
+ }catch{canExpand=false;screenUI()}
+};
+for(const name of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(name,screenUI);
+window.addEventListener('scroll',scrollHint,{passive:true});
+tabMode.addEventListener('change',screenUI);
 small.addEventListener('change',()=>{
  if(meditation)return;
  if(!localView&&!highlight&&zoom===(small.matches?1:1.25))zoom=homeZoom();
@@ -2375,8 +2383,7 @@ const mapMusic=(()=>{
  const doc=document.documentElement,stage=byId('stage'),main=stage.parentElement;
  const start=byId('meditate'),end=byId('leaveMeditation'),overlay=byId('meditationView');
  const clock=byId('elapsed'),scale=byId('minutes'),marks=Array.from(scale.children);
- const full=()=>document.fullscreenElement||document.webkitFullscreenElement;
- const leaveFull=()=>{try{(document.exitFullscreen||document.webkitExitFullscreen)?.call(document)?.catch(()=>{})}catch{}};
+ const leaveFull=()=>{try{exitFull()?.catch(()=>{})}catch{}};
  const pad=value=>String(value).padStart(2,'0');
  function tick(){
    if(!meditation)return;
@@ -2415,7 +2422,7 @@ const mapMusic=(()=>{
    const request=doc.requestFullscreen||doc.webkitRequestFullscreen;
    if(session.ownFull&&request){
      try{
-       const attempt=doc.requestFullscreen?request.call(doc,{navigationUI:'hide'}):request.call(doc);
+       const attempt=enterFull();
        attempt?.then(()=>{
          if(meditation===session)session.entered=true;
          else if(!meditation&&full()===doc)leaveFull();
