@@ -1117,7 +1117,7 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
  </aside>
 </main>
 <div id="meditationView" hidden>
- <select id="meditationQuality" aria-label="Режим вращения" title="Плавность и энергопотребление"><option value="20" selected>Тихо · 20 FPS</option><option value="30">Плавно · 30 FPS</option><option value="0">Без вращения</option></select>
+ <select id="meditationQuality" aria-label="Режим вращения" title="Плавность и энергопотребление"><option value="20">Тихо · 20 FPS</option><option value="30" selected>Плавно · 30 FPS</option><option value="60">Максимум · 60 FPS</option><option value="0">Без вращения</option></select>
  <button type="button" id="leaveMeditation" class="combo" aria-label="Завершить медитацию" title="Завершить медитацию"><i data-icon="x"></i></button>
  <div id="meditationTime">
   <time id="elapsed" role="timer" aria-label="Время медитации">00:00</time>
@@ -2688,20 +2688,21 @@ const mapMusic=(()=>{
  const doc=document.documentElement,stage=byId('stage'),main=stage.parentElement;
  const start=byId('meditate'),end=byId('leaveMeditation'),overlay=byId('meditationView'),quality=byId('meditationQuality');
  const qualityKey='map-meditation-quality';
- let fps=20;
- try{const saved=localStorage.getItem(qualityKey);if(['0','20','30'].includes(saved))fps=Number(saved)}catch{}
+ let fps=30;
+ try{const saved=localStorage.getItem(qualityKey);if(['0','20','30','60'].includes(saved))fps=Number(saved)}catch{}
  function updateQuality(){
    quality.value=String(fps);
    quality.setAttribute('aria-label',tr('Режим вращения','Rotation mode'));
    quality.title=tr('Плавность и энергопотребление','Smoothness and energy use');
    quality.options[0].textContent=tr('Тихо · 20 FPS','Quiet · 20 FPS');
    quality.options[1].textContent=tr('Плавно · 30 FPS','Smooth · 30 FPS');
-   quality.options[2].textContent=tr('Без вращения','Still');
+   quality.options[2].textContent=tr('Максимум · 60 FPS','Maximum · 60 FPS');
+   quality.options[3].textContent=tr('Без вращения','Still');
  }
  quality.onchange=()=>{
    if(!meditation)return;
    fps=Number(quality.value);
-   if(![0,20,30].includes(fps))fps=20;
+   if(![0,20,30,60].includes(fps))fps=30;
    try{localStorage.setItem(qualityKey,String(fps))}catch{}
    meditation.fps=fps;
    playing=fps!==0;
