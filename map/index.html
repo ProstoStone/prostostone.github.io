@@ -805,6 +805,11 @@ body.meditating :is(header,#panel,#toolbar,#legend,#notice,#peek,#openPanel,#exi
  width:min(440px,100%);padding:16px 20px;background:rgba(0,0,0,.82);border-radius:16px;
  font:400 17px/1.55 Inter,system-ui,sans-serif;color:white}
 #meditationQuality{min-width:0;padding:0 12px;font:400 12px MapInter,Inter,sans-serif;color-scheme:dark}
+@media (hover:hover) and (pointer:fine){
+ #meditationQuality{appearance:none;-webkit-appearance:none;padding:0 30px 0 12px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 11px center;background-size:12px 12px}
+}
 #meditationControls :focus-visible{outline:2px solid #82ebde;outline-offset:2px}
 @media (max-width:860px),(pointer:coarse) and (max-width:1366px),(any-pointer:coarse) and (max-height:540px){
  #meditationControls{--pad:12px;--top:10px}
@@ -1162,7 +1167,7 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
 </main>
 <div id="meditationView" hidden>
  <div id="meditationControls">
-  <select id="meditationQuality" aria-label="Режим вращения" title="Плавность и энергопотребление"><option value="20">Тихо · 20 FPS</option><option value="30" selected>Плавно · 30 FPS</option><option value="60">Максимум · 60 FPS</option><option value="0">Без вращения</option></select>
+  <select id="meditationQuality" aria-label="Режим вращения" title="Плавность и энергопотребление"><option value="20">Тихо · 20 FPS</option><option value="30" selected>Плавно · 30 FPS</option><option value="60">Макс · 60 FPS</option><option value="0">Без вращения</option></select>
   <button type="button" id="meditationHelp" class="combo" aria-expanded="false" aria-controls="meditationHint" aria-label="О медитации">?</button>
   <p id="meditationHint" hidden></p>
   <button type="button" id="leaveMeditation" class="combo" aria-label="Завершить медитацию" title="Завершить медитацию"><i data-icon="x"></i></button>
@@ -2792,7 +2797,7 @@ const mapMusic=(()=>{
    quality.title=tr('Плавность и энергопотребление','Smoothness and energy use');
    quality.options[0].textContent=tr('Тихо · 20 FPS','Quiet · 20 FPS');
    quality.options[1].textContent=tr('Плавно · 30 FPS','Smooth · 30 FPS');
-   quality.options[2].textContent=tr('Максимум · 60 FPS','Maximum · 60 FPS');
+   quality.options[2].textContent=tr('Макс · 60 FPS','Max · 60 FPS');
    quality.options[3].textContent=tr('Без вращения','Still');
  }
  quality.onchange=()=>{
