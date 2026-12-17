@@ -3395,7 +3395,7 @@ function start(l){
  const rot=rounds[l]
  if(endless&&l>rounds.length)pair=nextRandomPair()
  else pair=rot?rot.ids:final()?[12,13]:[0,5]
- az=rot?.angle??0
+ az=rot?.angle??(endless&&l>rounds.length?(Math.random()<.5?30+Math.random()*30:-60+Math.random()*30):0)
  tilt=rot?.tilt??0
  seen=studio()?3:l?0:1
  guide=false
