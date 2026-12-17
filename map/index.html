@@ -718,6 +718,23 @@ header,#graph{position:relative}
  header,.tool,.combo,#legend button,#peek,#notice,#panel,#finder,#help,#starlight,#sd-info{
   -webkit-backdrop-filter:none;backdrop-filter:none;background-color:var(--panel)!important}
 }
+/* Softer midpoint palette on mouse/trackpad displays. */
+@media (hover:hover) and (pointer:fine){
+ :root{--base:#03050b;--panel:#081021;--line:#2d3c56;--ink:#f9fbfd;--off:#e8f0fa;--muted:#b8cae4}
+ #search{color:#c4d2e8}
+ .combo .square{color:#e6eff5}
+ #brand svg{filter:drop-shadow(0 0 9px #3cefd56b)}
+ #hint{color:#becee7}
+ #panel .summary{color:#e3ebf7}
+ @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  header{background-image:linear-gradient(110deg,#081a3666,#040b2356 55%,#0819415d)}
+  #panel,#finder,#help{background-image:linear-gradient(142deg,color-mix(in srgb,var(--accent) 6%,transparent),transparent 44%),
+    linear-gradient(160deg,#0b1a3783,#050d2691 55%,#08183285)}
+  .tool,.combo,#peek,#notice,#legend button{border-color:#accbff42}
+  .tool:not(:hover),.combo{background-color:#0a1d3a8d}
+  #legend button{background-color:#07183492}
+ }
+}
 /* The visibility control is independent of the six node filters. */
 #legend #labelToggle{justify-content:center;gap:6px;min-width:36px;color:#dbe8f6;padding-block:0;align-self:stretch}
 #labelToggle svg{width:16px;height:16px;stroke-width:1.55}
@@ -763,6 +780,15 @@ body.meditating :is(header,#panel,#toolbar,#legend,#notice,#peek,#openPanel,#exi
  pointer-events:auto;touch-action:manipulation;cursor:pointer;height:var(--size);
  border-radius:calc(var(--size)/2);border:1px solid #b5d6ff55;
  background-color:#000e2cd9;color:#fff}
+#meditationView.idle #meditationControls{opacity:0}
+#meditationView.idle #meditationControls>*{pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ #meditationControls{transition:opacity .15s ease-out}
+ #meditationView.idle #meditationControls{transition-duration:.55s}
+}
+@media (hover:hover) and (pointer:fine){
+ #meditate{color:#ecf4fa}
+}
 #meditationControls button{width:var(--size);padding:0}
 #leaveMeditation{margin-left:auto}
 #leaveMeditation svg{stroke-width:1.75}
@@ -795,6 +821,7 @@ body.meditating :is(header,#panel,#toolbar,#legend,#notice,#peek,#openPanel,#exi
 #minutes::after{left:var(--progress);transform:translate(-50%,-50%);width:6px;height:6px;background:#b9fffa;box-shadow:0 0 9px 2px #52efdfb3}
 #minutes i{position:absolute;top:11px;font:400 11px/1.1 Inter,sans-serif;transform:translateX(-50%);color:#d6e8ff}
 #minutes i::before{left:50%;top:-10px;transform:translate(-50%,-50%);width:4px;height:4px;background:#9baec3}
+@media (hover:hover) and (pointer:fine){#minutes i,#meditationTime::after{color:#ccdef2ee}}
 #minutes i.reached{color:#97f6eb}
 #minutes i.reached::before{background:#98ffeb}
 @media(max-height:500px){
@@ -1343,6 +1370,8 @@ function switchLanguage(){
 }
 
 const colors={core:'#62eadc',work:'#ffd290',area:'#87b8ff',essay:'#c29bff',compare:'#ff9384',detail:'#9daccb'};
+const softPalette=matchMedia('(hover:hover) and (pointer:fine)');
+const softLabels={core:'#87f5e8',work:'#ffe0a6',area:'#a5cbff',essay:'#e8dbfe',compare:'#ffcdbf',detail:'#cbe0fd'};
 const labelColors={core:'#acfff4',work:'#ffedbb',area:'#c3ddff',essay:'#ebdcff',compare:'#ffd1c2',detail:'#d7e8ff'};
 const englishGroups={core:'Concepts',work:'Works',area:'Model topics',essay:'Articles',compare:'Comparisons',detail:'Sections and examples'};
 const russianGroups={core:'Понятия',work:'Работы',area:'Темы модели',essay:'Статьи',compare:'Сопоставления',detail:'Пункты и примеры'};
@@ -1855,6 +1884,7 @@ function glow(g,x,y,rgb,size,power){
  g.fillStyle=gr;g.fillRect(x-size,y-size,size*2,size*2);
 }
 function starCloud(width,height){
+ const soft=softPalette.matches;
  // A seeded, low-resolution dust field is computed only on resize.
  const field=document.createElement('canvas');
  field.width=Math.ceil(width/3);
@@ -1884,9 +1914,11 @@ function starCloud(width,height){
      // Keep the darkest sky black and roll off the brightest blue clouds.
      const light=Math.max(0,dust-.025);
      const blue=light*106;
-     pixels.data[index++]=light*(2+37*a);
-     pixels.data[index++]=light*(57-33*a);
-     pixels.data[index++]=blue<175?blue:255-80*Math.exp((175-blue)/80);
+     const r=light*(2+37*a),g=light*(57-33*a),bSky=blue<175?blue:255-80*Math.exp((175-blue)/80);
+     // Average the original and vivid sky once per resize, before drawing the stars.
+     pixels.data[index++]=soft?(r+3+dust*(8+28*a))/2:r;
+     pixels.data[index++]=soft?(g+6+dust*(41-20*a))/2:g;
+     pixels.data[index++]=soft?(bSky+Math.min(255,18+dust*63))/2:bSky;
      pixels.data[index++]=255;
    }
  }
@@ -1895,17 +1927,17 @@ function starCloud(width,height){
  for(let i=0;i<width*height*.008;i++){
    const x=rng()*width,y=rng()*height,t=rng()**8;
    const band=Math.exp(-(((y-height*.5)/(skyH*3)+.61*(x-width*.5)/(skyW*3)-.005)**2)*15);
-   const power=(.085+.89*t)*(.44+.56*band)+(t>.78?.35:0);
+   const power=(soft?.0725+.835*t:.085+.89*t)*(.44+.56*band)+(t>.78?.35:0);
    if(t>.86){
      const tint=i%7===0?'rgba(255,191,119,':i%4===0?'rgba(126,232,255,':'rgba(89,157,255,';
-     glow(fog,x,y,tint,4.2,(t-.86)*3.2);
+     glow(fog,x,y,tint,soft?4:4.2,(t-.86)*(soft?2.85:3.2));
      if(t>.965)glow(fog,x,y,tint,9,.24);
    }
    if(t>.965){
      fog.fillStyle='rgba(180,220,255,'+power*.52+')';
      fog.fillRect(x-3,y,6,.6);fog.fillRect(x,y-3,.6,6);
    }
-   fog.fillStyle=t>.82?'#fff':'rgba(225,239,255,'+power+')';
+   fog.fillStyle=t>(soft?.84:.82)?(soft?'#fafeff':'#fff'):(soft?'rgba(212,232,255,':'rgba(225,239,255,')+power+')';
    fog.beginPath();fog.arc(x,y,.23+.8*t,0,tau);fog.fill();
  }
 }
@@ -1935,7 +1967,7 @@ function resize(){
 }
 function colorToRgb(col){return 'rgba('+[1,3,5].map(i=>parseInt(col.slice(i,i+2),16)).join(',')+','}
 function sprite(col,core=false){
- const key=col+core;if(sprites.has(key))return sprites.get(key);
+ const soft=softPalette.matches,key=col+core+soft;if(sprites.has(key))return sprites.get(key);
  const size=core?330:90,p=document.createElement('canvas');p.width=p.height=Math.round(size*2*1.1);
  const pen=p.getContext('2d');pen.translate(p.width/2,p.height/2);
  const r=size/(core?3.9:4.7);
@@ -1943,7 +1975,7 @@ function sprite(col,core=false){
  const channels=[1,3,5].map(i=>parseInt(col.slice(i,i+2),16));
  const peak=Math.max(...channels);
  const tint='rgba('+channels.map(c=>Math.max(0,Math.round(peak-(peak-c)*1.24))).join(',')+',';
- glow(pen,0,0,tint,size*1.1,(core?.40:.30)*1.2);
+ glow(pen,0,0,tint,size*1.1,((core?.40:.30)-(soft?.02:0))*1.2);
  glow(pen,0,0,tint,r*2.55*1.1,.48*1.2);
  glow(pen,0,0,rgb,r*1.52*1.1,.52*1.2);
  if(core){
@@ -1978,7 +2010,7 @@ function sprite(col,core=false){
  const radius=core?r*.77:r;
  const g=pen.createRadialGradient(-radius*.17,-radius*.2,0,0,0,radius);
  const luminous='rgb('+channels.map(c=>Math.min(255,Math.round(c*1.12))).join(',')+')';
- g.addColorStop(0,'#ffffff');g.addColorStop(core?.42:.26,'#ffffff');g.addColorStop(.63,luminous);g.addColorStop(1,tint+'.86)');
+ g.addColorStop(0,'#ffffff');g.addColorStop((core?.42:.26)-(soft?(core?.02:.035):0),soft?'#fdffff':'#ffffff');g.addColorStop(.63,luminous);g.addColorStop(1,tint+'.86)');
  pen.fillStyle=g;pen.beginPath();pen.arc(0,0,radius,0,tau);pen.fill();
  sprites.set(key,p);return p;
 }
@@ -2020,7 +2052,7 @@ function spot(x,y,r,col){
  ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fillStyle=col;ctx.fill();
 }
 function network(){
- const mobile=small.matches;
+ const mobile=small.matches,soft=softPalette.matches;
  curves=[];
  const focus=hover||(!edgeFocus&&(localView||highlight)?selected:null),picked=hoverEdge||edgeFocus;
  const bright=[];
@@ -2036,7 +2068,7 @@ function network(){
    const areaSection=e.kind==='section',fine=e.kind==='reference';
    const cross=e.detail&&!areaSection;
    const fade=route?.19:focus||picked?.34:1;
-   const opacity=(fine?.075:areaSection?.32:cross?.12:.38)*clamp(285/length,.36,1.14)*fade*(mobile?.67:1);
+   const opacity=(soft?(fine?.07:areaSection?.305:cross?.11:.37):(fine?.075:areaSection?.32:cross?.12:.38))*clamp(285/length,.36,1.14)*fade*(mobile?.67:1);
    ctx.globalAlpha=opacity*clamp(1+(f.z+t.z)/2140,.32,1.12);
    ctx.strokeStyle=fine?'#728ee8':e.detail?'#83b1fc':f.g==='core'&&t.g==='core'?'#65eedb':t.color;
    ctx.lineWidth=mobile?(e.detail?.52:.66):e.detail?.83:1;trace(e,0);
@@ -2064,9 +2096,9 @@ function network(){
    const main=route?route.chain.includes(n):picked?(n===picked.f||n===picked.t):n===focus||n===hover;
    n.main=!!main;n.near=!!(!route&&focus&&focus.links.has(n.id));
    n.faint=!!((focus||picked)&&!n.near&&!main);
-   let alpha=clamp(1+n.z/1600,.55,1)*(n.faint?.26:1);
+   let alpha=(soft?clamp(.97+n.z/1464,.47,1):clamp(1+n.z/1600,.55,1))*(n.faint?.26:1);
    if(n.main||n.near)alpha=1;
-   if(detail&&!n.main&&!n.near)alpha*=.86;
+   if(detail&&!n.main&&!n.near)alpha*=soft?.81:.86;
    ctx.globalAlpha=alpha;
    const radius=n.radius*(n.main?1.19:1),ext=radius*(special?3.9:4.7);
    const glowExtent=ext*1.1;
@@ -2088,7 +2120,8 @@ function paintLabels(){
    if(namePointer)showNodeName(namePointer);
    return;
  }
- const compact=small.matches||width<690;
+ const compact=small.matches||width<690,soft=softPalette.matches;
+ const palette=soft?softLabels:labelColors;
  const rank=n=>(route&&n.main?650:n===selected&&highlight?500:highlight&&selected.links.has(n.id)?220:0)+n.score+n.z/30;
  const visible=points.filter(n=>n.x>-35&&n.x<width+35&&n.y>-35&&n.y<height+35);
  const ordered=visible.filter(n=>localView||active.size===1||n.g!=='detail'||n.main||n.near||base*zoom>1.13).sort((a,b)=>rank(b)-rank(a));
@@ -2120,7 +2153,7 @@ function paintLabels(){
    }
    const regularSize=detail?12:isBook||n.g==='core'||n.g==='area'?15:13.5;
    const fs=center?(small.matches?15.5:compact?17:21):Math.round(2*clamp(regularSize*(compact?.81:1)*clamp(1+n.z/3500,.93,1.05),compact?11:12,16))/2-(small.matches?1:0);
-   ctx.font='400 '+fs+(small.matches?'px MapInter, Inter, system-ui, sans-serif':'px -apple-system,BlinkMacSystemFont,MapInter,Inter,sans-serif');
+   ctx.font=(soft?'375 ':'400 ')+fs+(small.matches?'px MapInter, Inter, system-ui, sans-serif':'px -apple-system,BlinkMacSystemFont,MapInter,Inter,sans-serif');
    let title=n.short;
    if(localView&&center&&title.length>24)title=title.slice(0,22).trim()+'…';
    let rows=[title];
@@ -2143,12 +2176,12 @@ function paintLabels(){
    }
    if(!box)continue;
    labels.push(box);
-   const alpha=n.faint?(route?.25:.48):n.main||n.near?1:clamp(1+n.z/4000,.93,1);
+   const alpha=n.faint?(route?.25:.48):n.main||n.near?1:soft?clamp(.99+n.z/3077,.855,1):clamp(1+n.z/4000,.93,1);
    ctx.globalAlpha=alpha;
-   ctx.lineJoin='round';ctx.lineWidth=compact?2.6:3;
+   ctx.lineJoin='round';ctx.lineWidth=soft?(compact?2.4:2.85):(compact?2.6:3);
    ctx.textAlign='center';ctx.textBaseline='middle';
-   ctx.strokeStyle='rgba(0,0,0,.96)';
-   ctx.fillStyle=center||n.main?'#fff':labelColors[n.g]||'#fff';
+   ctx.strokeStyle=soft?'rgba(2,5,11,.88)':'rgba(0,0,0,.96)';
+   ctx.fillStyle=center?(soft?'#fafdff':'#fff'):n.main?'#fff':palette[n.g]||'#fff';
    rows.forEach((s,i)=>{
      const x=box.x+w/2,y=box.y+h/2+(i-(rows.length-1)/2)*(fs+3);
      ctx.strokeText(s,x,y);ctx.fillText(s,x,y);
@@ -2497,6 +2530,10 @@ fullButton.onclick=async()=>{
 for(const name of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(name,screenUI);
 window.addEventListener('scroll',scrollHint,{passive:true});
 tabMode.addEventListener('change',screenUI);
+softPalette.addEventListener('change',()=>{
+ vignette.width=0;
+ background();invalidate();
+});
 small.addEventListener('change',()=>{
  if(meditation)return;
  if(!localView&&!highlight&&zoom===(small.matches?1.25:1.5))zoom=homeZoom();
@@ -2706,15 +2743,35 @@ const mapMusic=(()=>{
  const doc=document.documentElement,stage=byId('stage'),main=stage.parentElement;
  const start=byId('meditate'),end=byId('leaveMeditation'),overlay=byId('meditationView'),quality=byId('meditationQuality');
  const helpButton=byId('meditationHelp'),hint=byId('meditationHint');
- let hintTimer;
+ let hintTimer,idleTimer,lastActivity;
+ function wakeControls(){
+   if(!meditation)return;
+   overlay.classList.remove('idle');
+   clearTimeout(idleTimer);
+   lastActivity=performance.now();
+   idleTimer=setTimeout(hideControls,hint.hidden?4000:12000);
+ }
+ function hideControls(){
+   if(!meditation)return;
+   if(CSS.supports('selector(select:open)')&&quality.matches(':open')){wakeControls();return}
+   overlay.classList.add('idle');
+   showHint(false);
+ }
+ for(const type of ['pointermove','pointerdown','keydown','wheel']){
+   document.addEventListener(type,wakeControls,{capture:true,passive:true});
+ }
+ overlay.addEventListener('focusin',wakeControls);
+ quality.addEventListener('change',wakeControls);
  function showHint(visible){
    clearTimeout(hintTimer);
    hint.hidden=!visible;
    helpButton.setAttribute('aria-expanded',String(visible));
  }
- helpButton.onclick=()=>showHint(hint.hidden);
+ helpButton.onclick=()=>{showHint(hint.hidden);wakeControls()};
  document.addEventListener('pointerdown',event=>{
-   if(meditation&&!hint.hidden&&!helpButton.contains(event.target)&&!hint.contains(event.target))showHint(false);
+   if(meditation&&!hint.hidden&&!helpButton.contains(event.target)&&!hint.contains(event.target)){
+     showHint(false);wakeControls();
+   }
  });
  const qualityKey='map-meditation-quality';
  let fps=30;
@@ -2798,7 +2855,12 @@ const mapMusic=(()=>{
      'In monophenomenalism, meditation has no goal to achieve. It’s simply time to let go of control and let the world, yourself and your thoughts be as they are.'
    );
    showHint(true);
-   hintTimer=setTimeout(()=>showHint(false),12000);
+   wakeControls();
+   hintTimer=setTimeout(()=>{
+     showHint(false);
+     clearTimeout(idleTimer);
+     idleTimer=setTimeout(hideControls,Math.max(0,4000-(performance.now()-lastActivity)));
+   },12000);
    document.body.classList.add('meditating');
    main.inert=true;
    overlay.hidden=false;
@@ -2812,6 +2874,8 @@ const mapMusic=(()=>{
    meditation=null;
    scheduleMeteor();
    clearInterval(session.timer);
+   clearTimeout(idleTimer);
+   overlay.classList.remove('idle');
    showHint(false);
    session.lock?.release().catch(()=>{});
    if(session.ownFull&&full()===doc)leaveFull();
