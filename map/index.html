@@ -3376,14 +3376,15 @@ function enableSound(){
 function closeSound(){
  if(audio){audio.close().catch(()=>{});audio=null}
 }
-function ring(i){
+function ring(i,endlessStep=null){
  if(muted)return
  enableSound()
  if(!audio)return
  try{
+  const p=endlessStep===null?i:(endlessStep%12<=6?endlessStep%12:12-endlessStep%12)
   [0,7,12].forEach((n,j)=>{
    const a=audio,o=a.createOscillator(),v=a.createGain(),t=a.currentTime+j*.11
-   o.frequency.value=293.66*2**((n+3*i)/12)
+   o.frequency.value=293.66*2**((n+3*p)/12)
    v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.055,t+.025);v.gain.exponentialRampToValueAtTime(.0001,t+1.6)
    o.connect(v);v.connect(a.destination);o.start(t);o.stop(t+1.7)
   })
@@ -3523,7 +3524,7 @@ function meter(){
 function reveal(j){
  seen|=1<<j;guide=false;drag=null
  pressed=true
- ring(level+j)
+ ring(level+j,endless&&level>=rounds.length?(level-rounds.length)*2+j:null)
  ui()
  if(!reduced&&space.animate)space.animate([{filter:'brightness(1.6)'},{filter:'brightness(1)'}],{duration:680})
 }
