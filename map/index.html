@@ -759,14 +759,24 @@ body.meditating :is(header,#panel,#toolbar,#legend,#notice,#peek,#openPanel,#exi
  right:max(20px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));
  border-radius:50%;width:43px;height:43px;color:#e3effbcc}
 #leaveMeditation svg{stroke-width:1.5}
-#meditationQuality{position:absolute;pointer-events:auto;
- left:max(20px,env(safe-area-inset-left));top:max(18px,env(safe-area-inset-top));
- height:43px;max-width:calc(100vw - 100px);padding:0 12px;border:1px solid #b5d6ff36;
+#meditationControls{position:absolute;pointer-events:auto;display:flex;align-items:center;gap:8px;
+ --edge:max(20px,env(safe-area-inset-left));left:var(--edge);top:max(18px,env(safe-area-inset-top));
+ max-width:calc(100% - var(--edge) - 74px - env(safe-area-inset-right))}
+#meditationHelp{width:38px;height:38px;border-radius:50%;border:1px solid #b5d6ff36;
+ background:#0d1726c8;color:#d9e8f4;font:500 18px MapInter,Inter,sans-serif;cursor:pointer;touch-action:manipulation}
+#meditationHelp:hover,#meditationHelp[aria-expanded=true]{color:white;border-color:#82ebde87;background:#194250cc}
+#meditationHint{position:absolute;top:calc(100% + 10px);left:0;margin:0;
+ width:min(360px,calc(100vw - var(--edge) - 16px - env(safe-area-inset-right)));
+ padding:15px 18px;background:rgba(0,0,0,.78);border-radius:16px;
+ font:400 14px/1.55 MapInter,Inter,sans-serif;color:#f1f6fc}
+#meditationQuality{min-width:0;
+ height:43px;padding:0 12px;border:1px solid #b5d6ff36;
  border-radius:22px;background:#0d1726c8;color:#d9e8f4;font:400 12px MapInter,Inter,sans-serif;
  color-scheme:dark;cursor:pointer;touch-action:manipulation}
-#meditationQuality:focus-visible{outline:2px solid #82ebde;outline-offset:2px}
+#meditationHelp:focus-visible,#meditationQuality:focus-visible{outline:2px solid #82ebde;outline-offset:2px}
 @media(max-height:500px){
- #meditationQuality{top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));height:38px}
+ #meditationControls{--edge:max(12px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top))}
+ #meditationQuality{height:38px}
 }
 #meditationTime{position:absolute;left:50%;transform:translateX(-50%);
  bottom:calc(40px + env(safe-area-inset-bottom));width:min(450px,82vw);text-align:center;
@@ -1117,7 +1127,11 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
  </aside>
 </main>
 <div id="meditationView" hidden>
- <select id="meditationQuality" aria-label="Режим вращения" title="Плавность и энергопотребление"><option value="20">Тихо · 20 FPS</option><option value="30" selected>Плавно · 30 FPS</option><option value="60">Максимум · 60 FPS</option><option value="0">Без вращения</option></select>
+ <div id="meditationControls">
+  <select id="meditationQuality" aria-label="Режим вращения" title="Плавность и энергопотребление"><option value="20">Тихо · 20 FPS</option><option value="30" selected>Плавно · 30 FPS</option><option value="60">Максимум · 60 FPS</option><option value="0">Без вращения</option></select>
+  <button type="button" id="meditationHelp" class="combo" aria-expanded="false" aria-controls="meditationHint" aria-label="О медитации">?</button>
+  <p id="meditationHint" hidden></p>
+ </div>
  <button type="button" id="leaveMeditation" class="combo" aria-label="Завершить медитацию" title="Завершить медитацию"><i data-icon="x"></i></button>
  <div id="meditationTime">
   <time id="elapsed" role="timer" aria-label="Время медитации">00:00</time>
@@ -2687,6 +2701,17 @@ const mapMusic=(()=>{
 (()=>{
  const doc=document.documentElement,stage=byId('stage'),main=stage.parentElement;
  const start=byId('meditate'),end=byId('leaveMeditation'),overlay=byId('meditationView'),quality=byId('meditationQuality');
+ const helpButton=byId('meditationHelp'),hint=byId('meditationHint');
+ let hintTimer;
+ function showHint(visible){
+   clearTimeout(hintTimer);
+   hint.hidden=!visible;
+   helpButton.setAttribute('aria-expanded',String(visible));
+ }
+ helpButton.onclick=()=>showHint(hint.hidden);
+ document.addEventListener('pointerdown',event=>{
+   if(meditation&&!hint.hidden&&!helpButton.contains(event.target)&&!hint.contains(event.target))showHint(false);
+ });
  const qualityKey='map-meditation-quality';
  let fps=30;
  try{const saved=localStorage.getItem(qualityKey);if(['0','20','30','60'].includes(saved))fps=Number(saved)}catch{}
@@ -2763,6 +2788,13 @@ const mapMusic=(()=>{
    az=el=panX=panY=0;pivot=[0,0,0];zoom=small.matches?2:1.5;
    playing=fps!==0;
    updateQuality();scheduleMeteor();
+   helpButton.setAttribute('aria-label',tr('О медитации','About meditation'));
+   hint.textContent=tr(
+     'Медитация в монофеноменализме — это не действие с целью чего-то достичь. Это просто время отпустить контроль и дать миру, себе и мыслям быть такими, какие они есть.',
+     'In monophenomenalism, meditation has no goal to achieve. It’s simply time to let go of control and let the world, yourself and your thoughts be as they are.'
+   );
+   showHint(true);
+   hintTimer=setTimeout(()=>showHint(false),12000);
    document.body.classList.add('meditating');
    main.inert=true;
    overlay.hidden=false;
@@ -2776,6 +2808,7 @@ const mapMusic=(()=>{
    meditation=null;
    scheduleMeteor();
    clearInterval(session.timer);
+   showHint(false);
    session.lock?.release().catch(()=>{});
    if(session.ownFull&&full()===doc)leaveFull();
    if(!session.music)mapMusic.pause();
