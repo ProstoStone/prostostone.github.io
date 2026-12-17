@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <title>Карта смыслов · Монофеноменализм · Роман Дудников</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070e19">
+<meta name="theme-color" content="#000000">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="/favicon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -291,7 +291,7 @@ header{height:var(--bar);display:flex;align-items:center;padding:0 27px 0 23px;g
 .tool{height:42px;padding:0 15px;gap:9px;color:var(--off);font-size:14px}
 .tool:hover,.combo button:hover:not(:disabled),.square:hover:not(:disabled){background:#1c2a3d}
 .square{width:38px;height:38px;color:var(--muted);border-radius:9px}
-#search{min-width:215px;justify-content:flex-start;background:#0d1522;color:#b1bed0}
+#search{min-width:215px;justify-content:flex-start;background:#0d1522;color:#d7e6ff}
 #search:hover{border-color:#637b96}
 kbd{font:inherit;font-size:12px;line-height:1.3;padding:2px 6px;border:1px solid #39465b;color:var(--muted);border-radius:5px;margin-left:auto}
 #library svg,#search svg{width:18px;height:18px}
@@ -306,7 +306,7 @@ canvas,#graph{display:block;width:100%;height:100%;touch-action:none;cursor:grab
 #toolbar{position:absolute;bottom:19px;left:20px;right:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
 .actions{display:flex;align-items:center;gap:9px;pointer-events:auto}
 .combo{padding:2px;background:#0d1726ed}
-.combo .square{color:#d4deeb}
+.combo .square{color:#f7ffff}
 .combo button[aria-pressed=true]{color:var(--mint);background:#173439}
 .combo .square svg{width:18px;height:18px}
 .sep{width:1px;height:18px;background:var(--line);margin:0 4px}
@@ -416,11 +416,11 @@ dialog::backdrop{background:#030914af;backdrop-filter:blur(7px)}
 @media(max-width:365px){#brand h1{font-size:16px}#brand span{font-size:10px}header{padding:0 7px}#legend button{font-size:11px}.actions{gap:4px}}
 @media(orientation:landscape) and (min-width:520px) and (max-width:860px){#panel{right:0;top:0;left:auto;width:48%;height:100%!important;border-radius:0}#mobileGrip{display:none}#legend{justify-content:start}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-:root{--base:#050915;--panel:#0c1322;--line:#253044;--bar:80px;--side:clamp(350px,28vw,460px);--mint:#67f8e0}
+:root{--base:#000;--panel:#040d21;--line:#344768;--ink:#fff;--off:#f5fbff;--muted:#c7d8f4;--bar:80px;--side:clamp(350px,28vw,460px);--mint:#67f8e0}
 header{background:#090f1d;gap:12px;padding:0 25px}
 #brand h1{font-size:clamp(21px,1.9vw,29px)}
 #brand span{font-size:12px;letter-spacing:.35px}
-#brand svg{filter:drop-shadow(0 0 9px #3fdfca55)}
+#brand svg{filter:drop-shadow(0 0 9px #39ffdf80)}
 #search{width:clamp(195px,22vw,375px);min-width:0;background:#111b2c}
 .tool,.combo{background:#101a2be8;border-color:#2b384f}
 #libCount,.quantity{background:#202d42;padding:2px 7px;border-radius:20px;font-size:12px;color:#cbd8ed}
@@ -429,7 +429,7 @@ header{background:#090f1d;gap:12px;padding:0 25px}
 #legend button:hover{border-color:var(--muted)}
 #legend .dot{width:7px;height:7px}
 #toolbar{bottom:20px}
-#hint{font-size:12px;color:#b1bfd5}
+#hint{font-size:12px;color:#cbdcf8}
 #panel{background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 5%,var(--panel)),var(--panel) 40%)}
 #panelContent{padding:10px 6.5% 30px}
 #panelTop{padding:20px 5% 5px 6.5%;gap:3px}
@@ -668,7 +668,7 @@ header,#graph{position:relative}
 #panel,#finder,#help,#starlight{border:1px solid var(--edge);
  box-shadow:var(--rim),0 16px 54px #0005,0 3px 12px #02051238}
 #finder,#help{border-radius:21px}
-#panel .summary{line-height:1.64;color:#d7e1ef;text-wrap:pretty}
+#panel .summary{line-height:1.64;color:#eef5ff;text-wrap:pretty}
 #panel details p{line-height:1.62}
 @media(min-width:861px){
  :root{--side:clamp(358px,33.5vw,548px);--gap:clamp(10px,1.1vw,20px)}
@@ -686,19 +686,19 @@ header,#graph{position:relative}
  header,#panel,.combo,#legend button{
   -webkit-backdrop-filter:blur(var(--frost,12px)) saturate(130%) brightness(.86);
   backdrop-filter:blur(var(--frost,12px)) saturate(130%) brightness(.86)}
- header{--frost:4px;background:linear-gradient(110deg,#1020345b,#0810234a 55%,#0e1e3553);border-color:#bddaff26;box-shadow:0 4px 20px #0001}
+ header{--frost:4px;background:linear-gradient(110deg,#00133770,#00052261 55%,#02134c66);border-color:#bddaff26;box-shadow:0 4px 20px #0001}
  #panel,#finder,#help{--frost:20px;
   background:linear-gradient(142deg,color-mix(in srgb,var(--accent) 6%,transparent),transparent 44%),
-    linear-gradient(160deg,#101d3563,#08112477 55%,#0c1a3167)}
+    linear-gradient(160deg,#061638a3,#020925ab 55%,#031532a3)}
  #panel{--frost:5px;border-color:#badcff40}
  @media(max-width:860px){#panel{--frost:6px;background-color:#060c1b20}}
  #finder,#help{--frost:9px;background:linear-gradient(145deg,#16294198,#0d182a71 48%,#0d17278f)}
  #textSites a:not(:hover){background:#342c248a}
  #textSites #articlesSite:not(:hover){background:#3029498a}
  #finder::backdrop,#help::backdrop,#starlight::backdrop{background:#03091477;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
- .tool,.combo,#peek,#notice,#legend button{box-shadow:var(--rim),0 4px 14px #0002;border-color:#accbff33}
- .tool:not(:hover),.combo{background:#14253c74}
- #legend button{--frost:5px;background:#0e1d3380}
+ .tool,.combo,#peek,#notice,#legend button{box-shadow:var(--rim),0 4px 14px #0002;border-color:#accbff50}
+ .tool:not(:hover),.combo{background:#001537a6}
+ #legend button{--frost:5px;background:#001334a3}
  #legend button:hover{border-color:#b3cae885;background:#1a293dc7}
  #openPanel,#exitLocal{background:#0e192ba1}
  #peek,#notice{background:#122035bb}
@@ -743,8 +743,8 @@ header,#graph{position:relative}
  #stage.sheet #legend{display:none}
  #stage.local.sheet #exitLocal{max-width:45%}
 }
-#meditate{height:44px;padding:0 15px;font-size:13px;color:#d9e8f4}
-#meditate:hover,#leaveMeditation:hover{border-color:#82ebde87;background:#19425088;color:white}
+#meditate{height:44px;padding:0 15px;font-size:13px;color:#fff}
+#meditate:hover{border-color:#82ebde87;background:#19425088;color:white}
 @media(min-width:861px){
  #toolbar{justify-content:flex-end}
  #hint{margin-right:auto}
@@ -753,30 +753,32 @@ header,#graph{position:relative}
 body.meditating{--bar:0px;touch-action:none}
 body.meditating main{position:fixed;inset:0;height:100%}
 body.meditating :is(header,#panel,#toolbar,#legend,#notice,#peek,#openPanel,#exitLocal){display:none!important}
-#meditationView{position:fixed;inset:0;pointer-events:none;z-index:10;
+#meditationView{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:10;
  background:linear-gradient(transparent max(50%,100% - 155px),#02081873);color:#eaf6ff}
-#leaveMeditation{position:absolute;pointer-events:auto;
- right:max(20px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));
- border-radius:50%;width:43px;height:43px;color:#e3effbcc}
-#leaveMeditation svg{stroke-width:1.5}
-#meditationControls{position:absolute;pointer-events:auto;display:flex;align-items:center;gap:8px;
- --edge:max(20px,env(safe-area-inset-left));left:var(--edge);top:max(18px,env(safe-area-inset-top));
- max-width:calc(100% - var(--edge) - 74px - env(safe-area-inset-right))}
-#meditationHelp{width:38px;height:38px;border-radius:50%;border:1px solid #b5d6ff36;
- background:#0d1726c8;color:#d9e8f4;font:500 18px MapInter,Inter,sans-serif;cursor:pointer;touch-action:manipulation}
-#meditationHelp:hover,#meditationHelp[aria-expanded=true]{color:white;border-color:#82ebde87;background:#194250cc}
-#meditationHint{position:absolute;top:calc(100% + 10px);left:0;margin:0;
- width:min(360px,calc(100vw - var(--edge) - 16px - env(safe-area-inset-right)));
- padding:15px 18px;background:rgba(0,0,0,.78);border-radius:16px;
- font:400 14px/1.55 MapInter,Inter,sans-serif;color:#f1f6fc}
-#meditationQuality{min-width:0;
- height:43px;padding:0 12px;border:1px solid #b5d6ff36;
- border-radius:22px;background:#0d1726c8;color:#d9e8f4;font:400 12px MapInter,Inter,sans-serif;
- color-scheme:dark;cursor:pointer;touch-action:manipulation}
-#meditationHelp:focus-visible,#meditationQuality:focus-visible{outline:2px solid #82ebde;outline-offset:2px}
+#meditationControls{
+ --size:44px;--pad:20px;--top:18px;position:absolute;display:flex;align-items:center;gap:8px;
+ left:calc(var(--pad) + env(safe-area-inset-left));right:calc(var(--pad) + env(safe-area-inset-right));
+ top:calc(var(--top) + env(safe-area-inset-top))}
+#meditationControls select,#meditationControls button{
+ pointer-events:auto;touch-action:manipulation;cursor:pointer;height:var(--size);
+ border-radius:calc(var(--size)/2);border:1px solid #b5d6ff55;
+ background-color:#000e2cd9;color:#fff}
+#meditationControls button{width:var(--size);padding:0}
+#leaveMeditation{margin-left:auto}
+#leaveMeditation svg{stroke-width:1.75}
+#meditationHelp{font:500 19px/1 Inter,sans-serif}
+#meditationControls button:hover,#meditationControls button[aria-expanded=true]{border-color:#82ebdeaa;background-color:#083d49e0}
+#meditationHint{position:absolute;top:calc(100% + 10px);left:0;margin:0;pointer-events:auto;
+ width:min(440px,100%);padding:16px 20px;background:rgba(0,0,0,.82);border-radius:16px;
+ font:400 17px/1.55 Inter,system-ui,sans-serif;color:white}
+#meditationQuality{min-width:0;padding:0 12px;font:400 12px MapInter,Inter,sans-serif;color-scheme:dark}
+#meditationControls :focus-visible{outline:2px solid #82ebde;outline-offset:2px}
+@media (max-width:860px),(pointer:coarse) and (max-width:1366px),(any-pointer:coarse) and (max-height:540px){
+ #meditationControls{--pad:12px;--top:10px}
+ #meditationHint{width:min(360px,100%);padding:15px 18px;font:400 14px/1.55 MapInter,Inter,sans-serif}
+}
 @media(max-height:500px){
- #meditationControls{--edge:max(12px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top))}
- #meditationQuality{height:38px}
+ #meditationControls{--size:38px;--top:10px}
 }
 #meditationTime{position:absolute;left:50%;transform:translateX(-50%);
  bottom:calc(40px + env(safe-area-inset-bottom));width:min(450px,82vw);text-align:center;
@@ -786,19 +788,18 @@ body.meditating :is(header,#panel,#toolbar,#legend,#notice,#peek,#openPanel,#exi
 #minutes{position:relative;height:2px;background:#d3edff38;border-radius:4px}
 #meditationTime::before{content:"";position:absolute;inset:-38px -60px -45px;z-index:-1;
  background:radial-gradient(ellipse,#02091a7a,transparent 71%)}
-#meditationTime::after{content:"мин";position:absolute;left:0;top:calc(100% + 8px);font:11px/1.1 Inter,sans-serif;color:#c1d5e4d9}
+#meditationTime::after{content:"мин";position:absolute;left:0;top:calc(100% + 8px);font:11px/1.1 Inter,sans-serif;color:#d6e8ff}
 :lang(en) #meditationTime::after{content:"min"}
 #minutes::before,#minutes::after,#minutes i::before{content:"";position:absolute;top:50%;border-radius:8px}
 #minutes::before{left:0;transform:translateY(-50%);height:2px;width:var(--progress);background:linear-gradient(90deg,#6799dc,#83ffe7)}
 #minutes::after{left:var(--progress);transform:translate(-50%,-50%);width:6px;height:6px;background:#b9fffa;box-shadow:0 0 9px 2px #52efdfb3}
-#minutes i{position:absolute;top:11px;font:400 11px/1.1 Inter,sans-serif;transform:translateX(-50%);color:#c1d5e4d9}
+#minutes i{position:absolute;top:11px;font:400 11px/1.1 Inter,sans-serif;transform:translateX(-50%);color:#d6e8ff}
 #minutes i::before{left:50%;top:-10px;transform:translate(-50%,-50%);width:4px;height:4px;background:#9baec3}
 #minutes i.reached{color:#97f6eb}
 #minutes i.reached::before{background:#98ffeb}
 @media(max-height:500px){
  #meditationTime{bottom:calc(30px + env(safe-area-inset-bottom));width:min(360px,78vw)}
  #elapsed{margin-bottom:10px;font-size:18px}
- #leaveMeditation{top:10px;right:max(12px,env(safe-area-inset-right))}
 }
 /* One compact row on touch devices, including wide phones in landscape. */
 button,a,input,summary{touch-action:manipulation}
@@ -826,7 +827,7 @@ button svg{pointer-events:none}
  #brand span,#search span,#search .compact,#search kbd,#library span,#thesisBtn span,#hint,#labelToggle span{display:none}
  header #search,header #thesisBtn,header #library,header #saved,header #info{
   min-width:0;width:clamp(39px,11vw,48px);height:42px;padding:0;justify-content:center;
-  border:0;background:transparent!important;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;color:#d7e3f3}
+  border:0;background:transparent!important;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;color:#f8fcff}
  header button svg,#search svg,#library svg{width:19px;height:19px}
  #language{margin:0;padding:0 9px;width:40px;height:34px;font-size:12px;border-radius:11px}
  @media(max-width:639px){#brand div{display:none}}
@@ -856,7 +857,6 @@ button svg{pointer-events:none}
  #finder.keyboard #tabs{flex-wrap:nowrap;overflow-x:auto;flex-shrink:0;white-space:nowrap;padding:3px 6px}
  #finder.keyboard #tabs button{padding-block:6px}
  #starlight{max-width:calc(100vw - var(--sl) - var(--sr) - 12px);max-height:calc(var(--vh) - var(--st) - var(--sb) - 8px)}
- #leaveMeditation{right:calc(12px + var(--sr));top:calc(10px + var(--st))}
  @media(max-width:365px){
   #legend button{font-size:10px;padding:5px 6px}
   #legend{gap:4px}
@@ -1131,8 +1131,8 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
   <select id="meditationQuality" aria-label="Режим вращения" title="Плавность и энергопотребление"><option value="20">Тихо · 20 FPS</option><option value="30" selected>Плавно · 30 FPS</option><option value="60">Максимум · 60 FPS</option><option value="0">Без вращения</option></select>
   <button type="button" id="meditationHelp" class="combo" aria-expanded="false" aria-controls="meditationHint" aria-label="О медитации">?</button>
   <p id="meditationHint" hidden></p>
+  <button type="button" id="leaveMeditation" class="combo" aria-label="Завершить медитацию" title="Завершить медитацию"><i data-icon="x"></i></button>
  </div>
- <button type="button" id="leaveMeditation" class="combo" aria-label="Завершить медитацию" title="Завершить медитацию"><i data-icon="x"></i></button>
  <div id="meditationTime">
   <time id="elapsed" role="timer" aria-label="Время медитации">00:00</time>
   <div id="minutes" aria-hidden="true">
@@ -1343,6 +1343,7 @@ function switchLanguage(){
 }
 
 const colors={core:'#62eadc',work:'#ffd290',area:'#87b8ff',essay:'#c29bff',compare:'#ff9384',detail:'#9daccb'};
+const labelColors={core:'#acfff4',work:'#ffedbb',area:'#c3ddff',essay:'#ebdcff',compare:'#ffd1c2',detail:'#d7e8ff'};
 const englishGroups={core:'Concepts',work:'Works',area:'Model topics',essay:'Articles',compare:'Comparisons',detail:'Sections and examples'};
 const russianGroups={core:'Понятия',work:'Работы',area:'Темы модели',essay:'Статьи',compare:'Сопоставления',detail:'Пункты и примеры'};
 let groups=russianGroups;
@@ -1880,9 +1881,12 @@ function starCloud(width,height){
      const offset=b+.61*a-.81+.22*(noise(a*4,b*3)-.45);
      const halo=.25*Math.exp(-b*b*42)+.22*Math.exp(-((a-.94)**2+(b-.78)**2)*14);
      const dust=Math.pow(mist*.76,3)*(Math.exp(-offset*offset*20)+halo);
-     pixels.data[index++]=3+dust*(8+28*a);
-     pixels.data[index++]=6+dust*(41-20*a);
-     pixels.data[index++]=18+dust*63;
+     // Keep the darkest sky black and roll off the brightest blue clouds.
+     const light=Math.max(0,dust-.025);
+     const blue=light*106;
+     pixels.data[index++]=light*(2+37*a);
+     pixels.data[index++]=light*(57-33*a);
+     pixels.data[index++]=blue<175?blue:255-80*Math.exp((175-blue)/80);
      pixels.data[index++]=255;
    }
  }
@@ -1891,17 +1895,17 @@ function starCloud(width,height){
  for(let i=0;i<width*height*.008;i++){
    const x=rng()*width,y=rng()*height,t=rng()**8;
    const band=Math.exp(-(((y-height*.5)/(skyH*3)+.61*(x-width*.5)/(skyW*3)-.005)**2)*15);
-   const power=(.06+.78*t)*(.44+.56*band)+(t>.78?.35:0);
+   const power=(.085+.89*t)*(.44+.56*band)+(t>.78?.35:0);
    if(t>.86){
      const tint=i%7===0?'rgba(255,191,119,':i%4===0?'rgba(126,232,255,':'rgba(89,157,255,';
-     glow(fog,x,y,tint,3.8,(t-.86)*2.5);
+     glow(fog,x,y,tint,4.2,(t-.86)*3.2);
      if(t>.965)glow(fog,x,y,tint,9,.24);
    }
    if(t>.965){
      fog.fillStyle='rgba(180,220,255,'+power*.52+')';
      fog.fillRect(x-3,y,6,.6);fog.fillRect(x,y-3,.6,6);
    }
-   fog.fillStyle=t>.86?'#f4fcff':'rgba(198,224,255,'+power+')';
+   fog.fillStyle=t>.82?'#fff':'rgba(225,239,255,'+power+')';
    fog.beginPath();fog.arc(x,y,.23+.8*t,0,tau);fog.fill();
  }
 }
@@ -1939,7 +1943,7 @@ function sprite(col,core=false){
  const channels=[1,3,5].map(i=>parseInt(col.slice(i,i+2),16));
  const peak=Math.max(...channels);
  const tint='rgba('+channels.map(c=>Math.max(0,Math.round(peak-(peak-c)*1.24))).join(',')+',';
- glow(pen,0,0,tint,size*1.1,(core?.36:.26)*1.2);
+ glow(pen,0,0,tint,size*1.1,(core?.40:.30)*1.2);
  glow(pen,0,0,tint,r*2.55*1.1,.48*1.2);
  glow(pen,0,0,rgb,r*1.52*1.1,.52*1.2);
  if(core){
@@ -1974,7 +1978,7 @@ function sprite(col,core=false){
  const radius=core?r*.77:r;
  const g=pen.createRadialGradient(-radius*.17,-radius*.2,0,0,0,radius);
  const luminous='rgb('+channels.map(c=>Math.min(255,Math.round(c*1.12))).join(',')+')';
- g.addColorStop(0,'#ffffff');g.addColorStop(core?.38:.19,'#fcffff');g.addColorStop(.63,luminous);g.addColorStop(1,tint+'.86)');
+ g.addColorStop(0,'#ffffff');g.addColorStop(core?.42:.26,'#ffffff');g.addColorStop(.63,luminous);g.addColorStop(1,tint+'.86)');
  pen.fillStyle=g;pen.beginPath();pen.arc(0,0,radius,0,tau);pen.fill();
  sprites.set(key,p);return p;
 }
@@ -2032,7 +2036,7 @@ function network(){
    const areaSection=e.kind==='section',fine=e.kind==='reference';
    const cross=e.detail&&!areaSection;
    const fade=route?.19:focus||picked?.34:1;
-   const opacity=(fine?.065:areaSection?.29:cross?.10:.36)*clamp(285/length,.36,1.14)*fade*(mobile?.67:1);
+   const opacity=(fine?.075:areaSection?.32:cross?.12:.38)*clamp(285/length,.36,1.14)*fade*(mobile?.67:1);
    ctx.globalAlpha=opacity*clamp(1+(f.z+t.z)/2140,.32,1.12);
    ctx.strokeStyle=fine?'#728ee8':e.detail?'#83b1fc':f.g==='core'&&t.g==='core'?'#65eedb':t.color;
    ctx.lineWidth=mobile?(e.detail?.52:.66):e.detail?.83:1;trace(e,0);
@@ -2060,9 +2064,9 @@ function network(){
    const main=route?route.chain.includes(n):picked?(n===picked.f||n===picked.t):n===focus||n===hover;
    n.main=!!main;n.near=!!(!route&&focus&&focus.links.has(n.id));
    n.faint=!!((focus||picked)&&!n.near&&!main);
-   let alpha=clamp(.94+n.z/1350,.39,1)*(n.faint?.26:1);
+   let alpha=clamp(1+n.z/1600,.55,1)*(n.faint?.26:1);
    if(n.main||n.near)alpha=1;
-   if(detail&&!n.main&&!n.near)alpha*=.76;
+   if(detail&&!n.main&&!n.near)alpha*=.86;
    ctx.globalAlpha=alpha;
    const radius=n.radius*(n.main?1.19:1),ext=radius*(special?3.9:4.7);
    const glowExtent=ext*1.1;
@@ -2116,7 +2120,7 @@ function paintLabels(){
    }
    const regularSize=detail?12:isBook||n.g==='core'||n.g==='area'?15:13.5;
    const fs=center?(small.matches?15.5:compact?17:21):Math.round(2*clamp(regularSize*(compact?.81:1)*clamp(1+n.z/3500,.93,1.05),compact?11:12,16))/2-(small.matches?1:0);
-   ctx.font='350 '+fs+(small.matches?'px MapInter, Inter, system-ui, sans-serif':'px -apple-system,BlinkMacSystemFont,MapInter,Inter,sans-serif');
+   ctx.font='400 '+fs+(small.matches?'px MapInter, Inter, system-ui, sans-serif':'px -apple-system,BlinkMacSystemFont,MapInter,Inter,sans-serif');
    let title=n.short;
    if(localView&&center&&title.length>24)title=title.slice(0,22).trim()+'…';
    let rows=[title];
@@ -2139,12 +2143,12 @@ function paintLabels(){
    }
    if(!box)continue;
    labels.push(box);
-   const alpha=n.faint?(route?.25:.48):n.main||n.near?1:clamp(.98+n.z/2500,.78,1);
+   const alpha=n.faint?(route?.25:.48):n.main||n.near?1:clamp(1+n.z/4000,.93,1);
    ctx.globalAlpha=alpha;
-   ctx.lineJoin='round';ctx.lineWidth=compact?2.2:2.7;
+   ctx.lineJoin='round';ctx.lineWidth=compact?2.6:3;
    ctx.textAlign='center';ctx.textBaseline='middle';
-   ctx.strokeStyle='rgba(4,10,22,.80)';
-   ctx.fillStyle=center?'#f5faff':n.main||isBook||n.g==='core'||n.g==='area'?n.color:n.g==='compare'?'#ffc9bc':detail?'#bfd6fb':'#e5dafc';
+   ctx.strokeStyle='rgba(0,0,0,.96)';
+   ctx.fillStyle=center||n.main?'#fff':labelColors[n.g]||'#fff';
    rows.forEach((s,i)=>{
      const x=box.x+w/2,y=box.y+h/2+(i-(rows.length-1)/2)*(fs+3);
      ctx.strokeText(s,x,y);ctx.fillText(s,x,y);
