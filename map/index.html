@@ -1220,7 +1220,7 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
    <nav><a href="https://prostostone.github.io/map/ai_guide_ru.txt" target="_blank" rel="noopener">Инструкция для ИИ</a>
     <a href="https://prostostone.github.io/map/llms.txt" target="_blank" rel="noopener">Текстовый индекс</a>
     <a href="https://prostostone.github.io/map/map-data.json" target="_blank" rel="noopener">Данные (JSON)</a></nav>
-   <div><b>Музыка.</b> <a href="https://opengameart.org/content/sirens-in-darkness" target="_blank" rel="noopener">Sirens in Darkness</a>, <a href="https://opengameart.org/content/another-august" target="_blank" rel="noopener">Another August</a>, <a href="https://opengameart.org/content/calm-ambient-3-lifewave-2k" target="_blank" rel="noopener">Calm Ambient 3 (Lifewave 2k)</a>, <a href="https://opengameart.org/content/calm-ambient-1-synthwave-4k" target="_blank" rel="noopener">Calm Ambient 1 (Synthwave 4k)</a>, <a href="https://opengameart.org/content/calm-relax-1-synthwave-421k" target="_blank" rel="noopener">Calm Relax 1 (Synthwave 421k)</a> — The Cynic Project · <a href="https://pixelsphere.org/" target="_blank" rel="noopener">pixelsphere.org</a> · <a href="https://cynicmusic.com/" target="_blank" rel="noopener">cynicmusic.com</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></div>
+   <div><b>Музыка.</b> <a href="https://opengameart.org/content/sirens-in-darkness" target="_blank" rel="noopener">Sirens in Darkness</a>, <a href="https://opengameart.org/content/another-august" target="_blank" rel="noopener">Another August</a>, Calm Meditation (добавленный аудиофайл), <a href="https://opengameart.org/content/calm-ambient-1-synthwave-4k" target="_blank" rel="noopener">Calm Ambient 1 (Synthwave 4k)</a>, <a href="https://opengameart.org/content/calm-relax-1-synthwave-421k" target="_blank" rel="noopener">Calm Relax 1 (Synthwave 421k)</a>, Spiritual Meditation (добавленный аудиофайл). Остальные треки — The Cynic Project · <a href="https://pixelsphere.org/" target="_blank" rel="noopener">pixelsphere.org</a> · <a href="https://cynicmusic.com/" target="_blank" rel="noopener">cynicmusic.com</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></div>
   </details>
  </div>
  </div>
@@ -1247,7 +1247,7 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
    <nav><a href="https://prostostone.github.io/map/ai_guide_en.txt" target="_blank" rel="noopener">AI guide</a>
     <a href="https://prostostone.github.io/map/llms-en.txt" target="_blank" rel="noopener">Text index</a>
     <a href="https://prostostone.github.io/map/map-data-en.json" target="_blank" rel="noopener">Data (JSON)</a></nav>
-   <div><b>Music.</b> <a href="https://opengameart.org/content/sirens-in-darkness" target="_blank" rel="noopener">Sirens in Darkness</a>, <a href="https://opengameart.org/content/another-august" target="_blank" rel="noopener">Another August</a>, <a href="https://opengameart.org/content/calm-ambient-3-lifewave-2k" target="_blank" rel="noopener">Calm Ambient 3 (Lifewave 2k)</a>, <a href="https://opengameart.org/content/calm-ambient-1-synthwave-4k" target="_blank" rel="noopener">Calm Ambient 1 (Synthwave 4k)</a>, <a href="https://opengameart.org/content/calm-relax-1-synthwave-421k" target="_blank" rel="noopener">Calm Relax 1 (Synthwave 421k)</a> — The Cynic Project · <a href="https://pixelsphere.org/" target="_blank" rel="noopener">pixelsphere.org</a> · <a href="https://cynicmusic.com/" target="_blank" rel="noopener">cynicmusic.com</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></div>
+   <div><b>Music.</b> <a href="https://opengameart.org/content/sirens-in-darkness" target="_blank" rel="noopener">Sirens in Darkness</a>, <a href="https://opengameart.org/content/another-august" target="_blank" rel="noopener">Another August</a>, Calm Meditation (added audio file), <a href="https://opengameart.org/content/calm-ambient-1-synthwave-4k" target="_blank" rel="noopener">Calm Ambient 1 (Synthwave 4k)</a>, <a href="https://opengameart.org/content/calm-relax-1-synthwave-421k" target="_blank" rel="noopener">Calm Relax 1 (Synthwave 421k)</a>, Spiritual Meditation (added audio file). The other tracks are by The Cynic Project · <a href="https://pixelsphere.org/" target="_blank" rel="noopener">pixelsphere.org</a> · <a href="https://cynicmusic.com/" target="_blank" rel="noopener">cynicmusic.com</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></div>
   </details>
  </div>
  </div>
@@ -2584,9 +2584,10 @@ const mapMusic=(()=>{
  const songs=[
    ['sirens-in-darkness','Sirens in Darkness',.55],
    ['another-august','Another August',.55],
-   ['calm-ambient-3-lifewave-2k','Calm Ambient 3 (Lifewave 2k)',.49],
+   ['calm-meditation','Calm Meditation',.49],
    ['calm-ambient-1-synthwave-4k','Calm Ambient 1 (Synthwave 4k)',.51],
-   ['calm-relax-1-synthwave-421k','Calm Relax 1 (Synthwave 421k)',.55]
+   ['calm-relax-1-synthwave-421k','Calm Relax 1 (Synthwave 421k)',.55],
+   ['../spiritual-meditation','Spiritual Meditation',.55]
  ];
  let index=0,failed=0,wanted=true,awaitGesture=false,attempt=0;
  const pair=byId('audioPair'),player=byId('player'),tip=byId('musicTip');
