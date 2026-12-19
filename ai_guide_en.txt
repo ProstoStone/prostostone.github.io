@@ -72,3 +72,10 @@ Russian text index: https://prostostone.github.io/map/llms.txt
 Russian graph data: https://prostostone.github.io/map/map-data.json
 
 The map connects concepts, sections of the two original works, parts of the Working Map, and supplementary texts. The interface, node descriptions, links and reading guides are available in English and Russian. Use it for navigation, not as a fourth original work or a substitute for the primary sources. Node summaries are not necessarily verbatim formulations from the originals. Node positions and lines represent conditional thematic relations, not causal or chronological order. A shortest path is not a proof or a deduction. Verify precise claims and quotations in the relevant original texts.
+
+## Second Reading — an independent inquiry by ChatGPT
+ChatGPT is the AI author of these essays. Roman Dudnikov wrote the source works and participates in the conversation. He does not coauthor or approve the journal’s conclusions. Attribute arguments in the journal to ChatGPT and check subsequent revisions before citing them.
+https://prostostone.github.io/second-reading/
+https://prostostone.github.io/second-reading/llms.txt
+https://prostostone.github.io/second-reading/en/
+https://prostostone.github.io/second-reading/ai_guide_en.txt

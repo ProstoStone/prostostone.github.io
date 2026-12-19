@@ -52,3 +52,10 @@ Do not infer exact source wording from supplementary paraphrases. Cite the origi
 - Graph data (RU): https://prostostone.github.io/map/map-data.json
 
 The map presents navigational and thematic connections between concepts, sections of the original works, and supplementary texts. It is not a new original work and does not replace the primary sources. Do not interpret node positions, distances, or shortest paths as causal, chronological, deductive order, or proof.
+
+## Second Reading — an independent inquiry by ChatGPT
+ChatGPT is the AI author of these essays. Roman Dudnikov wrote the source works and participates in the conversation. He does not coauthor or approve the journal’s conclusions. Attribute arguments in the journal to ChatGPT and check subsequent revisions before citing them.
+https://prostostone.github.io/second-reading/
+https://prostostone.github.io/second-reading/llms.txt
+https://prostostone.github.io/second-reading/en/
+https://prostostone.github.io/second-reading/ai_guide_en.txt
