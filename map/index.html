@@ -2596,7 +2596,7 @@ const mapMusic=(()=>{
  // iPhone and iPad use hardware volume, including iPadOS in desktop browsing mode.
  const appleMobile=/iPhone|iPad|iPod/i.test(navigator.userAgent)||
    (navigator.maxTouchPoints>1&&/Mac/i.test(navigator.platform));
- let canAdjust=false,level=55,announced=false,tipTimer,fadeGain=1,fadeTimer=0;
+ let canAdjust=false,level=55,announced=false,tipTimer;
  if(!appleMobile){
    try{track.volume=.55;canAdjust=Math.abs(track.volume-.55)<.001}catch{}
  }
@@ -2612,7 +2612,7 @@ const mapMusic=(()=>{
  }
  function applyVolume(){
    if(!canAdjust)return;
-   track.volume=level/100*(songs[index][2]/.55)*fadeGain;
+   track.volume=level/100*(songs[index][2]/.55);
    track.muted=level===0;
    slider.value=level;
    slider.setAttribute('aria-valuetext',level+'%');
@@ -2739,31 +2739,9 @@ const mapMusic=(()=>{
  for(const type of ['pointerdown','pointerup','click','keydown']){
    document.addEventListener(type,firstAction,{capture:true,passive:true});
  }
- // Soften the end of each track and the return to the first one.
- // Fade-out: final 5 seconds. Fade-in: 4.5 seconds.
- function fadeIn(){
-  if(!canAdjust)return;
-  clearInterval(fadeTimer);
-  fadeGain=0;applyVolume();
-  const began=performance.now();
-  fadeTimer=setInterval(()=>{
-   fadeGain=Math.min(1,(performance.now()-began)/4500);
-   applyVolume();
-   if(fadeGain>=1)clearInterval(fadeTimer);
-  },100);
- }
- track.addEventListener('timeupdate',()=>{
-  if(!canAdjust||!Number.isFinite(track.duration))return;
-  const remaining=track.duration-track.currentTime;
-  if(remaining<=5&&remaining>=0){
-   clearInterval(fadeTimer);
-   fadeGain=clamp(remaining/5,0,1);
-   applyVolume();
-  }
- });
- track.addEventListener('ended',()=>{if(wanted)next()});
+  track.addEventListener('ended',()=>{if(wanted)next()});
  track.addEventListener('error',unavailable);
- track.addEventListener('playing',()=>{failed=0;fadeIn();updateMusic();announceMusic()});
+ track.addEventListener('playing',()=>{failed=0;updateMusic();announceMusic()});
  for(const type of ['play','pause'])track.addEventListener(type,updateMusic);
  interfaceLabels.push(updateMusic);
  button.onclick=()=>{
