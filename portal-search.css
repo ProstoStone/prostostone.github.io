@@ -28,7 +28,7 @@
 .portal-search .starter-question:hover{background:transparent;color:#fff;text-decoration:underline;text-underline-offset:.22em}
 .portal-search .result-list a{color:#fff;font-weight:570;text-decoration:underline;text-decoration-color:#c5d5e681;text-decoration-thickness:1px;text-underline-offset:.2em}
 .portal-search .result-list a:hover{color:white;text-decoration-color:white}
-.portal-search .result-list .source{color:#fff;font-size:12px;margin:4px 0 0}
+.portal-search .result-list .source{color:#c6c6c6;font-size:12px;margin:4px 0 0}
 .portal-search .result-list .excerpt{font-size:14px;line-height:1.48;margin:5px 0 0;color:#fff}
 .portal-search .empty{color:#fff;font-size:14px;margin:9px 0}
 .portal-search .empty a{text-decoration:underline}
