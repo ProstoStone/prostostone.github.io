@@ -1,0 +1,43 @@
+name: Check published URLs and request Yandex recrawls
+on:
+  schedule:
+    - cron: '27 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [index.html, sitemap.xml, sitemap-root.xml, 'map/**', '.github/workflows/search-maintenance.yml', '.github/search-maintenance.py']
+concurrency:
+  group: search-maintenance
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check published pages and save queue
+        env:
+          YANDEX_WEBMASTER_TOKEN: ${{ secrets.YANDEX_WEBMASTER_TOKEN }}
+        run: |
+          set -euo pipefail
+          ref=refs/heads/search-maintenance-state
+          prev=$(git ls-remote --heads origin "$ref" | cut -f1)
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          if [[ -n "$prev" ]]; then
+            git fetch --no-tags origin "$prev"
+            git show "$prev:state.json" > "$work/old.json"
+          fi
+          code=0
+          python3 .github/search-maintenance.py "$work/old.json" "$work/state.json" || code=$?
+          if [[ -f "$work/state.json" ]] && ! cmp -s "$work/old.json" "$work/state.json"; then
+            blob=$(git hash-object -w "$work/state.json")
+            tree=$(printf '100644 blob %s\tstate.json\n' "$blob" | git mktree)
+            args=()
+            if [[ -n "$prev" ]]; then args=(-p "$prev"); fi
+            commit=$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" "${args[@]}" -m 'Update search maintenance queue')
+            git push origin "$commit:$ref"
+          fi
+          exit "$code"
