@@ -8,7 +8,7 @@
   var project=/^\/(?:Monophenomenalism|map|yavlenie|second-reading|Justresearch)(?:\/|$)/;
   if(!project.test(location.pathname)||document.getElementById('mf-portal-return'))return;
 
-  var english= /^en\b/i.test(document.documentElement.lang)||new URL(location.href).searchParams.get('lang')==='en'||/\/en\//.test(location.pathname)||/_en-\d+\.html$/.test(location.pathname);
+  var english= location.hash==='#en'||/^en\b/i.test(document.documentElement.lang)||new URL(location.href).searchParams.get('lang')==='en'||/\/en\//.test(location.pathname)||/_en-\d+\.html$/.test(location.pathname);
   var link=document.createElement('a');
   link.id='mf-portal-return';
   link.className='mf-portal-return';
