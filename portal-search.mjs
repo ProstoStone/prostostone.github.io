@@ -13,6 +13,7 @@ const slots={ru:document.querySelector('[data-search-slot="ru"]'),en:document.qu
 const inerted=new Set();
 let opened=false,suppressFocus=false,controller;
 const portalLang=()=>location.hash==='#en'?'en':'ru';
+const singleSlot=!(slots.ru&&slots.en);
 
 function updateControls(){
   const lang=portalLang(),english=lang==='en';
@@ -35,8 +36,10 @@ function releaseBackground(){
 }
 function restrictBackground(){
   releaseBackground();
-  const current=panel.closest('.language-view');
-  for(const el of [...document.querySelector('main').children,...current.children]){
+  const main=panel.closest('main');
+  const current=panel.closest('.language-view')||main;
+  const targets=current===main?[...main.children]:[...main.children,...current.children];
+  for(const el of targets){
     if(el===current||el===panel.parentElement||el.inert)continue;
     el.inert=true;inerted.add(el);
   }
@@ -49,6 +52,7 @@ function openSearch(){
   backdrop.hidden=false;
   document.documentElement.classList.add('portal-search-open');
   restrictBackground();
+  if(singleSlot&&(panel.getBoundingClientRect().top<0||panel.getBoundingClientRect().bottom>innerHeight))panel.scrollIntoView({block:'start'});
   updateControls();
   updateHeight();
 }
@@ -66,7 +70,7 @@ function closeSearch(){
   updateControls();
 }
 function relocate(){
-  const slot=slots[portalLang()];
+  const slot=slots[portalLang()]||slots.ru||slots.en;
   if(panel.parentElement!==slot){
     const wasOpen=opened,hadFocus=panel.contains(document.activeElement);
     slot.append(panel);
@@ -96,6 +100,7 @@ panel.addEventListener('keydown',e=>{
   }
 });
 addEventListener('mf-portal-language-change',relocate);
+if(singleSlot)addEventListener('hashchange',()=>{controller?.refreshLanguage();updateControls();updateHeight();});
 addEventListener('resize',updateHeight,{passive:true});
 addEventListener('scroll',updateHeight,{passive:true});
 window.visualViewport?.addEventListener('resize',updateHeight,{passive:true});
