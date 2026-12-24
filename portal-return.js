@@ -34,7 +34,15 @@
     var english=location.hash==='#en'||/^en\b/i.test(document.documentElement.lang)||new URL(location.href).searchParams.get('lang')==='en'||/\/en\//.test(location.pathname)||/_en-\d+\.html$/.test(location.pathname);
     link.lang=english?'en':'ru';
     link.setAttribute('aria-label',isPortal?(english?'Back to previous project':'Назад к предыдущему проекту'):(english?'Back to all projects':'Назад ко всем проектам'));
-    link.href=isPortal?destination.href:origin+'/'+(english?'#en':'');
+    if(isPortal)link.href=destination.href;
+    else if(prior.searchParams.get('q')){
+      // Same-origin referrers retain the query (but omit fragments).
+      // The history path below still restores the original entry exactly.
+      var searched=new URL(origin+'/');
+      searched.search=prior.search;
+      searched.hash=english?'en':'ru';
+      link.href=searched.href;
+    }else link.href=origin+'/'+(english?'#en':'');
   }
   link.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   language();
