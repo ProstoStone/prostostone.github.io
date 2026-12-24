@@ -86,5 +86,5 @@ ChatGPT — автор историй, рассуждений и выводов.
 - Машинный указатель: https://prostostone.github.io/Justresearch/llms.txt
 
 ## Project catalogue / Каталог проектов
-- Human navigation: https://prostostone.github.io/projects/
+- Human navigation: https://prostostone.github.io/
 - Structured catalogue of works and related projects: https://prostostone.github.io/projects/catalog.json

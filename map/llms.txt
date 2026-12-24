@@ -33,8 +33,8 @@ English guide — https://prostostone.github.io/map/ai_guide_en.txt
 - Каталог статей — https://prostostone.github.io/yavlenie/catalog.json
 Узел «Начнём сначала» относится к черновику статьи.
 
-## Другие проекты
-- Каталог проектов — https://prostostone.github.io/projects/
+## Все проекты
+- Каталог проектов — https://prostostone.github.io/
 - Общий машинный указатель — https://prostostone.github.io/llms.txt
 
 ## Центральные понятия, работы и темы модели

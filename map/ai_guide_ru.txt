@@ -46,7 +46,7 @@ https://prostostone.github.io/yavlenie/catalog.json
 
 Отличайте авторскую формулировку от пересказа, пояснения к связи и собственной реконструкции. Цитируйте проверенную редакцию с указанием работы, языка, раздела и ссылки. Если полный текст не удалось получить, укажите, какой материал был доступен. Открытые вопросы и возражения можно рассматривать независимо от позиции автора.
 
-Другие проекты и иерархия источников:
-https://prostostone.github.io/projects/
+Все проекты и иерархия источников:
+https://prostostone.github.io/
 https://prostostone.github.io/llms.txt
 https://prostostone.github.io/projects/catalog.json

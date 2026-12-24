@@ -46,7 +46,7 @@ Positions, sizes, distances and shortest paths help readers navigate. They do no
 
 Distinguish the author's wording from summaries, explanations of connections and independent reconstructions. Cite the work, edition, language, section and link you actually consulted. If the full text was unavailable, identify the material you could check. Open questions and objections can be examined independently of the author's position.
 
-Related projects and primary-source hierarchy:
-https://prostostone.github.io/projects/#en
+All projects and primary-source hierarchy:
+https://prostostone.github.io/#en
 https://prostostone.github.io/llms.txt
 https://prostostone.github.io/projects/catalog.json

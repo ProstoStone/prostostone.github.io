@@ -29,8 +29,8 @@ The adopted starting position and the limits of justification within experiencin
 - Catalogue — https://prostostone.github.io/yavlenie/en/catalog.json
 Starting Again is an article draft represented here by a summary.
 
-## Related projects
-- Project catalogue — https://prostostone.github.io/projects/#en
+## All projects
+- Project catalogue — https://prostostone.github.io/#en
 - Whole-project machine index — https://prostostone.github.io/llms.txt
 
 ## Concepts, works and model topics

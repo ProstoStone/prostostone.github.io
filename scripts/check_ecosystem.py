@@ -122,7 +122,7 @@ def audit(workers, timeout):
 
     manifest = BASE + '/projects/catalog.json'
     machine_index = BASE + '/llms.txt'
-    required = {BASE + '/projects/', manifest, machine_index,
+    required = {BASE + '/', BASE + '/projects/', manifest, machine_index,
                 BASE + '/Justresearch/llms.txt', BASE + '/map/llms.txt',
                 BASE + '/map/llms-en.txt', BASE + '/second-reading/llms.txt',
                 BASE + '/yavlenie/llms.txt', BASE + '/Monophenomenalism/llms.txt'}
