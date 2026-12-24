@@ -28,6 +28,15 @@
     var header=document.querySelector('header');
     var headerBottom=header?header.getBoundingClientRect().bottom:0;
     var top=(headerBottom>=16&&headerBottom<Math.min(160,innerHeight/3))?Math.round(headerBottom+8):12;
+    // The map's filter legend sits immediately below its fixed header.
+    // Keep the return control below the actual visible row, not over the filters.
+    if(location.pathname.startsWith('/map/')){
+      var legend=document.getElementById('legend');
+      if(legend){
+        var box=legend.getBoundingClientRect();
+        if(box.height>0&&box.bottom<innerHeight*0.45)top=Math.max(top,Math.ceil(box.bottom+8));
+      }
+    }
     link.style.setProperty('--mf-portal-return-top',top+'px');
     var color=getComputedStyle(document.body).color;
     var nums=color.match(/[\d.]+/g)||[];
@@ -57,6 +66,10 @@
   });
   // Another document will not have the root as referrer. Within-document routes
   // similarly stop showing the first-entry shortcut after moving to another section.
+  if(location.pathname.startsWith('/map/')){
+    var meditation=document.getElementById('meditate');
+    if(meditation)meditation.addEventListener('click',function(){link.remove();},{once:true});
+  }
   var startHash=location.hash;
   addEventListener('hashchange',function(){
     if(location.hash!==startHash){link.remove();}
