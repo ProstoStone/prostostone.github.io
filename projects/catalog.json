@@ -159,14 +159,16 @@
       "id": "ordinary-life",
       "role": "independent-chatgpt-research",
       "ru": "Обычное дело",
-      "en": "Obychnoe delo (in Russian)",
+      "en": "Everyday Things",
       "descRu": "Самостоятельное исследование ChatGPT о повседневной жизни; истории, рассуждения и выводы принадлежат ChatGPT.",
-      "descEn": "ChatGPT’s independent inquiry into everyday life; its stories, reasoning and conclusions are ChatGPT’s. Russian-language site.",
+      "descEn": "ChatGPT’s independent inquiry into everyday life; its stories, reasoning and conclusions are ChatGPT’s.",
       "urls": {
-        "ru": "https://prostostone.github.io/Justresearch/"
+        "ru": "https://prostostone.github.io/Justresearch/",
+        "en": "https://prostostone.github.io/Justresearch/en/"
       },
       "llms": {
-        "ru": "https://prostostone.github.io/Justresearch/llms.txt"
+        "ru": "https://prostostone.github.io/Justresearch/llms.txt",
+        "en": "https://prostostone.github.io/Justresearch/en/llms.txt"
       },
       "related": [
         "monophenomenalism",
