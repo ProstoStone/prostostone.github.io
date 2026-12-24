@@ -2,7 +2,7 @@
 .portal-search-slot{max-width:660px;margin:0 auto 28px;position:relative}
 .portal-search{position:relative;min-width:0}
 .portal-search[aria-modal="true"]{z-index:10001}
-.portal-search-form{position:relative;display:flex;align-items:center;gap:6px;min-width:0;padding:0 6px 0 14px;min-height:50px;border:1px solid #53677d;border-radius:26px;background:rgba(35,47,61,.64);color:#fff;box-shadow:0 2px 12px #0001}
+.portal-search-form{position:relative;display:flex;align-items:center;gap:6px;min-width:0;padding:0 6px 0 14px;min-height:50px;border:1px solid #53677d;border-radius:26px;background:rgba(35,47,61,.64);color:#e6edf6;box-shadow:0 2px 12px #0001}
 .portal-search-form:focus-within{border-color:#b3cae5;box-shadow:0 0 0 2px #a5bbd326}
 .portal-search-icon{display:inline-flex;width:23px;height:23px;flex:none;color:#b9c9dc;pointer-events:none}
 .portal-search-icon svg,.portal-search-close svg{width:100%;height:100%;display:block}
