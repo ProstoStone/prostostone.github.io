@@ -22,9 +22,7 @@
   css.textContent='.mf-portal-return{box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;flex:none;gap:.35em;width:auto!important;min-height:36px;padding:5px 10px!important;border:1px solid currentColor!important;border-radius:7px!important;font:600 13px/1.1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;white-space:nowrap;text-decoration:none!important;letter-spacing:normal!important;text-transform:none!important;color:inherit;opacity:.94;background:transparent;cursor:pointer}.mf-portal-return:hover{opacity:1}.mf-portal-return:focus-visible{outline:2px solid currentColor;outline-offset:3px}.mf-portal-return--floating{position:fixed!important;z-index:90;top:var(--mf-portal-return-top,64px);inset-inline-start:max(10px,env(safe-area-inset-left));background:var(--mf-portal-return-bg,#17212d)!important;color:var(--mf-portal-return-fg,#e4effa)!important;border-color:var(--mf-portal-return-border,#63768a)!important;box-shadow:0 2px 9px #0002}';
   document.head.appendChild(css);
   var mount=document.querySelector('[data-portal-return-anchor]');
-  function dock(){
-    if(!document.body)return;
-    link.classList.add('mf-portal-return--floating');
+  function updateFloatingPosition(){
     var header=document.querySelector('header');
     var headerBottom=header?header.getBoundingClientRect().bottom:0;
     var top=(headerBottom>=16&&headerBottom<Math.min(160,innerHeight/3))?Math.round(headerBottom+8):12;
@@ -38,6 +36,11 @@
       }
     }
     link.style.setProperty('--mf-portal-return-top',top+'px');
+  }
+  function dock(){
+    if(!document.body)return;
+    link.classList.add('mf-portal-return--floating');
+    updateFloatingPosition();
     var color=getComputedStyle(document.body).color;
     var nums=color.match(/[\d.]+/g)||[];
     var light=nums.length>=3&&(.2126*Number(nums[0])+.7152*Number(nums[1])+.0722*Number(nums[2])<128);
@@ -47,6 +50,18 @@
       link.style.setProperty('--mf-portal-return-border','#8e9ba8');
     }
     document.body.appendChild(link);
+    if(location.pathname.startsWith('/map/')){
+      requestAnimationFrame(updateFloatingPosition);
+      addEventListener('resize',updateFloatingPosition,{passive:true});
+      var filters=document.getElementById('legend');
+      if(filters&&typeof ResizeObserver==='function'){
+        var observer=new ResizeObserver(function(){
+          if(!link.isConnected){observer.disconnect();return;}
+          updateFloatingPosition();
+        });
+        observer.observe(filters);
+      }
+    }
   }
   if(mount){
     mount.insertBefore(link,mount.firstChild);
