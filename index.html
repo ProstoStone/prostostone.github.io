@@ -47,6 +47,10 @@ h1{font-size:clamp(29px,4.2vw,48px);font-weight:550;letter-spacing:-.035em;line-
 .intro>p{margin:0;color:var(--muted);font-size:clamp(14px,1.8vw,16px)}
 .schema{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.52fr) minmax(0,1fr);grid-template-areas:"map core text" "research research research";column-gap:var(--gap);row-gap:36px;align-items:center;position:relative}
 .core{grid-area:core;padding:17px;border-radius:18px;border:1px solid #647e9c;background:linear-gradient(140deg,#242f3c,#202a36 52%,#1c2430);position:relative;min-width:0;box-shadow:0 0 0 4px #a1c3e80c}
+.core-hit{position:absolute;inset:0;z-index:1;border-radius:inherit;cursor:pointer}
+.core-hit:focus-visible{outline:2px solid #d6e8ff;outline-offset:4px}
+.core:has(.core-hit:hover){border-color:#9bb6d7;background:linear-gradient(140deg,#2c3a49,#243140 52%,#202c39)}
+.core .work,.core .source-library{position:relative;z-index:2}
 .core-heading{display:flex;align-items:center;gap:12px;padding:2px 3px 13px}
 .core-heading .direction{margin:0 0 3px}
 h2{font-size:22px;line-height:1.2;font-weight:620;letter-spacing:-.02em;margin:0}
@@ -161,6 +165,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   </header>
   <div class="schema" aria-label="Схема проектов">
     <section class="core" aria-labelledby="core-ru">
+      <a class="core-hit" href="https://prostostone.github.io/Monophenomenalism/index.html" aria-label="Открыть библиотеку основных работ"></a>
       <div class="core-heading"><span class="core-emblem" aria-hidden="true"><i></i><i></i><i></i></span><div><p class="direction">Первоисточники</p><h2 id="core-ru">Три основные работы</h2><p class="byline">Роман Дудников · официальные издания</p></div></div>
       <ul class="works"><li><a class="work" href="https://prostostone.github.io/Monophenomenalism/monophenomenalism-1.html"><span class="work-mark" aria-hidden="true"></span><span class="work-copy"><strong>Монофеноменализм</strong><span>Исходная философская позиция.</span></span><span class="arrow" aria-hidden="true">↗</span></a></li>
 <li><a class="work" href="https://prostostone.github.io/Monophenomenalism/model-1.html"><span class="work-mark" aria-hidden="true"></span><span class="work-copy"><strong>Модель явления</strong><span>Пять тезисов и примеры исследования.</span></span><span class="arrow" aria-hidden="true">↗</span></a></li>
@@ -192,6 +197,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   </header>
   <div class="schema" aria-label="Project map">
     <section class="core" aria-labelledby="core-en">
+      <a class="core-hit" href="https://prostostone.github.io/Monophenomenalism/index.html#en" aria-label="Open the library of original works"></a>
       <div class="core-heading"><span class="core-emblem" aria-hidden="true"><i></i><i></i><i></i></span><div><p class="direction">Primary sources</p><h2 id="core-en">Three main works</h2><p class="byline">Roman Dudnikov · official editions</p></div></div>
       <ul class="works"><li><a class="work" href="https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-1.html"><span class="work-mark" aria-hidden="true"></span><span class="work-copy"><strong>Monophenomenalism</strong><span>The starting philosophical position.</span></span><span class="arrow" aria-hidden="true">↗</span></a></li>
 <li><a class="work" href="https://prostostone.github.io/Monophenomenalism/model_en-1.html"><span class="work-mark" aria-hidden="true"></span><span class="work-copy"><strong>Model of the Phenomenon</strong><span>Five theses and examples of inquiry.</span></span><span class="arrow" aria-hidden="true">↗</span></a></li>
