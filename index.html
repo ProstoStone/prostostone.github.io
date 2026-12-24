@@ -134,9 +134,10 @@ footer a{text-decoration:underline;text-underline-offset:3px}
  .core-heading h2{font-size:21px}
  .work{padding:11px 9px}
  .work-copy strong{font-size:16px}
- .core:after{height:16px;left:15px}
+ /* The rail shares the branch border's exact x-coordinate; 1px overlap hides seams. */
+ .core:after{height:18px;left:14px}
  .branch,.research-branch{margin-left:15px;width:calc(100% - 15px);padding-left:12px;border-left:1px solid var(--line)}
- .branch:before,.research-branch:before{content:"";position:absolute;left:0;top:27px;border-top:1px solid var(--line);width:12px;display:block;height:0;pointer-events:none}
+ .branch:before,.research-branch:before{content:"";position:absolute;left:-1px;top:27px;border-top:1px solid var(--line);width:13px;display:block;height:0;pointer-events:none}
  .research-branch{position:relative}
  .research-branch:before{top:12px}
  .research-grid{grid-template-columns:minmax(0,1fr);gap:10px}
@@ -147,7 +148,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
  .project-card{padding:14px}
  .symbol{height:35px;width:35px}
  .name{font-size:22px}
- .branch:after{content:"";display:block;position:absolute;left:0;top:100%;right:auto;width:1px;height:16px;border:0;background:var(--line);pointer-events:none}
+ .branch:after{content:"";display:block;position:absolute;left:-1px;top:calc(100% - 1px);right:auto;width:1px;height:18px;border:0;background:var(--line);pointer-events:none}
  .note{justify-content:flex-start;text-align:left;margin-top:18px}
  footer{margin-top:20px}
 }
