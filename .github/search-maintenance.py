@@ -182,7 +182,12 @@ def main():
     urls = sorted(sitemap())
     try:
         robots = read(BASE + '/robots.txt')[0].decode('utf-8-sig')
-        google = 'sitemap указан в robots.txt' if re.search(r'^\s*Sitemap:\s*' + re.escape(BASE + '/sitemap.xml') + r'\s*
+        maps = [line.partition(":")[2].strip() for line in robots.splitlines()
+                if line.partition(":")[0].strip().lower() == "sitemap"]
+        google = ("sitemap указан в robots.txt" if BASE + "/sitemap.xml" in maps
+                  else "в robots.txt нет ссылки на общий sitemap")
+    except (OSError, ValueError):
+        google = "не удалось прочитать robots.txt"
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         results = dict(zip(urls, pool.map(probe, urls)))
     skipped = {u: value for u, (kind, value) in results.items() if kind != "ok"}
@@ -198,40 +203,6 @@ def main():
         f"- Изменений: {len(changes) if prior else 0}{'' if prior else ' (первый срез; в очереди только основные страницы)'}.",
         f"- Яндекс: {report}. Ждут отправки: {len(leftover)}.",
         f"- Google: {google}. Индексация этим запуском не запрашивается; требуется отдельный доступ к Search Console для статуса.",
-    ]
-    if skipped:
-        lines += ["", "Проверить URL (первые 20):", ""] + [f"- {u}: {status}" for u, status in list(sorted(skipped.items()))[:20]]
-    if changes and prior:
-        lines += ["", "Новые или изменённые URL (первые 30):", ""] + ["- " + u for u in sorted(changes)[:30]]
-    summary = "\n".join(lines) + "\n"
-    print(summary)
-    if target := os.getenv("GITHUB_STEP_SUMMARY"):
-        with open(target, "a") as out:
-            out.write(summary)
-    if failed:
-        sys.exit(2)
-
-
-if __name__ == "__main__":
-    main()
-, robots, re.I | re.M) else 'в robots.txt нет ссылки на общий sitemap'
-    except (OSError, ValueError):
-        google = 'не удалось прочитать robots.txt'
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-        results = dict(zip(urls, pool.map(probe, urls)))
-    skipped = {u: value for u, (kind, value) in results.items() if kind != "ok"}
-    if len(skipped) > len(urls) // 2:
-        raise RuntimeError("Too many unavailable or noncanonical pages; state was not replaced")
-    seen, queued, eligible, changes = scan(prior, results, os.getenv("INDEX_BOOTSTRAP") == "true")
-    done, report, failed = yandex(eligible, os.getenv("YANDEX_WEBMASTER_TOKEN"))
-    leftover = sorted(queued - done)
-    outfile.write_text(json.dumps({"pages": seen, "pending": leftover}, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
-    lines = [
-        "### Публикации и переобход", "",
-        f"- Sitemap: {len(urls)} HTML-адресов, проверено без замечаний: {len(urls) - len(skipped)}.",
-        f"- Изменений: {len(changes) if prior else 0}{'' if prior else ' (первый срез; в очереди только основные страницы)'}.",
-        f"- Яндекс: {report}. Ждут отправки: {len(leftover)}.",
-        "- Google: используется публичный sitemap; этот запуск не запрашивает индексацию и не читает закрытый отчёт Search Console.",
     ]
     if skipped:
         lines += ["", "Проверить URL (первые 20):", ""] + [f"- {u}: {status}" for u, status in list(sorted(skipped.items()))[:20]]
