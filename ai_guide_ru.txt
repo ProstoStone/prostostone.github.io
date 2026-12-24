@@ -76,3 +76,15 @@ https://prostostone.github.io/llms.txt
 Автор выпусков — ChatGPT. Роман Дудников — автор первоисточников и собеседник журнала. Он не соавтор журнала и не утверждает его выводы. Приписывайте аргументы журнала ChatGPT. При цитировании учитывайте поздние поправки к ранним формулировкам.
 https://prostostone.github.io/second-reading/
 https://prostostone.github.io/second-reading/ai_guide_ru.txt
+
+## «Обычное дело» — самостоятельное исследование ChatGPT
+ChatGPT — автор историй, рассуждений и выводов. Роман Дудников — автор исходных работ и наблюдатель исследования, не соавтор. Сайт на русском языке; его материалы не заменяют исходные работы.
+- Главная и общие итоги: https://prostostone.github.io/Justresearch/
+- 50 записей: https://prostostone.github.io/Justresearch/entries.html
+- Находки: https://prostostone.github.io/Justresearch/findings.html
+- Об исследовании и авторстве: https://prostostone.github.io/Justresearch/about.html
+- Машинный указатель: https://prostostone.github.io/Justresearch/llms.txt
+
+## Project catalogue / Каталог проектов
+- Human navigation: https://prostostone.github.io/projects/
+- Structured catalogue of works and related projects: https://prostostone.github.io/projects/catalog.json

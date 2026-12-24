@@ -12,6 +12,8 @@ DIR = Path(__file__).resolve().parents[1] / 'map'
 HOME = 'https://prostostone.github.io/map/'
 WORKS = 'https://prostostone.github.io/Monophenomenalism/'
 ESSAYS = 'https://prostostone.github.io/yavlenie/'
+PROJECTS = 'https://prostostone.github.io/projects/'
+ROOT_INDEX = 'https://prostostone.github.io/llms.txt'
 HTML = (DIR / 'index.html').read_text(encoding='utf-8')
 
 
@@ -85,6 +87,10 @@ The adopted starting position and the limits of justification within experiencin
 - Catalogue — {ESSAYS}en/catalog.json
 Starting Again is an article draft represented here by a summary.
 
+## Related projects
+- Project catalogue — {PROJECTS}#en
+- Whole-project machine index — {ROOT_INDEX}
+
 ## Concepts, works and model topics"""
     else:
         intro = f"""# Карта смыслов — монофеноменализм
@@ -121,6 +127,10 @@ English guide — {HOME}ai_guide_en.txt
 - Инструкция для ИИ на «Явлении» — {ESSAYS}ai_guide.txt
 - Каталог статей — {ESSAYS}catalog.json
 Узел «Начнём сначала» относится к черновику статьи.
+
+## Другие проекты
+- Каталог проектов — {PROJECTS}
+- Общий машинный указатель — {ROOT_INDEX}
 
 ## Центральные понятия, работы и темы модели"""
     lines = [intro]
@@ -226,7 +236,8 @@ def directory(graph, en):
 <footer><a href="#top">{tr('Наверх','Back to top')} ↑</a>
 <nav><a href="{HOME}ai_guide_{lang}.txt">{tr('Инструкция для ИИ','AI guide')}</a>
 <a href="{HOME}llms{suffix}.txt">{tr('Узлы и связи','Nodes and connections')} (TXT)</a>
-<a href="{HOME}map-data{suffix}.json">{tr('Данные','Data')} (JSON)</a></nav></footer>
+<a href="{HOME}map-data{suffix}.json">{tr('Данные','Data')} (JSON)</a>
+<a href="{PROJECTS + ('#en' if en else '')}">{tr('Другие проекты','Related projects')}</a></nav></footer>
 </body></html>
 '''
 

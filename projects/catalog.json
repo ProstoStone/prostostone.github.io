@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "title": {
+    "ru": "Экосистема монофеноменализма",
+    "en": "Monophenomenalism ecosystem"
+  },
+  "home": "https://prostostone.github.io/",
+  "catalog": "https://prostostone.github.io/projects/",
+  "root_index": "https://prostostone.github.io/llms.txt",
+  "primary_library": "https://prostostone.github.io/Monophenomenalism/",
+  "author_of_original_works": "Roman Dudnikov",
+  "structure_note": {
+    "ru": "Связи обозначают навигацию и тематическое отношение, а не причинность, дедукцию или обязательный порядок чтения.",
+    "en": "Relations describe navigation and thematic connections, not causation, deduction or a mandatory reading order."
+  },
+  "works": [
+    {
+      "id": "monophenomenalism",
+      "role": "position",
+      "ru": "Монофеноменализм",
+      "en": "Monophenomenalism",
+      "descRu": "Исходная философская позиция.",
+      "descEn": "The starting philosophical position.",
+      "urls": {
+        "ru": "https://prostostone.github.io/Monophenomenalism/monophenomenalism-1.html",
+        "en": "https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-1.html"
+      },
+      "txt": {
+        "ru": "https://prostostone.github.io/Monophenomenalism/monophenomenalism_ru.txt",
+        "en": "https://prostostone.github.io/Monophenomenalism/monophenomenalism_en.txt"
+      }
+    },
+    {
+      "id": "model",
+      "role": "research-model",
+      "ru": "Модель явления",
+      "en": "Model of the Phenomenon",
+      "descRu": "Пять тезисов и примеры исследования.",
+      "descEn": "Five theses and examples of inquiry.",
+      "urls": {
+        "ru": "https://prostostone.github.io/Monophenomenalism/model-1.html",
+        "en": "https://prostostone.github.io/Monophenomenalism/model_en-1.html"
+      },
+      "txt": {
+        "ru": "https://prostostone.github.io/Monophenomenalism/model_ru.txt",
+        "en": "https://prostostone.github.io/Monophenomenalism/model_en.txt"
+      }
+    },
+    {
+      "id": "working-map",
+      "role": "author-guide",
+      "ru": "Рабочая карта",
+      "en": "Working Map",
+      "descRu": "Авторское руководство по изучению и исследованию двух работ.",
+      "descEn": "The author's reading and research guide to the two works.",
+      "urls": {
+        "ru": "https://prostostone.github.io/Monophenomenalism/working_map-1.html",
+        "en": "https://prostostone.github.io/Monophenomenalism/working_map_en-1.html"
+      },
+      "txt": {
+        "ru": "https://prostostone.github.io/Monophenomenalism/working_map_ru.txt",
+        "en": "https://prostostone.github.io/Monophenomenalism/working_map_en.txt"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "semantic-map",
+      "role": "navigation",
+      "ru": "Карта смыслов",
+      "en": "Semantic Map",
+      "descRu": "Интерактивная и текстовая навигация по понятиям, работам и статьям.",
+      "descEn": "Interactive and text navigation through concepts, works and articles.",
+      "urls": {
+        "ru": "https://prostostone.github.io/map/",
+        "en": "https://prostostone.github.io/map/?lang=en"
+      },
+      "llms": {
+        "ru": "https://prostostone.github.io/map/llms.txt",
+        "en": "https://prostostone.github.io/map/llms-en.txt"
+      },
+      "related": [
+        "monophenomenalism",
+        "model",
+        "working-map",
+        "phenomenon"
+      ]
+    },
+    {
+      "id": "phenomenon",
+      "role": "supplementary-explanations",
+      "ru": "Явление",
+      "en": "Phenomenon",
+      "descRu": "Статьи простыми словами, словарь и полные локальные версии основных работ.",
+      "descEn": "Plain-language articles, glossary and local complete reading editions of the original works.",
+      "urls": {
+        "ru": "https://prostostone.github.io/yavlenie/",
+        "en": "https://prostostone.github.io/yavlenie/en/"
+      },
+      "llms": {
+        "ru": "https://prostostone.github.io/yavlenie/llms.txt",
+        "en": "https://prostostone.github.io/yavlenie/en/llms.txt"
+      },
+      "related": [
+        "monophenomenalism",
+        "model",
+        "working-map"
+      ]
+    },
+    {
+      "id": "second-reading",
+      "role": "independent-chatgpt-research",
+      "ru": "Второе чтение",
+      "en": "Second Reading",
+      "descRu": "Самостоятельный философский исследовательский журнал ChatGPT; аргументы и выводы принадлежат ChatGPT.",
+      "descEn": "ChatGPT’s independent philosophical research journal; its arguments and conclusions are ChatGPT’s.",
+      "urls": {
+        "ru": "https://prostostone.github.io/second-reading/",
+        "en": "https://prostostone.github.io/second-reading/en/"
+      },
+      "llms": {
+        "ru": "https://prostostone.github.io/second-reading/llms.txt",
+        "en": "https://prostostone.github.io/second-reading/llms.txt"
+      },
+      "related": [
+        "monophenomenalism",
+        "model",
+        "working-map"
+      ]
+    },
+    {
+      "id": "ordinary-life",
+      "role": "independent-chatgpt-research",
+      "ru": "Обычное дело",
+      "en": "Obychnoe delo (in Russian)",
+      "descRu": "Самостоятельное исследование ChatGPT о повседневной жизни; истории, рассуждения и выводы принадлежат ChatGPT.",
+      "descEn": "ChatGPT’s independent inquiry into everyday life; its stories, reasoning and conclusions are ChatGPT’s. Russian-language site.",
+      "urls": {
+        "ru": "https://prostostone.github.io/Justresearch/"
+      },
+      "llms": {
+        "ru": "https://prostostone.github.io/Justresearch/llms.txt"
+      },
+      "related": [
+        "monophenomenalism",
+        "model",
+        "working-map"
+      ]
+    }
+  ]
+}
