@@ -1077,20 +1077,8 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
 }
 </style>
 <style>
-/* Contextual portal return follows the map controls; narrow layouts dock below filters. */
-header>#mf-portal-return:not(.mf-portal-return--floating){
- height:42px;min-height:42px;padding:0 12px!important;border-radius:12px!important;
- color:#d7e6ff!important;background:#101a29!important;border:1px solid #2a384a!important;
- font:500 13px/1 MapInter,Inter,system-ui,sans-serif!important;opacity:1
-}
-header>#mf-portal-return:not(.mf-portal-return--floating):hover{background:#1c2a3d!important}
-#mf-portal-return.mf-portal-return--floating{
- color:#d7e6ff!important;background:#101a29e8!important;border:1px solid #33475b!important;
- border-radius:10px!important;font:500 12px/1 MapInter,Inter,system-ui,sans-serif!important;
- min-height:34px;padding:5px 9px!important;opacity:1
-}
 </style>
-<script defer src="https://prostostone.github.io/portal-return.js?v=4"></script>
+<script defer src="https://prostostone.github.io/portal-return.js?v=floating-20261224"></script>
 </head>
 <body>
 <noscript>
@@ -1107,7 +1095,7 @@ header>#mf-portal-return:not(.mf-portal-return--floating):hover{background:#1c2a
 </noscript>
 <div id="meteor" aria-hidden="true"></div>
 <canvas id="networkLayer" aria-hidden="true"></canvas>
-<header data-portal-return-anchor data-portal-return-min-width="1180" data-portal-return-fine-pointer>
+<header>
  <button id="brand" aria-label="Вернуться к исходному виду" title="Вернуться к исходному виду"><svg id="symbol" viewBox="0 0 50 50" aria-hidden="true"></svg><div><h1>Монофеноменализм</h1><span>Карта смыслов · Роман Дудников</span></div></button>
  <button id="mapFull" class="square" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/><path d="M3 9H9V3M15 3V9H21M21 15H15V21M9 21V15H3"/></svg></button>
  <button id="search" class="tool" aria-label="Поиск по карте"><i data-icon="search"></i><span>Поиск по карте</span><span class="compact">Поиск</span><kbd>/</kbd></button>

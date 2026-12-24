@@ -1,111 +1,65 @@
-/* Shared contextual portal return. Loaded only as site navigation, never changes articles. */
+/* Shared contextual portal return: one fixed control, independent of site layout. */
 (function(){
   'use strict';
   var origin=location.origin;
-  var prior;
-  try{prior=new URL(document.referrer);}catch(e){return;}
-  if(prior.origin!==origin||!['/','/index.html','/projects/','/projects/index.html'].includes(prior.pathname))return;
   var project=/^\/(?:Monophenomenalism|map|yavlenie|second-reading|Justresearch)(?:\/|$)/;
-  if(!project.test(location.pathname)||document.getElementById('mf-portal-return'))return;
+  var portal=/^\/(?:index\.html)?$/;
+  var alias=/^\/projects\/(?:index\.html)?$/;
+  var isPortal=portal.test(location.pathname);
+  function localURL(value){
+    if(!value)return null;
+    try{var u=new URL(value);return u.origin===origin?u:null;}catch(e){return null;}
+  }
+  var prior=localURL(document.referrer);
+  var destination=null;
+  if(isPortal){
+    if(prior&&project.test(prior.pathname))destination=prior;
+    try{
+      var saved=sessionStorage.getItem('mf-portal-return');
+      sessionStorage.removeItem('mf-portal-return');
+      if(!destination&&saved&&prior&&alias.test(prior.pathname)){
+        var record=JSON.parse(saved);
+        var candidate=localURL(record.url);
+        if(candidate&&project.test(candidate.pathname)&&Date.now()-record.at<30000&&Date.now()>=record.at)destination=candidate;
+      }
+    }catch(e){}
+    if(!destination)return;
+  }else if(!project.test(location.pathname)||!prior||!(portal.test(prior.pathname)||alias.test(prior.pathname)))return;
+  if(document.getElementById('mf-portal-return'))return;
 
-  var english= location.hash==='#en'||/^en\b/i.test(document.documentElement.lang)||new URL(location.href).searchParams.get('lang')==='en'||/\/en\//.test(location.pathname)||/_en-\d+\.html$/.test(location.pathname);
   var link=document.createElement('a');
   link.id='mf-portal-return';
   link.className='mf-portal-return';
-  link.href=origin+'/'+(english?'#en':'');
-  link.lang=english?'en':'ru';
-  link.setAttribute('aria-label',english?'Back to all projects':'Назад ко всем проектам');
-  link.textContent=english?'← Back':'← Назад';
+  function language(){
+    var english=location.hash==='#en'||/^en\b/i.test(document.documentElement.lang)||new URL(location.href).searchParams.get('lang')==='en'||/\/en\//.test(location.pathname)||/_en-\d+\.html$/.test(location.pathname);
+    link.lang=english?'en':'ru';
+    link.setAttribute('aria-label',isPortal?(english?'Back to previous project':'Назад к предыдущему проекту'):(english?'Back to all projects':'Назад ко всем проектам'));
+    link.href=isPortal?destination.href:origin+'/'+(english?'#en':'');
+  }
+  link.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  language();
 
-  // Default markup is intentionally compact and inherits the current site's color.
   var css=document.createElement('style');css.id='mf-portal-return-style';
-  css.textContent='.mf-portal-return{box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;flex:none;gap:.35em;width:auto!important;min-height:36px;padding:5px 10px!important;border:1px solid currentColor!important;border-radius:7px!important;font:600 13px/1.1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;white-space:nowrap;text-decoration:none!important;letter-spacing:normal!important;text-transform:none!important;color:inherit;opacity:.94;background:transparent;cursor:pointer}.mf-portal-return:hover{opacity:1}.mf-portal-return:focus-visible{outline:2px solid currentColor;outline-offset:3px}.mf-portal-return--floating{position:fixed!important;z-index:90;top:var(--mf-portal-return-top,64px);inset-inline-start:max(10px,env(safe-area-inset-left));background:var(--mf-portal-return-bg,#17212d)!important;color:var(--mf-portal-return-fg,#e4effa)!important;border-color:var(--mf-portal-return-border,#63768a)!important;box-shadow:0 2px 9px #0002}';
+  css.textContent='html body>a#mf-portal-return.mf-portal-return{all:initial!important;box-sizing:border-box!important;position:fixed!important;top:auto!important;right:auto!important;left:calc(16px + env(safe-area-inset-left, 0px))!important;bottom:calc(16px + env(safe-area-inset-bottom, 0px))!important;z-index:2147483647!important;display:grid!important;place-items:center!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;padding:0!important;margin:0!important;border-radius:50%!important;border:1px solid #718095!important;background:#202936!important;color:#f5f7fb!important;box-shadow:0 2px 10px #0005!important;cursor:pointer!important;text-decoration:none!important;touch-action:manipulation!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}html body>a#mf-portal-return.mf-portal-return svg{display:block!important;width:22px!important;height:22px!important;max-width:none!important;margin:0!important;padding:0!important;color:inherit!important;overflow:visible!important}html body>a#mf-portal-return.mf-portal-return:hover{background:#344258!important}html body>a#mf-portal-return.mf-portal-return:focus-visible{outline:2px solid #fff!important;outline-offset:3px!important;box-shadow:0 0 0 6px #202936,0 2px 10px #0005!important}';
   document.head.appendChild(css);
-  var mount=document.querySelector('[data-portal-return-anchor]');
-  var minWidth=mount?Number(mount.getAttribute('data-portal-return-min-width')||0):0;
-  var fineOnly=mount&&mount.hasAttribute('data-portal-return-fine-pointer');
-  var responsive=Boolean(mount&&(minWidth||fineOnly));
-  var mapPage=location.pathname.startsWith('/map/');
-  function canMount(){
-    return Boolean(mount&&(!minWidth||innerWidth>=minWidth)&&(!fineOnly||!matchMedia('(pointer:coarse)').matches));
-  }
-  function updateFloatingPosition(){
-    var header=document.querySelector('header');
-    var headerBottom=header?header.getBoundingClientRect().bottom:0;
-    var top=(headerBottom>=16&&headerBottom<Math.min(160,innerHeight/3))?Math.round(headerBottom+8):12;
-    // The map's filter legend sits immediately below its fixed header.
-    // Keep the return control below the actual visible row, not over the filters.
-    if(location.pathname.startsWith('/map/')){
-      var legend=document.getElementById('legend');
-      if(legend){
-        var box=legend.getBoundingClientRect();
-        if(box.height>0&&box.bottom<innerHeight*0.45)top=Math.max(top,Math.ceil(box.bottom+8));
-      }
-    }
-    link.style.setProperty('--mf-portal-return-top',top+'px');
-  }
-  function dock(){
-    if(!document.body)return;
-    link.classList.add('mf-portal-return--floating');
-    updateFloatingPosition();
-    var color=getComputedStyle(document.body).color;
-    var nums=color.match(/[\d.]+/g)||[];
-    var light=nums.length>=3&&(.2126*Number(nums[0])+.7152*Number(nums[1])+.0722*Number(nums[2])<128);
-    if(light){
-      link.style.setProperty('--mf-portal-return-bg','#ffffff');
-      link.style.setProperty('--mf-portal-return-fg','#263545');
-      link.style.setProperty('--mf-portal-return-border','#8e9ba8');
-    }
-    document.body.appendChild(link);
-    if(mapPage)requestAnimationFrame(updateFloatingPosition);
-  }
-  function insertInline(){
-    link.classList.remove('mf-portal-return--floating');
-    mount.insertBefore(link,mount.firstChild);
-    requestAnimationFrame(function(){
-      if(!link.isConnected||link.parentElement!==mount)return;
-      var rect=link.getBoundingClientRect();
-      if(rect.width<1||rect.height<1||rect.left<0||rect.right>innerWidth+1||
-          (responsive&&mount.scrollWidth>mount.clientWidth+1))dock();
-    });
-  }
-  if(canMount())insertInline();else dock();
-  if(mapPage||responsive){
-    addEventListener('resize',function(){
-      if(!link.isConnected)return;
-      if(responsive){
-        if(canMount()&&link.parentElement!==mount)insertInline();
-        else if(!canMount()&&link.parentElement===mount)dock();
-      }
-      if(link.classList.contains('mf-portal-return--floating'))updateFloatingPosition();
-    },{passive:true});
-  }
-  if(mapPage){
-    var filters=document.getElementById('legend');
-    if(filters&&typeof ResizeObserver==='function'){
-      var observer=new ResizeObserver(function(){
-        if(!link.isConnected){observer.disconnect();return;}
-        if(link.classList.contains('mf-portal-return--floating'))updateFloatingPosition();
-      });
-      observer.observe(filters);
-    }
-  }
-
-  // In the usual same-tab transition, preserve the portal's exact history entry.
-  // A new-tab or no-history fallback still opens the correct language of the portal.
+  document.body.appendChild(link);
   link.addEventListener('click',function(e){
     if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&history.length>1){
       e.preventDefault();history.back();
     }
   });
-  // Another document will not have the root as referrer. Within-document routes
-  // similarly stop showing the first-entry shortcut after moving to another section.
-  if(location.pathname.startsWith('/map/')){
-    var meditation=document.getElementById('meditate');
-    if(meditation)meditation.addEventListener('click',function(){link.remove();},{once:true});
+  if(isPortal){
+    addEventListener('mf-portal-language-change',language);
+    addEventListener('hashchange',language);
+    addEventListener('popstate',language);
+  }else{
+    if(location.pathname.startsWith('/map/')){
+      var meditation=document.getElementById('meditate');
+      if(meditation)meditation.addEventListener('click',function(){link.remove();},{once:true});
+    }
+    var startHash=location.hash;
+    addEventListener('hashchange',function(){
+      if(location.hash!==startHash)link.remove();
+    });
   }
-  var startHash=location.hash;
-  addEventListener('hashchange',function(){
-    if(location.hash!==startHash){link.remove();}
-  });
 })();
