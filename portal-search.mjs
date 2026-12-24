@@ -1,4 +1,4 @@
-import {mountSearch} from '/search/mount.mjs?v=portal-1';
+import {mountSearch} from '/search/mount.mjs';
 
 const panel=document.getElementById('portal-search');
 const input=panel.querySelector('#query');
