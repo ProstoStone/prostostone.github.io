@@ -15,7 +15,7 @@ from pathlib import Path
 HOST = "prostostone.github.io"
 BASE = "https://" + HOST
 API = "https://api.webmaster.yandex.net/v4"
-MAIN = [BASE + path for path in ("/", "/Monophenomenalism/", "/yavlenie/", "/second-reading/", "/Justresearch/", "/map/")]
+MAIN = [BASE + path for path in ("/", "/Monophenomenalism/index.html", "/yavlenie/", "/second-reading/", "/Justresearch/", "/map/")]
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
