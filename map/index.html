@@ -514,11 +514,10 @@ header{background:#090f1d;gap:12px;padding:0 25px}
  #language{padding:0 8px;height:36px;margin-left:4px}
  #brand h1{font-size:clamp(16px,4.4vw,22px)}
 }
-/* The two source sites are separate from the map's selectable nodes. */
-#textSites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:2px 20px 14px}
+/* Portal navigation is separate from the map's selectable nodes. */
+#textSites{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:2px 20px 14px}
 #textSites a{--tone:#ffd290;display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #494237;background:#211f20;border-radius:11px;text-decoration:none}
-#textSites #articlesSite{--tone:#c9b0ff;background:#211f35;border-color:#433958}
-#textSites a:hover,#textSites #articlesSite:hover{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,#111a28)}
+#textSites a:hover{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,#111a28)}
 #textSites strong,#textSites small{display:block;line-height:1.35}
 #textSites strong{color:var(--tone);font-size:14px;font-weight:600}
 #textSites small{font-size:12px;color:#c5cfdf;margin-top:3px}
@@ -539,18 +538,11 @@ header{background:#090f1d;gap:12px;padding:0 25px}
  #textSites strong{font-size:13px;padding-right:14px}
  #textSites small{font-size:11.5px}
 }
-@media(max-width:455px){
- #textSites strong{font-size:13px}
- #textSites:lang(ru) strong{min-height:2.7em}
- #textSites:lang(ru) #officialSite strong{max-width:14ch}
-}
 @media(max-width:360px){#textSites a{padding:9px 7px}#textSites small{font-size:11px}}
 @media(max-height:470px){
  #textSites{margin-bottom:6px}
  #textSites a{padding-block:7px}
  #textSites small{display:none}
- #textSites:lang(ru) strong{min-height:0}
- #textSites:lang(ru) #officialSite strong{max-width:none}
  #textSites svg:first-child{display:none}
  #finder .findRow{padding-block:2px}
  #tabs{padding-block:4px}
@@ -696,7 +688,6 @@ header,#graph{position:relative}
  @media(max-width:860px){#panel{--frost:6px;background-color:#060c1b20}}
  #finder,#help{--frost:9px;background:linear-gradient(145deg,#16294198,#0d182a71 48%,#0d17278f)}
  #textSites a:not(:hover){background:#342c248a}
- #textSites #articlesSite:not(:hover){background:#3029498a}
  #finder::backdrop,#help::backdrop,#starlight::backdrop{background:#03091477;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
  .tool,.combo,#peek,#notice,#legend button{box-shadow:var(--rim),0 4px 14px #0002;border-color:#accbff50}
  .tool:not(:hover),.combo{background:#001537a6}
@@ -1200,12 +1191,9 @@ header>#mf-portal-return:not(.mf-portal-return--floating):hover{background:#1c2a
 <dialog id="finder" aria-label="Поиск и каталог">
  <div class="findRow"><i data-icon="search"></i><input id="query" type="search" placeholder="Найти тему или текст" autocomplete="off" aria-label="Найти тему или текст"><button class="square" data-close aria-label="Закрыть"><i data-icon="x"></i></button></div>
  <div id="pathStart" hidden></div><div id="tabs"></div>
- <nav id="textSites" aria-label="Сайты с текстами">
-  <a id="officialSite" href="https://prostostone.github.io/Monophenomenalism/index.html" rel="noopener" target="_blank">
-   <i data-icon="book"></i><span><strong>Официальные работы</strong><small>Полные тексты и PDF</small></span><i data-icon="out"></i>
-  </a>
-  <a id="articlesSite" href="https://prostostone.github.io/yavlenie/" rel="noopener" target="_blank">
-   <i data-icon="feather"></i><span><strong>«Явление»</strong><small>Статьи и пояснения</small></span><i data-icon="out"></i>
+ <nav id="textSites" aria-label="Все проекты">
+  <a id="projectsSite" href="https://prostostone.github.io/" aria-label="Все проекты">
+   <i data-icon="layers"></i><span><strong>Все проекты</strong><small>Работы, статьи и исследования</small></span><i data-icon="out"></i>
   </a>
  </nav>
  <div id="catalog"></div>
@@ -1298,13 +1286,11 @@ label('#search span','Search the map');
 label('#search .compact','Search');
 label('#thesisBtn span','Theses');
 label('#library span','Texts');
-label('#officialSite strong','Official works');
-label('#officialSite small','Full texts and PDFs');
-label('#articlesSite strong','Phenomenon');
-label('#articlesSite small','Essays and explanations');
-bindLabel(byId('textSites'),'ariaLabel','Sites with full texts');
-bindLabel(byId('officialSite'),'href','https://prostostone.github.io/Monophenomenalism/index.html#en');
-bindLabel(byId('articlesSite'),'href','https://prostostone.github.io/yavlenie/en/');
+label('#projectsSite strong','All projects');
+label('#projectsSite small','Works, articles and research');
+bindLabel(byId('textSites'),'ariaLabel','All projects');
+bindLabel(byId('projectsSite'),'ariaLabel','All projects');
+bindLabel(byId('projectsSite'),'href','https://prostostone.github.io/#en');
 label('#meditate span','Meditation');
 label('#musicTip','Music is on');
 bindLabel(byId('volumeButton'),'title','Music volume');
@@ -1845,7 +1831,7 @@ function openCatalog(mode,asTarget=false){
  query.placeholder=asTarget?tr('С чем найти связь?','Find a path to which topic?'):tr('Найти тему или текст','Find a topic or text');
  // Keep the keyboard from covering the list when a phone opens Texts.
  const browse=mode==='texts' && matchMedia('(pointer:coarse)').matches;
- const first=byId('officialSite');
+ const first=byId('projectsSite');
  first.toggleAttribute('autofocus',browse);
  results();finder.showModal();fitSearch();
  if(!browse)query.focus();
