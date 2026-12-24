@@ -1,4 +1,4 @@
-import {mountSearch} from '/search/mount.mjs';
+import {mountConfiguredSearch} from '/search/app.mjs';
 
 const panel=document.getElementById('portal-search');
 const input=panel.querySelector('#query');
@@ -77,7 +77,7 @@ function relocate(){
   updateHeight();
 }
 relocate();
-controller=mountSearch(panel,{baseLanguage:portalLang,documentLanguage:false,onEscape:closeSearch,onRestore:openSearch});
+controller=mountConfiguredSearch(panel,{baseLanguage:portalLang,documentLanguage:false,onEscape:closeSearch,onRestore:openSearch});
 input.addEventListener('focus',()=>{if(!suppressFocus)openSearch();});
 input.addEventListener('click',openSearch);
 input.addEventListener('input',()=>{openSearch();updateControls();});
