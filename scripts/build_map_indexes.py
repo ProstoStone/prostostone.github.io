@@ -165,12 +165,12 @@ def directory(graph, en):
     title = tr('Карта смыслов', 'Semantic map')
     topic = tr('Монофеноменализм', 'Monophenomenalism')
     author = tr('Роман Дудников', 'Roman Dudnikov')
-    lead = tr('Выберите вопрос, чтобы открыть соответствующий текст. По ссылке «На карте» можно увидеть, с какими понятиями и работами он связан.',
-              'Choose a question to read the corresponding text. Select “On the map” to see how it connects to other concepts and works.')
+    lead = tr('Заголовки ведут к исходным текстам. Ссылка «На карте» открывает соответствующий узел и его связи.',
+              'Headings link to source texts. “On the map” opens the corresponding node and its connections.')
     about = tr('«Монофеноменализм» излагает исходную позицию. «Модель явления» предлагает инструмент исследования. «Рабочая карта» помогает читать обе работы. На сайте «Явление» собраны дополнительные статьи и сопоставления.',
                'Monophenomenalism presents the starting position. Model of the Phenomenon offers a research tool. The Working Map guides the reading of both works. Phenomenon provides supplementary articles and comparisons.')
-    note = tr('Пояснения к узлам помогают найти нужный раздел. Для цитирования откройте сам текст. Линии показывают связи между темами. Длина пути показывает число переходов, по ней нельзя судить о причинности или логическом следовании.',
-              'Node summaries help you find a section. Check the source text before quoting it. Lines connect topics. Path length counts steps and does not establish a causal or logical relationship.')
+    note = tr('Описания узлов передают содержание разделов в сокращении. Источником цитат служит текст соответствующей работы. Линии показывают связи между темами. Длина пути показывает число переходов, по ней нельзя судить о причинности или логическом следовании.',
+              'The entries summarize the sections. The original works are the sources for quotations. Lines connect topics. Path length counts steps and does not establish a causal or logical relationship.')
     nodes = graph['nodes']
     by_id = {n['id']: n for n in nodes}
     contents, sections = [], []

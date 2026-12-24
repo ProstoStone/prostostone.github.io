@@ -28,6 +28,11 @@
       "txt": {
         "ru": "https://prostostone.github.io/Monophenomenalism/monophenomenalism_ru.txt",
         "en": "https://prostostone.github.io/Monophenomenalism/monophenomenalism_en.txt"
+      },
+      "author": "Roman Dudnikov",
+      "local_reading_edition": {
+        "ru": "https://prostostone.github.io/yavlenie/works/monophenomenalism/",
+        "en": "https://prostostone.github.io/yavlenie/en/works/monophenomenalism/"
       }
     },
     {
@@ -44,6 +49,11 @@
       "txt": {
         "ru": "https://prostostone.github.io/Monophenomenalism/model_ru.txt",
         "en": "https://prostostone.github.io/Monophenomenalism/model_en.txt"
+      },
+      "author": "Roman Dudnikov",
+      "local_reading_edition": {
+        "ru": "https://prostostone.github.io/yavlenie/works/model/",
+        "en": "https://prostostone.github.io/yavlenie/en/works/model/"
       }
     },
     {
@@ -60,6 +70,11 @@
       "txt": {
         "ru": "https://prostostone.github.io/Monophenomenalism/working_map_ru.txt",
         "en": "https://prostostone.github.io/Monophenomenalism/working_map_en.txt"
+      },
+      "author": "Roman Dudnikov",
+      "local_reading_edition": {
+        "ru": "https://prostostone.github.io/yavlenie/works/working-map/",
+        "en": "https://prostostone.github.io/yavlenie/en/works/working-map/"
       }
     }
   ],
@@ -84,7 +99,11 @@
         "model",
         "working-map",
         "phenomenon"
-      ]
+      ],
+      "guides": {
+        "ru": "https://prostostone.github.io/map/ai_guide_ru.txt",
+        "en": "https://prostostone.github.io/map/ai_guide_en.txt"
+      }
     },
     {
       "id": "phenomenon",
@@ -105,7 +124,11 @@
         "monophenomenalism",
         "model",
         "working-map"
-      ]
+      ],
+      "guides": {
+        "ru": "https://prostostone.github.io/yavlenie/ai_guide.txt",
+        "en": "https://prostostone.github.io/yavlenie/en/ai_guide.txt"
+      }
     },
     {
       "id": "second-reading",
@@ -119,14 +142,18 @@
         "en": "https://prostostone.github.io/second-reading/en/"
       },
       "llms": {
-        "ru": "https://prostostone.github.io/second-reading/llms.txt",
-        "en": "https://prostostone.github.io/second-reading/llms.txt"
+        "ru": "https://prostostone.github.io/second-reading/llms.txt"
       },
       "related": [
         "monophenomenalism",
         "model",
         "working-map"
-      ]
+      ],
+      "guides": {
+        "ru": "https://prostostone.github.io/second-reading/ai_guide_ru.txt",
+        "en": "https://prostostone.github.io/second-reading/ai_guide_en.txt"
+      },
+      "research_author": "ChatGPT"
     },
     {
       "id": "ordinary-life",
@@ -145,7 +172,13 @@
         "monophenomenalism",
         "model",
         "working-map"
-      ]
+      ],
+      "research_author": "ChatGPT"
     }
-  ]
+  ],
+  "root_guides": {
+    "ru": "https://prostostone.github.io/ai_guide_ru.txt",
+    "en": "https://prostostone.github.io/ai_guide_en.txt"
+  },
+  "primary_index": "https://prostostone.github.io/Monophenomenalism/llms.txt"
 }
