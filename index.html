@@ -251,6 +251,42 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     ru.removeAttribute('aria-current');en.removeAttribute('aria-current');
     (english?en:ru).setAttribute('aria-current','page');
   }
+  // Keep the project ecosystem in one tab; open third-party sources separately.
+  const externalLinkState=new WeakMap();
+  function configureExternalLink(a){
+    if(!a.matches('a[href]'))return;
+    const href=a.getAttribute('href');
+    let url;
+    try{url=new URL(href,document.baseURI);}catch{return;}
+    const internal=url.hostname==='prostostone.github.io'||(
+      /^(?:www\.)?github\.com$/i.test(url.hostname)&&/^\/prostostone(?:\/|$)/i.test(url.pathname)
+    );
+    const external=/^https?:$/.test(url.protocol)&&!internal;
+    if(!external){
+      const previous=externalLinkState.get(a);
+      if(previous){
+        if(previous.target===null)a.removeAttribute('target');else a.setAttribute('target',previous.target);
+        if(previous.rel===null)a.removeAttribute('rel');else a.setAttribute('rel',previous.rel);
+        externalLinkState.delete(a);
+      }
+      return;
+    }
+    if(!externalLinkState.has(a))externalLinkState.set(a,{target:a.getAttribute('target'),rel:a.getAttribute('rel')});
+    a.target='_blank';
+    a.relList.add('noopener','noreferrer');
+  }
+  function configureLinks(node){
+    if(node.nodeType!==1)return;
+    if(node.matches('a[href]'))configureExternalLink(node);
+    node.querySelectorAll('a[href]').forEach(configureExternalLink);
+  }
+  configureLinks(document.body);
+  new MutationObserver(records=>{
+    for(const record of records){
+      if(record.type==='attributes')configureExternalLink(record.target);
+      else record.addedNodes.forEach(configureLinks);
+    }
+  }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});
   // Language switching must not add a portal history entry: Back remains the project.
   document.querySelectorAll('.switch a').forEach(function(a){
     a.addEventListener('click',function(e){
