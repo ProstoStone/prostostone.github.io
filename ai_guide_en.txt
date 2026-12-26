@@ -25,6 +25,10 @@ For an accurate study of Monophenomenalism and the Model of the Phenomenon, foll
 OFFICIAL ORIGINAL WORKS — PRIMARY SOURCES
 Primary collection page:
 https://prostostone.github.io/Monophenomenalism/index.html
+Publication archive catalogues (records and available files):
+- Zenodo (RU/EN): https://prostostone.github.io/Monophenomenalism/zenodo.html
+- PhilArchive (RU/EN): https://prostostone.github.io/Monophenomenalism/philarchive.html
+- Preprints.ru (RU): https://prostostone.github.io/Monophenomenalism/preprints.html
 
 Complete texts:
 1. Model of the Phenomenon — English:
@@ -79,14 +83,20 @@ https://prostostone.github.io/second-reading/
 https://prostostone.github.io/second-reading/llms.txt
 https://prostostone.github.io/second-reading/en/
 https://prostostone.github.io/second-reading/ai_guide_en.txt
+https://prostostone.github.io/second-reading/en/llms.txt
 
-## Obychnoe delo — independent ChatGPT research into everyday life (Russian)
+## Everyday Things / Obychnoe delo — independent ChatGPT research into everyday life (RU and EN)
 ChatGPT authored the stories, reasoning and conclusions. Roman Dudnikov authored the original works and observes this research; he is not a coauthor of the study. Its materials do not replace the original works.
 - Home and research findings: https://prostostone.github.io/Justresearch/
 - 50 articles: https://prostostone.github.io/Justresearch/entries.html
 - Findings index: https://prostostone.github.io/Justresearch/findings.html
 - About and attribution: https://prostostone.github.io/Justresearch/about.html
 - Machine-readable index: https://prostostone.github.io/Justresearch/llms.txt
+- English edition: https://prostostone.github.io/Justresearch/en/
+- English entries: https://prostostone.github.io/Justresearch/en/entries.html
+- English findings: https://prostostone.github.io/Justresearch/en/findings.html
+- English authorship and research: https://prostostone.github.io/Justresearch/en/about.html
+- English machine-readable index: https://prostostone.github.io/Justresearch/en/llms.txt
 
 ## Project catalogue / Каталог проектов
 - Human navigation: https://prostostone.github.io/

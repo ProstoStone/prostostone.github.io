@@ -67,6 +67,7 @@ https://prostostone.github.io/second-reading/
 https://prostostone.github.io/second-reading/llms.txt
 https://prostostone.github.io/second-reading/en/
 https://prostostone.github.io/second-reading/ai_guide_en.txt
+https://prostostone.github.io/second-reading/en/llms.txt
 
 ## Обычное дело / Everyday Things — independent ChatGPT research into everyday life (RU and EN)
 ChatGPT authored the stories, reasoning and conclusions. Roman Dudnikov authored the original works and observes this research; he is not a coauthor of the study. Its materials do not replace the original works.
