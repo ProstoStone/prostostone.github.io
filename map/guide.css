@@ -89,7 +89,7 @@ header .tool{height:38px}
 #help #audioPair.floating #musicTip:after{display:none}
 
 /* Only scale interface surfaces. The sky and graph keep their screen coordinates. */
-@media(min-width:861px) and (max-width:1600px){
+@media(min-width:861px) and (max-width:1920px){
  body>header,#panel,#legend,#toolbar,#peek,#openPanel,#exitLocal,
  body>dialog,#meditationView,#notice,body>#audioPair.floating{zoom:var(--ui-scale,1)}
  html:root body>a#mf-portal-return.mf-portal-return{zoom:var(--ui-scale,1)!important}
