@@ -33,6 +33,10 @@
       "local_reading_edition": {
         "ru": "https://prostostone.github.io/yavlenie/works/monophenomenalism/",
         "en": "https://prostostone.github.io/yavlenie/en/works/monophenomenalism/"
+      },
+      "pdf": {
+        "ru": "https://prostostone.github.io/Monophenomenalism/monophenomenalism.pdf",
+        "en": "https://prostostone.github.io/Monophenomenalism/Monophenomenalism.%20English%20Translation.%20Draft%20v1.pdf"
       }
     },
     {
@@ -54,6 +58,10 @@
       "local_reading_edition": {
         "ru": "https://prostostone.github.io/yavlenie/works/model/",
         "en": "https://prostostone.github.io/yavlenie/en/works/model/"
+      },
+      "pdf": {
+        "ru": "https://prostostone.github.io/Monophenomenalism/model.pdf",
+        "en": "https://prostostone.github.io/Monophenomenalism/Model%20of%20the%20Phenomenon.%20English%20Translation.%20Draft%20v2.pdf"
       }
     },
     {
@@ -75,6 +83,10 @@
       "local_reading_edition": {
         "ru": "https://prostostone.github.io/yavlenie/works/working-map/",
         "en": "https://prostostone.github.io/yavlenie/en/works/working-map/"
+      },
+      "pdf": {
+        "ru": "https://prostostone.github.io/Monophenomenalism/working_map.pdf",
+        "en": "https://prostostone.github.io/Monophenomenalism/working_map_en.pdf"
       }
     }
   ],
@@ -103,6 +115,14 @@
       "guides": {
         "ru": "https://prostostone.github.io/map/ai_guide_ru.txt",
         "en": "https://prostostone.github.io/map/ai_guide_en.txt"
+      },
+      "text_urls": {
+        "ru": "https://prostostone.github.io/map/text/",
+        "en": "https://prostostone.github.io/map/text/en/"
+      },
+      "graph_data": {
+        "ru": "https://prostostone.github.io/map/map-data.json",
+        "en": "https://prostostone.github.io/map/map-data-en.json"
       }
     },
     {
@@ -142,7 +162,8 @@
         "en": "https://prostostone.github.io/second-reading/en/"
       },
       "llms": {
-        "ru": "https://prostostone.github.io/second-reading/llms.txt"
+        "ru": "https://prostostone.github.io/second-reading/llms.txt",
+        "en": "https://prostostone.github.io/second-reading/en/llms.txt"
       },
       "related": [
         "monophenomenalism",
@@ -182,5 +203,11 @@
     "ru": "https://prostostone.github.io/ai_guide_ru.txt",
     "en": "https://prostostone.github.io/ai_guide_en.txt"
   },
-  "primary_index": "https://prostostone.github.io/Monophenomenalism/llms.txt"
+  "primary_index": "https://prostostone.github.io/Monophenomenalism/llms.txt",
+  "primary_catalog": "https://prostostone.github.io/Monophenomenalism/corpus.json",
+  "publication_catalogs": {
+    "preprints": "https://prostostone.github.io/Monophenomenalism/preprints.html",
+    "zenodo": "https://prostostone.github.io/Monophenomenalism/zenodo.html",
+    "philarchive": "https://prostostone.github.io/Monophenomenalism/philarchive.html"
+  }
 }
