@@ -1,0 +1,86 @@
+/* The introduction shares the map's palette and native dialog behavior. */
+header #brand{margin-right:0}
+header #info{margin-right:auto;white-space:nowrap;width:auto;padding:0 15px;color:#99f5e5;background:#0e363f85;border:1px solid #69e2d45c}
+header #info:hover{background:#145060a1;border-color:#76dfd8;color:white}
+@media(min-width:861px) and (max-width:1110px){
+ header{padding-inline:15px;gap:8px}
+ #brand{gap:9px}
+ #search{width:152px;padding:0 9px}
+ #search kbd,#libCount{display:none}
+ #thesisBtn,#library{padding:0 9px}
+}
+@media(min-width:861px) and (max-width:965px){
+ #search{width:92px}#search span:first-of-type{display:none}#search .compact{display:inline}
+}
+@media(max-width:860px),(pointer:coarse) and (max-width:1366px),(any-pointer:coarse) and (max-height:540px){
+ header #info.tool{width:auto!important;height:34px;margin:0 auto 0 6px;padding:0 10px;font-size:13px;border-radius:11px;background:#0d373f8c!important}
+}
+@media(max-width:390px){
+ header #info.tool{margin-left:2px;padding:0 7px}
+ header :is(#search,#library,#thesisBtn,#saved),header #language{width:10.45vw}
+}
+@media(max-width:350px){
+ header #brand{min-width:32px}
+ header #brand svg{width:27px}
+}
+#help{width:min(760px,94vw);padding:0;overflow:hidden;background:linear-gradient(145deg,#102337f7,#0b1628fa 46%,#0a1424fa);border-color:#9fc6ed40;color:#eff7ff;--pad:clamp(16px,3vw,30px)}
+#help[open]{display:flex;flex-direction:column}
+#help .dialogTitle{flex:none;padding:14px var(--pad);border-bottom:1px solid #accfff26;gap:11px}
+#help .dialogTitle h2{font-size:clamp(21px,4vw,27px);line-height:1.2}
+#help .dialogTitle>svg{color:var(--mint);width:29px;height:29px;filter:drop-shadow(0 0 6px #4bd7d85c)}
+#help .dialogTitle button{margin-right:-7px}
+#help .introBody{padding:22px var(--pad) 24px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#50687e transparent;line-height:1.55;font-size:15px;color:#cad9e9}
+#help p{font-size:inherit;color:inherit;margin:0}
+#help p+p{margin-top:9px}
+#help .premise{font:clamp(23px,3.8vw,30px)/1.25 Lora,Georgia,serif;color:#f1fffd;margin-bottom:12px}
+#help a{color:#88eee0;text-underline-offset:3px;text-decoration-color:#67d3c778}
+#help a:hover{color:white;text-decoration-color:currentColor}
+#help .explain{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;margin:24px 0}
+#help h3{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;line-height:1.28;margin:0 0 10px;color:#f5f8ff}
+#help h3 svg{color:var(--tone);height:19px;width:19px}
+#help .guideLinks{--tone:#ffd290}
+#help .guideLinks + .guideLinks{--tone:#bec4ff}
+#help .guideLinks a{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #b2d8fa21;text-decoration:none;color:var(--tone)}
+#help .guideLinks a:hover{color:white}
+#help .guideLinks strong{font-weight:500;line-height:1.25}
+#help .guideLinks small{display:block;color:#b8cce1;font-size:13px;font-weight:400;margin-top:3px;line-height:1.4}
+#help .guideLinks a svg,#help .inlineLink svg{width:14px;height:14px;margin-left:auto}
+#help .guideLinks a:last-child{padding-bottom:0}
+#help .guideLinks a:last-child strong{font-size:14px}
+#help .mapKey{border:1px solid #7ae9e338;background:linear-gradient(100deg,#12353f7d,#142b4670);border-radius:16px;padding:18px 20px;--tone:var(--mint)}
+#help .mapKey strong{color:#f2faff;font-weight:600}
+#help .sample{display:flex;width:100%;margin:16px 0;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 20px}
+#help .sample i{position:relative;width:clamp(38px,8vw,70px);height:1px;display:inline-block;background:linear-gradient(90deg,#6eebd9,#c8f4ff,#6eebd9);vertical-align:middle;margin:0 13px}
+#help .sample i:before,#help .sample i:after{content:'';position:absolute;top:-4px;left:-4px;width:9px;height:9px;background:#9af7eb;box-shadow:0 0 10px #50efe7;border-radius:50%}
+#help .sample i:after{left:auto;right:-4px}
+#help .sample button{border:1px solid #77edda78;background:#103847;color:#a6fff0;border-radius:10px;padding:10px 13px;font-size:14px}
+#help .sample button:hover{background:#235461;color:#fff}
+#help .inlineLink{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+#help .moreSources{margin:16px 0 0;padding:0;font-size:14px;border:0}
+#help details{border-top:1px solid #9ecceb2b}
+#help summary{padding:14px 0;cursor:pointer;font-size:15px;color:#e5effc}
+#help summary::marker{color:#7ee9da}
+#help details[open]{padding-bottom:16px}
+#help .moreSources summary:hover{color:#fff}
+#help details+details{margin-top:0}
+#help .moreSources div{margin-top:12px;color:#adbed1;line-height:1.55}
+#help .moreSources nav{margin-top:0}
+#help .controls p{font-size:14px}
+#help .controls b{font-weight:500}
+@media(max-width:600px){
+ #help{width:95vw}
+ #help .dialogTitle{padding-block:9px}
+ #help .introBody{padding-block:16px}
+ #help .explain{grid-template-columns:1fr;gap:22px;margin:21px 0}
+ #help .mapKey{padding:15px 13px}
+ #help .sample{font-size:14px;gap:14px}
+ #help .sample i{width:28px;margin:0 9px}
+}
+@media(max-height:500px){
+ #help .dialogTitle{padding-block:4px}
+ #help .introBody{padding-block:12px}
+}
+/* If opening the guide starts playback, leave all of the links readable. */
+#help #audioPair.floating{position:relative;inset:auto;transform:none;align-self:center;flex:none;margin:6px auto}
+#help #audioPair.floating #musicTip{position:static;transform:none;order:-1;width:auto;background:none;box-shadow:none;backdrop-filter:none;white-space:nowrap}
+#help #audioPair.floating #musicTip:after{display:none}
