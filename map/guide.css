@@ -84,3 +84,12 @@ header #info:hover{background:#145060a1;border-color:#76dfd8;color:white}
 #help #audioPair.floating{position:relative;inset:auto;transform:none;align-self:center;flex:none;margin:6px auto}
 #help #audioPair.floating #musicTip{position:static;transform:none;order:-1;width:auto;background:none;box-shadow:none;backdrop-filter:none;white-space:nowrap}
 #help #audioPair.floating #musicTip:after{display:none}
+
+/* Only scale interface surfaces. The sky and graph keep their screen coordinates. */
+@media(min-width:861px) and (max-width:1600px){
+ body>header,#panel,#legend,#toolbar,#peek,#openPanel,#exitLocal,
+ body>dialog,#meditationView,#notice,body>#audioPair.floating{zoom:var(--ui-scale,1)}
+ html:root body>a#mf-portal-return.mf-portal-return{zoom:var(--ui-scale,1)!important}
+ body:not(.meditating)>main{height:calc(var(--vh,100%) - var(--bar)*var(--ui-scale,1))}
+ #meteor{top:calc(var(--bar)*var(--ui-scale,1))}
+}

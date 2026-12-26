@@ -1076,7 +1076,7 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
  body>#audioPair.floating{left:26%}
 }
 </style>
-<link rel="stylesheet" href="./guide.css?v=1">
+<link rel="stylesheet" href="./guide.css?v=2">
 <script defer src="https://prostostone.github.io/portal-return.js?v=floating-20261224"></script>
 </head>
 <body>
@@ -1436,8 +1436,15 @@ const landscape=matchMedia('(orientation:landscape) and (min-width:520px)');
 const rails=matchMedia('(min-width:560px) and (min-height:255px) and (min-aspect-ratio:17/10)');
 const useRails=()=>small.matches&&rails.matches&&!meditation;
 const laptopWidth=matchMedia('(max-width:1600px)');
-const homeZoom=()=>small.matches?1.5:laptopWidth.matches?1.125:1.25;
-let previousHomeZoom=homeZoom();
+const homeZoom=()=>small.matches?1.5:1.25;
+// Keep DOM controls and canvas lettering at the same scale without zooming the graph.
+let uiScale=1;
+function sizeInterface(){
+ uiScale=(!small.matches && laptopWidth.matches) ? .9 : 1;
+ document.documentElement.style.setProperty('--ui-scale',uiScale);
+}
+sizeInterface();
+laptopWidth.addEventListener('change',sizeInterface);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const graph=byId('graph'),panel=byId('panel'),content=byId('panelContent'),peek=byId('peek');
 // The input area and labels follow the stage. Paint the network behind all glass.
@@ -2179,7 +2186,7 @@ function paintLabels(){
  });
  const star=byId('stardust');
  if(small.matches&&star&&!star.hidden)blocks.push({x:star.offsetLeft-22,y:star.offsetTop-22,w:44,h:44,main:true});
- const legendH=localView?58:byId('legend').offsetTop+byId('legend').offsetHeight;
+ const legendH=(localView?58:byId('legend').offsetTop+byId('legend').offsetHeight)*uiScale;
  const sheet=small.matches&&selectedPanel(),side=sheet&&landscape.matches;
  const wings=useRails()&&!sheet;
  const minY=wings&&!localView?4:legendH+3,maxX=side?width*.52-3:width-3;
@@ -2192,7 +2199,7 @@ function paintLabels(){
    }
  }
  const maxY=wings?height-4:sheet?(side?height:panel.offsetTop)-4:small.matches?
-   (byId('openPanel').hidden?byId('toolbar'):byId('openPanel')).offsetTop-5:height-72;
+   (byId('openPanel').hidden?byId('toolbar'):byId('openPanel')).offsetTop-5:height-72*uiScale;
  for(const n of ordered){
    const center=localView?n===selected:n.id==='y',isBook=n.g==='work',detail=n.g==='detail';
    if(!localView&&detail&&n.faint||route&&n.faint)continue;
@@ -2200,7 +2207,7 @@ function paintLabels(){
      if(width<850||small.matches&&base<.46||!['start','adv','bud','nih','gradient','people','err','zen'].includes(n.id))continue;
    }
    const regularSize=detail?12:isBook||n.g==='core'||n.g==='area'?15:13.5;
-   const fs=center?(small.matches?15.5:compact?17:21):Math.round(2*clamp(regularSize*(compact?.81:1)*clamp(1+n.z/3500,.93,1.05),compact?11:12,16))/2-(small.matches?1:0);
+   const fs=uiScale*(center?(small.matches?15.5:compact?17:21):Math.round(2*clamp(regularSize*(compact?.81:1)*clamp(1+n.z/3500,.93,1.05),compact?11:12,16))/2-(small.matches?1:0));
    ctx.font=(soft?'375 ':'400 ')+fs+(small.matches?'px MapInter, Inter, system-ui, sans-serif':'px -apple-system,BlinkMacSystemFont,MapInter,Inter,sans-serif');
    let title=n.short;
    if(localView&&center&&title.length>24)title=title.slice(0,22).trim()+'…';
@@ -2430,9 +2437,10 @@ function inspect(p){
 }
 function placePeek(p){
    const w=peek.offsetWidth,h=peek.offsetHeight;
-   const left=p.x+w+28<width?p.x+19:p.x-17-w;
-   peek.style.left=clamp(left,7,width-w-7)+'px';
-   peek.style.top=clamp(p.y-h-16,8,height-h-8)+'px';
+   const x=p.x/uiScale,y=p.y/uiScale,limit=width/uiScale;
+   const left=x+w+28<limit?x+19:x-17-w;
+   peek.style.left=clamp(left,7,limit-w-7)+'px';
+   peek.style.top=clamp(y-h-16,8,height/uiScale-h-8)+'px';
 }
 function zoomAt(factor,x,y){
  const phone=small.matches&&selectedPanel(),sideSheet=phone&&landscape.matches;
@@ -2588,20 +2596,11 @@ softPalette.addEventListener('change',()=>{
  vignette.width=0;
  background();invalidate();
 });
-function updateHomeZoom(){
- const next=homeZoom();
- // Keep the user's zoom, selected node and focus view intact across breakpoints.
- if(!meditation&&!localView&&!highlight){
-   if(anim?.to.zoom===previousHomeZoom)anim.to.zoom=next;
-   else if(!anim&&zoom===previousHomeZoom)zoom=next;
- }
- previousHomeZoom=next;
- invalidate();
-}
-laptopWidth.addEventListener('change',updateHomeZoom);
 small.addEventListener('change',()=>{
- updateHomeZoom();
- if(!meditation)showPanel(!small.matches);
+ sizeInterface();
+ if(meditation)return;
+ if(!localView&&!highlight&&zoom===(small.matches?1.25:1.5))zoom=homeZoom();
+ showPanel(!small.matches);
 });
 applyLanguage(new URLSearchParams(location.search).get('lang')==='en');
 byId('language').onclick=switchLanguage;
@@ -2996,7 +2995,7 @@ paintStardust = () => {
  if(portal.hidden!==hide)portal.hidden=hide
  if(hide)return
  const compact = width < 610 || height < 460
- const belowLegend = meditation ? Math.round(height*.04) : legend.offsetTop + legend.offsetHeight
+ const belowLegend = meditation ? Math.round(height*.04) : (legend.offsetTop + legend.offsetHeight)*uiScale
  const dock=byId('toolbar')
  const tight=small.matches&&!meditation&&!landscape.matches&&height<width*1.52
  const nearPad = useRails()&&!swipeZone.hidden&&height<345
@@ -3598,9 +3597,10 @@ let tap
 space.onpointerup=e=>{
  if(!e.isPrimary)return
  if((studio()||final())&&tap&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])<10){
-  const r=space.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2
+  const r=space.getBoundingClientRect(),w=space.clientWidth,h=space.clientHeight
+  const x=((e.clientX-r.left)/r.width-.5)*w,y=((e.clientY-r.top)/r.height-.5)*h
   if(final()){
-   const scale=Math.min(r.width*.46,r.height*.48,352)/276
+   const scale=Math.min(w*.46,h*.48,352)/276
    if(Math.abs(x)<232*scale && Math.abs(y)<177*scale)selectSide(stencil.isPointInPath(vessel,x/scale,y/scale)?0:1)
   }else{
    const dist=p=>(x-p.u)**2+(y-p.w)**2
@@ -3620,7 +3620,7 @@ space.onpointermove=e=>{
  if(!drag||!e.isPrimary||final())return
  const [x,y]=drag
  drag=[e.clientX,e.clientY]
- rotate((e.clientX-x)*180/Math.min(560,space.clientWidth),(e.clientY-y)*115/Math.min(530,space.clientHeight))
+ rotate((e.clientX-x)*180/(uiScale*Math.min(560,space.clientWidth)),(e.clientY-y)*115/(uiScale*Math.min(530,space.clientHeight)))
 }
 space.onlostpointercapture=space.onpointercancel=()=>{tap=drag=null}
 root.addEventListener('keydown',e=>{
