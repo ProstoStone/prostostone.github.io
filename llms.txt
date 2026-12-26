@@ -29,6 +29,14 @@ Phenomenon is a supplementary explanatory site. Its bilingual articles are based
 - Working Map — RU: https://prostostone.github.io/Monophenomenalism/working_map_ru.txt
 - Working Map — EN: https://prostostone.github.io/Monophenomenalism/working_map_en.txt
 
+## Publication archives — original work records and available files
+
+- [Zenodo publication catalogue — RU and EN](https://prostostone.github.io/Monophenomenalism/zenodo.html)
+- [PhilArchive publication catalogue — RU and EN](https://prostostone.github.io/Monophenomenalism/philarchive.html)
+- [Preprints.ru publication catalogue — RU](https://prostostone.github.io/Monophenomenalism/preprints.html)
+
+Each catalogue links to the corresponding archive records and available original files. Use the actual language and edition consulted when citing a work.
+
 ## Complete supplementary article catalogues
 - Phenomenon RU AI guide: https://prostostone.github.io/yavlenie/ai_guide.txt
 - Phenomenon RU machine index: https://prostostone.github.io/yavlenie/llms.txt
