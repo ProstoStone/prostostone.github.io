@@ -193,7 +193,7 @@ h2{font-size:22px;line-height:1.2;font-weight:620;letter-spacing:-.02em;margin:0
 .research-branch{grid-area:research;justify-self:center;width:min(760px,100%);min-width:0}
 .research-heading{display:flex;align-items:center;justify-content:center;gap:11px;text-align:center;margin:0 0 12px;color:#c3d1e0}
 .research-heading h2{flex:0 1 auto;font-size:14px;font-weight:600;letter-spacing:0;line-height:1.4}
-.research-heading>span{height:1px;flex:1;min-width:14px;background:var(--line);opacity:.65}
+.research-heading>span{display:none}
 .research-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .research-grid .project-card{min-height:0;padding:15px 17px}
 .research-grid .card-top{margin-bottom:9px}
@@ -227,16 +227,19 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 }
 @media(min-width:521px){
  .core:after{top:calc(100% + 1px);background:#b398c3}
- .research-heading{margin-bottom:26px}
- .research-grid{position:relative}
- .research-grid:before,.research-grid:after{
-  content:"";position:absolute;pointer-events:none;box-sizing:border-box
+ .research-heading{
+  --drop:16px;--path:#b398c3;display:grid;align-items:stretch;
+  grid-template-columns:minmax(18px,1fr) fit-content(76%) minmax(18px,1fr);
+  gap:0;margin:0 11% var(--drop)
  }
- .research-grid:before{left:50%;top:-23px;height:10px;width:1px;background:#b398c3}
- .research-grid:after{
-  left:calc(25% - 4px);right:calc(25% - 4px);top:-13px;height:13px;
-  border:1px solid #b398c3;border-bottom:0;border-radius:6px 6px 0 0
+ .research-heading h2{border:1px solid var(--path);border-radius:11px;padding:6px 14px;text-wrap:balance}
+ .research-heading>span{display:block;position:relative;pointer-events:none}
+ .research-heading>span:before{
+  content:"";position:absolute;inset:50% 0 calc(-1 * var(--drop));
+  border-top:1px solid var(--path)
  }
+ .research-heading>span:first-child:before{border-left:1px solid var(--path);border-top-left-radius:7px}
+ .research-heading>span:last-child:before{border-right:1px solid var(--path);border-top-right-radius:7px}
 }
 @media(min-width:521px) and (max-width:920px){
  .schema{--lane:10px;column-gap:calc(4 * var(--lane))}
