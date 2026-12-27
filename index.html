@@ -225,6 +225,39 @@ footer a{text-decoration:underline;text-underline-offset:3px}
  .name{font-size:22px}
  .project-card{padding:16px;min-height:0}
 }
+@media(min-width:521px){
+ .core:after{top:calc(100% + 1px);background:#b398c3}
+ .research-heading{margin-bottom:26px}
+ .research-grid{position:relative}
+ .research-grid:before,.research-grid:after{
+  content:"";position:absolute;pointer-events:none;box-sizing:border-box
+ }
+ .research-grid:before{left:50%;top:-23px;height:10px;width:1px;background:#b398c3}
+ .research-grid:after{
+  left:calc(25% - 4px);right:calc(25% - 4px);top:-13px;height:13px;
+  border:1px solid #b398c3;border-bottom:0;border-radius:6px 6px 0 0
+ }
+}
+@media(min-width:521px) and (max-width:920px){
+ .schema{--lane:10px;column-gap:calc(4 * var(--lane))}
+ .core:after{display:none}
+ .maps{position:relative}
+ .maps:after,.map-branch:first-child:before,.map-branch:after,.text-branch:before{
+  content:"";display:block;position:absolute;pointer-events:none;box-sizing:border-box
+ }
+ /* The middle path spans the entire row, including both row gaps. */
+ .maps:after{left:calc(100% + 2 * var(--lane));top:-20px;bottom:-20px;width:1px;background:#b398c3}
+ .map-branch:after,.text-branch:before{
+  top:-20px;bottom:50%;width:var(--lane);border:0;border-bottom:1px solid
+ }
+ .map-branch:after{color:#79b9af;border-right:1px solid;border-bottom-right-radius:6px}
+ .map-branch:first-child:after{border-radius:0}
+ .map-branch:first-child:before{
+  left:calc(100% + var(--lane) - 1px);top:calc(50% - 1px);bottom:0;width:1px;background:#79b9af
+ }
+ .map-branch + .map-branch:after{top:-14px}
+ .text-branch:before{color:#95adc7;border-left:1px solid;border-bottom-left-radius:6px}
+}
 @media(max-width:520px){
  main{padding:16px 16px 28px}
  nav.top{font-size:12px}
