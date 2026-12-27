@@ -56,6 +56,12 @@
     },
     {
       "@type": "CollectionPage",
+      "url": "https://prostostone.github.io/mapobjections/",
+      "name": "Карта возражений",
+      "inLanguage": "ru"
+    },
+    {
+      "@type": "CollectionPage",
       "url": "https://prostostone.github.io/yavlenie/",
       "name": "Supplementary explanatory articles",
       "inLanguage": "ru"
@@ -159,7 +165,14 @@ h2{font-size:22px;line-height:1.2;font-weight:620;letter-spacing:-.02em;margin:0
 .source-library{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:var(--gold);padding:11px 4px 1px}
 .source-library:hover{text-decoration:underline;text-underline-offset:4px}
 .branch{position:relative;min-width:0}
-.map-branch{grid-area:map}
+.maps{grid-area:map;grid-template-columns:minmax(0,1fr);display:grid;gap:14px;min-width:0}
+.maps .project-card{min-height:0;padding:14px 16px}
+@media(min-width:921px){.core{align-self:stretch;display:flex;flex-direction:column;justify-content:center}}
+.maps .card-top{margin-bottom:8px}
+.maps .symbol{width:35px;height:35px}
+.objections-card{--accent:#ffab91;border-color:#925848;background:#32221f}
+.objections-card:hover{background:#412b26}
+@media(max-width:520px){.maps{display:contents}}
 .text-branch{grid-area:text}
 .project-card{--accent:#c8d6e5;display:flex;flex-direction:column;min-width:0;min-height:180px;padding:17px 18px 18px;border:1px solid #424d5a;background:var(--panel);border-radius:var(--radius);transition:background .15s,border-color .15s;position:relative}
 .project-card:hover{border-color:var(--accent);background:#27323e}
@@ -367,8 +380,13 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <li><a class="work" href="https://prostostone.github.io/Monophenomenalism/working_map-1.html"><span class="work-mark" aria-hidden="true"></span><span class="work-copy"><strong>Рабочая карта</strong><span>Авторское руководство по изучению и исследованию двух работ.</span></span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
       <a class="source-library" href="https://prostostone.github.io/Monophenomenalism/index.html">Все издания, TXT и PDF <span aria-hidden="true">→</span></a>
     </section>
-    <div class="branch map-branch">
-      <a class="project-card map-card" href="https://prostostone.github.io/map/"><span class="card-top"><span class="symbol"><svg viewBox="0 0 42 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.25"><path d="M21 21 9 10m12 11 13-9M21 21 11 33m10-12 13 13M9 10l25 2M11 33l23 1" opacity=".56"/><circle cx="21" cy="21" r="5.2"/><circle cx="9" cy="10" r="3.1"/><circle cx="34" cy="12" r="3.1"/><circle cx="11" cy="33" r="3.1"/><circle cx="34" cy="34" r="3.1"/></g></svg></span><span class="arrow" aria-hidden="true">↗</span></span><span class="direction">Исследовать связи</span><strong class="name">Карта смыслов</strong><span class="description">Интерактивная и текстовая навигация по понятиям, работам и статьям.</span></a>
+    <div class="maps">
+      <div class="branch map-branch">
+        <a class="project-card map-card" href="https://prostostone.github.io/map/"><span class="card-top"><span class="symbol"><svg viewBox="0 0 42 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.25"><path d="M21 21 9 10m12 11 13-9M21 21 11 33m10-12 13 13M9 10l25 2M11 33l23 1" opacity=".56"/><circle cx="21" cy="21" r="5.2"/><circle cx="9" cy="10" r="3.1"/><circle cx="34" cy="12" r="3.1"/><circle cx="11" cy="33" r="3.1"/><circle cx="34" cy="34" r="3.1"/></g></svg></span><span class="arrow" aria-hidden="true">↗</span></span><span class="direction">Исследовать связи</span><strong class="name">Карта смыслов</strong><span class="description">Интерактивная и текстовая навигация по понятиям, работам и статьям.</span></a>
+      </div>
+      <div class="branch map-branch">
+        <a class="project-card objections-card" href="https://prostostone.github.io/mapobjections/" hreflang="ru"><span class="card-top"><span class="symbol"><svg viewBox="0 0 42 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-32 21 21)"><circle cx="21" cy="21" r="5"/><ellipse cx="21" cy="21" rx="19" ry="9"/><circle cx="21" cy="21" r="15" opacity=".55"/><circle cx="36" cy="15.5" r="2.6" fill="currentColor"/></g></svg></span><span class="arrow" aria-hidden="true">↗</span></span><span class="direction">Изучить критику</span><strong class="name">Карта возражений</strong><span class="description">Возражения, ответы и ссылки на исходные тексты.</span></a>
+      </div>
     </div>
     <div class="branch text-branch">
       <a class="project-card text-card" href="https://prostostone.github.io/yavlenie/"><span class="card-top"><span class="symbol"><svg viewBox="0 0 42 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 11c-4.9-3.1-9.5-3.6-15-1.6v21.4c5.5-2 10.1-1.5 15 1.6m.2-21.4c4.9-3.1 9.5-3.6 15-1.6v21.4c-5.5-2-10.1-1.5-15 1.6V11Z"/><path d="M10 15.6c2.5-.5 4.7-.1 6.7.7m-6.7 4.1c2.5-.5 4.7-.1 6.7.7m8.6-4.8c2-.8 4.2-1.2 6.7-.7m-6.7 5.5c2-.8 4.2-1.2 6.7-.7" opacity=".65"/></g></svg></span><span class="arrow" aria-hidden="true">↗</span></span><span class="direction">Познакомиться простыми словами</span><strong class="name">Явление</strong><span class="description">Статьи простыми словами, словарь и полные локальные версии основных работ.</span></a>
@@ -427,8 +445,13 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <li><a class="work" href="https://prostostone.github.io/Monophenomenalism/working_map_en-1.html"><span class="work-mark" aria-hidden="true"></span><span class="work-copy"><strong>Working Map</strong><span>The author's reading and research guide to the two works.</span></span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
       <a class="source-library" href="https://prostostone.github.io/Monophenomenalism/index.html#en">All editions, TXT and PDF <span aria-hidden="true">→</span></a>
     </section>
-    <div class="branch map-branch">
-      <a class="project-card map-card" href="https://prostostone.github.io/map/?lang=en"><span class="card-top"><span class="symbol"><svg viewBox="0 0 42 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.25"><path d="M21 21 9 10m12 11 13-9M21 21 11 33m10-12 13 13M9 10l25 2M11 33l23 1" opacity=".56"/><circle cx="21" cy="21" r="5.2"/><circle cx="9" cy="10" r="3.1"/><circle cx="34" cy="12" r="3.1"/><circle cx="11" cy="33" r="3.1"/><circle cx="34" cy="34" r="3.1"/></g></svg></span><span class="arrow" aria-hidden="true">↗</span></span><span class="direction">Explore connections</span><strong class="name">Semantic Map</strong><span class="description">Interactive and text navigation through concepts, works and articles.</span></a>
+    <div class="maps">
+      <div class="branch map-branch">
+        <a class="project-card map-card" href="https://prostostone.github.io/map/?lang=en"><span class="card-top"><span class="symbol"><svg viewBox="0 0 42 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.25"><path d="M21 21 9 10m12 11 13-9M21 21 11 33m10-12 13 13M9 10l25 2M11 33l23 1" opacity=".56"/><circle cx="21" cy="21" r="5.2"/><circle cx="9" cy="10" r="3.1"/><circle cx="34" cy="12" r="3.1"/><circle cx="11" cy="33" r="3.1"/><circle cx="34" cy="34" r="3.1"/></g></svg></span><span class="arrow" aria-hidden="true">↗</span></span><span class="direction">Explore connections</span><strong class="name">Semantic Map</strong><span class="description">Interactive and text navigation through concepts, works and articles.</span></a>
+      </div>
+      <div class="branch map-branch">
+        <a class="project-card objections-card" href="https://prostostone.github.io/mapobjections/" hreflang="ru"><span class="card-top"><span class="symbol"><svg viewBox="0 0 42 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-32 21 21)"><circle cx="21" cy="21" r="5"/><ellipse cx="21" cy="21" rx="19" ry="9"/><circle cx="21" cy="21" r="15" opacity=".55"/><circle cx="36" cy="15.5" r="2.6" fill="currentColor"/></g></svg></span><span class="arrow" aria-hidden="true">↗</span></span><span class="direction">Examine criticism</span><strong class="name">Map of Objections</strong><span class="description">Objections, replies and links to the original texts (in Russian).</span></a>
+      </div>
     </div>
     <div class="branch text-branch">
       <a class="project-card text-card" href="https://prostostone.github.io/yavlenie/en/"><span class="card-top"><span class="symbol"><svg viewBox="0 0 42 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 11c-4.9-3.1-9.5-3.6-15-1.6v21.4c5.5-2 10.1-1.5 15 1.6m.2-21.4c4.9-3.1 9.5-3.6 15-1.6v21.4c-5.5-2-10.1-1.5-15 1.6V11Z"/><path d="M10 15.6c2.5-.5 4.7-.1 6.7.7m-6.7 4.1c2.5-.5 4.7-.1 6.7.7m8.6-4.8c2-.8 4.2-1.2 6.7-.7m-6.7 5.5c2-.8 4.2-1.2 6.7-.7" opacity=".65"/></g></svg></span><span class="arrow" aria-hidden="true">↗</span></span><span class="direction">Read explanations</span><strong class="name">Phenomenon</strong><span class="description">Plain-language articles, glossary and local complete reading editions of the original works.</span></a>
