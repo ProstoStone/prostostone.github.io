@@ -135,11 +135,11 @@
     "https://prostostone.github.io/Monophenomenalism/working_map_en-3.html": "4757e81bf029fff1d002ccd05a0a9b560cbe810d8a77984ae1cf465b5065b74b",
     "https://prostostone.github.io/Monophenomenalism/zenodo.html": "7b9865d0694ead25cfd19254b34205068383f303f9c9c3619151d8f6fb31b2b0",
     "https://prostostone.github.io/map/": "8ac40c1dcb1b7837a00091db4f5377183085a5cf3d4bc1a31dec5a34ca97335b",
-    "https://prostostone.github.io/map/text/": "d37d5ad65e33f294fba1547a6b25be43755bf7a04418057661f5ecb7cae06a77",
-    "https://prostostone.github.io/map/text/en/": "f8447814e0774f4a6e77064cf30185c185492aa0f2bf3619da61e53b303f8a86",
+    "https://prostostone.github.io/map/text/": "1fc73f07c55b42cbe15c6e02f175815676f0a26f4851efa7ebe1974b45a82700",
+    "https://prostostone.github.io/map/text/en/": "f70a99e31c95444196307ddfc5c75399311f84ba196fdfbbf006f146fdc8dbed",
     "https://prostostone.github.io/search/": "ba6c89f757d785dbfacef46bec16d177fc0528d343bb4098bff382d0094aca0b",
-    "https://prostostone.github.io/search/questions-en.html": "1a40aa1b3c74a355148acd8154e2cbd9159a28ff0b5fa1fe7693614e4cb8cab9",
-    "https://prostostone.github.io/search/questions-ru.html": "5e881595f4e6819a8f82aa2eda3cb30a56e028ce7f02cda84885a994b2420816",
+    "https://prostostone.github.io/search/questions-en.html": "5f816ca587ffff4b3fd6d9a2f50e179297408b00cf8b10f4ca5ab98dee98cf7a",
+    "https://prostostone.github.io/search/questions-ru.html": "177d0589f4655137f99c21bde198f9d2b2e6caae6718976b50a0eefb46b6e632",
     "https://prostostone.github.io/second-reading/": "bd690b3e11d1a063b034d64804cfdddb902b15509f3eb21cc91f1e6335c1d143",
     "https://prostostone.github.io/second-reading/01.html": "85463ee45506e45f7e62d575ce01a183a12134b15b05449bc515dc5e72676c5b",
     "https://prostostone.github.io/second-reading/02.html": "af3438e07ac080da1a361830a259ed3155eee3c50c2237f2e931d06df57aabdd",
@@ -297,9 +297,5 @@
     "https://prostostone.github.io/yavlenie/yavlenie-chto-znachit-eto-slovo/": "48b8bfa759a1960ef3929e8d0d3d1568f151756d92f5ab10acc24a01508b55a5",
     "https://prostostone.github.io/yavlenie/zen-monophenomenalism/": "4d1e43fe161a63b3db70f97950c022cc8256e46fc4b0131f13b012245c0ff89b"
   },
-  "pending": [
-    "https://prostostone.github.io/yavlenie/ya-ne-nuzhno-ustranyat/",
-    "https://prostostone.github.io/yavlenie/yavlenie-chto-znachit-eto-slovo/",
-    "https://prostostone.github.io/yavlenie/zen-monophenomenalism/"
-  ]
+  "pending": []
 }
