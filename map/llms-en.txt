@@ -1,8 +1,8 @@
 # Semantic map · Monophenomenalism
-Roman Dudnikov · English · 187 nodes · 506 connections
+Roman Dudnikov · English · 187 nodes · 513 connections
 
 ## Graph data license
-The map graph data — 187 nodes, their titles and descriptions, 506 connections and their explanations, plus their JSON and TXT representations — are dedicated to the public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+The map graph data — 187 nodes, their titles and descriptions, 513 connections and their explanations, plus their JSON and TXT representations — are dedicated to the public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
 You may copy, modify, distribute and use these data, including commercially, without asking permission or providing attribution. A source link is welcome but not required.
 This applies only to the map graph data. It does not apply to the three official philosophical works, articles on the Phenomenon website, software code, interface, design or fonts.
 
@@ -744,7 +744,6 @@ Starting Again is an article draft represented here by a summary.
   EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
 - [ex1] Example: "I" — Application of the model
   The example connects the sense of existing, the boundary between “I” and “not I”, and the attribution of experience to oneself. The diagram reads in both directions. Its order describes no process by which a subject comes into being.
-  The Russian web text emphasizes inner and outer and the self as a center of experience. The Russian version 2 PDF and the English excerpt use the distinction between “there is an I” and “there is a non-I.”
   RU: https://prostostone.github.io/Monophenomenalism/model-3.html
   EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
 - [ex2] Example: "Kettle" — Application of the model
@@ -1011,7 +1010,7 @@ Starting Again is an article draft represented here by a summary.
   RU: https://prostostone.github.io/Monophenomenalism/working_map-3.html
   EN: https://prostostone.github.io/Monophenomenalism/working_map_en-3.html
 
-## Connections (506)
+## Connections (513)
 - Being → The phenomenon is closed and contains only itself [section]: Section 1.1 is part of “Being.”
 - The phenomenon is closed and contains only itself → The external world is not an entity [section]: Section 1.1.1 is part of “The phenomenon is closed and contains only itself.”
 - Being → The external world is not an entity [section]: A question from the section “Being.”
@@ -1430,7 +1429,7 @@ Starting Again is an article draft represented here by a summary.
 - Other minds are distinctions within one phenomenon → Consciousness does not become aware of the phenomenon; it is its distinction [reference]: In § 2.2.2, the author refers to § 2.1.2.
 - Other minds are distinctions within one phenomenon → Beginning and end are a single concept distinguished by direction [reference]: In § 2.2.2, the author refers to § 1.3.2.
 - Nonduality follows from the model; it is not postulated → The "I" and the "world" are not two [reference]: In § 2.2.3, the author refers to § 1.1.5.
-- Experience has no owner → Cause and effect involve no necessity [reference]: In § 2.2.4, the author refers to § 1.2.1.
+- Nonduality follows from the model; it is not postulated → Cause and effect involve no necessity [reference]: In § 2.2.3, the author refers to § 1.2.1.
 - Qualia are experiencing as distinguished → The model introduces no properties of the phenomenon [reference]: In § 2.2.6, the author refers to § 1.1.9.
 - Qualia are experiencing as distinguished → Knowledge is not the verification of reliability [reference]: In § 2.2.6, the author refers to § 6.7.
 - Qualia are experiencing as distinguished → Experience has no owner [reference]: In § 2.2.6, the author refers to § 2.2.4.
@@ -1487,6 +1486,8 @@ Starting Again is an article draft represented here by a summary.
 - Truth and falsehood exist only in relation to each other → Beginning and end are a single concept distinguished by direction [reference]: In § 6.2, the author refers to § 1.3.2.
 - Truth and falsehood exist only in relation to each other → The "I" is a distinction, not that which distinguishes [reference]: In § 6.2, the author refers to § 2.2.1.
 - There is no one who can be mistaken → The model introduces no properties of the phenomenon [reference]: In § 6.3, the author refers to § 1.1.9.
+- There is no one who can be mistaken → Beginning and end are a single concept distinguished by direction [reference]: In § 6.3, the author refers to § 1.3.2.
+- There is no one who can be mistaken → The "I" is a distinction, not that which distinguishes [reference]: In § 6.3, the author refers to § 2.2.1.
 - Error is inconsistency among concepts → The model introduces no properties of the phenomenon [reference]: In § 6.4, the author refers to § 1.1.9.
 - Proof is a structure of consistency among concepts → Experience is a relation among concepts [reference]: In § 6.5, the author refers to § 1.2.8.
 - Logic is a system of distinctions → There is no first concept [reference]: In § 6.6, the author refers to § 1.2.6.
@@ -1512,6 +1513,11 @@ Starting Again is an article draft represented here by a summary.
 - History is a concept of the world's past → Time is not a flash, an extension, or a background [reference]: In § 7.9, the author refers to § 1.4.1.
 - History is a concept of the world's past → Learning is the refinement of concepts [reference]: In § 7.9, the author refers to § 7.8.
 - Test: Doubt → The "I" is a distinction, not that which distinguishes [reference]: In this example, the author refers to § 2.2.1.
+- We exist as the phenomenon → The "I" is a distinction, not that which distinguishes [reference]: In § 1.1.6, the author refers to § 2.2.1.
+- The brain is a concept of the center of the nervous system → "Here" and "there" are not places [reference]: In § 2.1.7, the author refers to § 1.4.4.
+- The brain is a concept of the center of the nervous system → The "I" is a distinction, not that which distinguishes [reference]: In § 2.1.7, the author refers to § 2.2.1.
+- Progress is a concept of measurement → Beginning and end are a single concept distinguished by direction [reference]: In § 7.2, the author refers to § 1.3.2.
+- Progress is a concept of measurement → Value is a relation to preference [reference]: In § 7.2, the author refers to § 5.2.
 - Test: Dreaming → Consciousness has no time [reading]: A dream report relates dreaming and waking through a memory of the dream.
 - Daoism and monophenomenalism: a study and philosophical comparison → Test: Dreaming [reading]: Zhuang Zhou’s butterfly dream calls into question who the dreamer is.
 - Reality and illusion exist only in relation to each other → Phenomenon: what do we mean by the word? [reading]: An illusion is also a phenomenon. A judgment about what is discernible in experience may be mistaken.
