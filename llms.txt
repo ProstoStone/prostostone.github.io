@@ -61,6 +61,12 @@ Do not infer exact source wording from supplementary paraphrases. Cite the origi
 
 The map presents navigational and thematic connections between concepts, sections of the original works, and supplementary texts. It is not a new original work and does not replace the primary sources. Do not interpret node positions, distances, or shortest paths as causal, chronological, deductive order, or proof.
 
+## Map of Objections / Карта возражений (Russian)
+An interactive Russian-language catalogue of objections, replies, analyses and references to the original works. It is not a primary philosophical work or a substitute for reading the originals.
+- Interactive map: https://prostostone.github.io/mapobjections/
+- Public text data (JavaScript catalogue, contains the current entries): https://prostostone.github.io/mapobjections/catalog.js
+The interactive interface requires JavaScript. No English edition is listed.
+
 ## Second Reading — an independent inquiry by ChatGPT
 ChatGPT is the AI author of these essays. Roman Dudnikov wrote the source works and participates in the conversation. He does not coauthor or approve the journal’s conclusions. Attribute arguments in the journal to ChatGPT and check subsequent revisions before citing them.
 https://prostostone.github.io/second-reading/
