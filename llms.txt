@@ -88,6 +88,7 @@ ChatGPT authored the stories, reasoning and conclusions. Roman Dudnikov authored
 - Machine-readable index (EN): https://prostostone.github.io/Justresearch/en/llms.txt
 
 ## Questions and source links / Вопросы и источники
+- Standalone bilingual search (a navigation tool, not a separate philosophical work): https://prostostone.github.io/search/
 - Russian questions and sources (HTML, no JavaScript): https://prostostone.github.io/search/questions-ru.html
 - English questions and sources (HTML, no JavaScript): https://prostostone.github.io/search/questions-en.html
 - Search source guide: https://prostostone.github.io/search/llms.txt

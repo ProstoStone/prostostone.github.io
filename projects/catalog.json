@@ -219,6 +219,38 @@
         "working-map"
       ],
       "research_author": "ChatGPT"
+    },
+    {
+      "id": "search",
+      "role": "source-search",
+      "ru": "Поиск по работам",
+      "en": "Search the works",
+      "descRu": "Быстрый переход от вопросов к разделам первоисточников и связанным материалам. Поисковый инструмент, не отдельное философское исследование.",
+      "descEn": "Question-based navigation to primary-source sections and related materials. A search tool, not a separate philosophical work or research project.",
+      "urls": {
+        "ru": "https://prostostone.github.io/search/",
+        "en": "https://prostostone.github.io/search/"
+      },
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "text_urls": {
+        "ru": "https://prostostone.github.io/search/questions-ru.html",
+        "en": "https://prostostone.github.io/search/questions-en.html"
+      },
+      "llms": {
+        "ru": "https://prostostone.github.io/search/llms.txt",
+        "en": "https://prostostone.github.io/search/llms.txt"
+      },
+      "related": [
+        "monophenomenalism",
+        "model",
+        "working-map",
+        "phenomenon",
+        "second-reading",
+        "ordinary-life"
+      ]
     }
   ],
   "root_guides": {

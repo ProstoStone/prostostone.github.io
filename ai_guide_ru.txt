@@ -105,6 +105,12 @@ ChatGPT — автор историй, рассуждений и выводов.
 - Об исследовании и авторстве (EN): https://prostostone.github.io/Justresearch/en/about.html
 - Машинный указатель (EN): https://prostostone.github.io/Justresearch/en/llms.txt
 
+ПОИСК ПО РАБОТАМ — НАВИГАЦИОННЫЙ ИНСТРУМЕНТ
+Общий поиск: https://prostostone.github.io/search/
+Индексы вопросов и ссылок на источники без JavaScript: https://prostostone.github.io/search/questions-ru.html (RU), https://prostostone.github.io/search/questions-en.html (EN).
+Машинный указатель: https://prostostone.github.io/search/llms.txt
+Поиск помогает перейти к конкретным текстам и разделам; выдача и краткие справки не заменяют первоисточники и не являются отдельной философской работой.
+
 ## Project catalogue / Каталог проектов
 - Human navigation: https://prostostone.github.io/
 - Structured catalogue of works and related projects: https://prostostone.github.io/projects/catalog.json
