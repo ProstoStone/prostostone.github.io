@@ -1,6 +1,7 @@
 # Roman Dudnikov — official works and supplementary articles
 
 This is the bilingual root index. Follow the source hierarchy in the AI guides.
+English portal: https://prostostone.github.io/en/
 
 ## Required reading order
 1. Official original works, complete Russian and English editions:
@@ -49,7 +50,7 @@ Do not infer exact source wording from supplementary paraphrases. Cite the origi
 
 ## Interactive semantic map — navigation aid, not a primary source
 - Russian map: https://prostostone.github.io/map/
-- English map: https://prostostone.github.io/map/?lang=en
+- English map: https://prostostone.github.io/map/en.html
 - Text version (RU): https://prostostone.github.io/map/text/
 - Text version (EN): https://prostostone.github.io/map/text/en/
 - Nodes and connections (EN): https://prostostone.github.io/map/llms-en.txt

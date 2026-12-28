@@ -15,7 +15,7 @@
 <meta name="author" content="Роман Дудников">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="alternate" hreflang="ru" href="https://prostostone.github.io/map/">
-<link rel="alternate" hreflang="en" href="https://prostostone.github.io/map/?lang=en">
+<link rel="alternate" hreflang="en" href="https://prostostone.github.io/map/en.html">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="alternate" hreflang="x-default" href="https://prostostone.github.io/map/">
 <link rel="help" href="https://prostostone.github.io/map/text/" title="Как читать карту и проверять источники">
@@ -1077,7 +1077,7 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
 }
 </style>
 <link rel="stylesheet" href="./guide.css?v=4">
-<script defer src="https://prostostone.github.io/portal-return.js?v=floating-20261224"></script>
+<script defer src="https://prostostone.github.io/portal-return.js?v=locale-entry-1"></script>
 </head>
 <body>
 <noscript>
@@ -1242,7 +1242,7 @@ dialog #audioPair.floating{position:absolute;bottom:14px}
 <a href="https://prostostone.github.io/yavlenie/en/" target="_blank" rel="noopener"><strong>Phenomenon<small>Plain-language articles and a glossary</small></strong><i data-icon="out"></i></a>
 <a href="https://prostostone.github.io/second-reading/en/" target="_blank" rel="noopener"><strong>Second Reading<small>How ChatGPT examined the arguments</small></strong><i data-icon="out"></i></a>
 <a href="https://prostostone.github.io/Justresearch/en/" target="_blank" rel="noopener"><strong>Everyday Things<small>How we understand ourselves and others</small></strong><i data-icon="out"></i></a>
-<a href="https://prostostone.github.io/#en" target="_blank" rel="noopener"><strong>All projects</strong><i data-icon="out"></i></a></section>
+<a href="https://prostostone.github.io/en/" target="_blank" rel="noopener"><strong>All projects</strong><i data-icon="out"></i></a></section>
 </div>
 <section class="mapKey"><h3><i data-icon="route"></i>Reading the map</h3>
 <p>A <strong>node</strong> is a point on the map. Select one to open a concept, article or section of a work. Color identifies its group. “Phenomenon” is at the center.</p>
@@ -1283,14 +1283,13 @@ const tr=(ru,en)=>isEnglish?en:ru;
 
 // Bind fixed text once, keeping the icons, hotkeys and event handlers in place.
 const interfaceLabels=[];
-function bindLabel(element,property,en){
- const ru=element[property];
+function bindLabel(element,property,en,ru=element[property]){
  interfaceLabels.push(()=>element[property]=tr(ru,en));
 }
 function label(selector,en){
  bindLabel(document.querySelector(selector),'textContent',en);
 }
-label('title','Semantic Map · Monophenomenalism · Roman Dudnikov');
+bindLabel(document.querySelector('title'),'textContent','Semantic Map · Monophenomenalism · Roman Dudnikov','Карта смыслов · Монофеноменализм · Роман Дудников');
 label('#brand h1','Monophenomenalism');
 label('#brand span','Semantic Map · Roman Dudnikov');
 label('#search span','Search the map');
@@ -1301,7 +1300,7 @@ label('#projectsSite strong','All projects');
 label('#projectsSite small','Works, articles and research');
 bindLabel(byId('textSites'),'ariaLabel','All projects');
 bindLabel(byId('projectsSite'),'ariaLabel','All projects');
-bindLabel(byId('projectsSite'),'href','https://prostostone.github.io/#en');
+bindLabel(byId('projectsSite'),'href','https://prostostone.github.io/en/');
 label('#meditate span','Meditation');
 label('#musicTip','Music is on');
 bindLabel(byId('volumeButton'),'title','Music volume');
@@ -1315,13 +1314,13 @@ for(const [id,title] of [['meditate','Meditation'],['leaveMeditation','End medit
 label('#hint span','Drag to rotate · Zoom in for details');
 label('#info','What is this?');
 label('#helpTitle','Semantic Map');
-bindLabel(document.querySelector('meta[name=description]'),'content','A map of Roman Dudnikov’s monophenomenalism connecting concepts, sections of the original works, the Working Map and articles on Phenomenon.');
-bindLabel(document.querySelector('meta[name=author]'),'content','Roman Dudnikov');
-bindLabel(document.querySelector('link[rel=canonical]'),'href','https://prostostone.github.io/map/?lang=en');
-bindLabel(document.querySelector('link[rel=help]'),'href','https://prostostone.github.io/map/text/en/');
-bindLabel(document.querySelector('link[rel=help]'),'title','Reading the map and checking sources');
-bindLabel(document.querySelector('meta[property="og:locale"]'),'content','en_US');
-bindLabel(document.querySelector('meta[property="og:locale:alternate"]'),'content','ru_RU');
+bindLabel(document.querySelector('meta[name=description]'),'content','A map of Roman Dudnikov’s monophenomenalism connecting concepts, sections of the original works, the Working Map and articles on Phenomenon.','Карта смыслов монофеноменализма Романа Дудникова. Понятия и связи между ними, разделы исходных работ, «Рабочая карта» и статьи сайта «Явление».');
+bindLabel(document.querySelector('meta[name=author]'),'content','Roman Dudnikov','Роман Дудников');
+bindLabel(document.querySelector('link[rel=canonical]'),'href','https://prostostone.github.io/map/en.html','https://prostostone.github.io/map/');
+bindLabel(document.querySelector('link[rel=help]'),'href','https://prostostone.github.io/map/text/en/','https://prostostone.github.io/map/text/');
+bindLabel(document.querySelector('link[rel=help]'),'title','Reading the map and checking sources','Как читать карту и проверять источники');
+bindLabel(document.querySelector('meta[property="og:locale"]'),'content','en_US','ru_RU');
+bindLabel(document.querySelector('meta[property="og:locale:alternate"]'),'content','ru_RU','en_US');
 const instructions={
  brand:'Reset the view',search:'Search the map',thesisBtn:'Five theses of the model',
  library:'Browse texts',saved:'Bookmarks',
@@ -1392,8 +1391,8 @@ function switchLanguage(){
  });
  content.scrollTop=position*(content.scrollHeight-content.clientHeight);
  const url=new URL(location.href);
- if(isEnglish)url.searchParams.set('lang','en');
- else url.searchParams.delete('lang');
+ url.pathname=isEnglish?'/map/en.html':'/map/';
+ url.searchParams.delete('lang');
  try{history.replaceState(history.state,'',url)}catch{}
  invalidate();
 }
@@ -2602,7 +2601,7 @@ small.addEventListener('change',()=>{
  if(!localView&&!highlight&&zoom===(small.matches?1.25:1.5))zoom=homeZoom();
  showPanel(!small.matches);
 });
-applyLanguage(new URLSearchParams(location.search).get('lang')==='en');
+applyLanguage(location.pathname==='/map/en.html'||new URLSearchParams(location.search).get('lang')==='en');
 byId('language').onclick=switchLanguage;
 showDetails(selected);showPanel(!small.matches);
 // Links from the text index open a specific node without changing the map's reading order.

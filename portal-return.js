@@ -3,7 +3,7 @@
   'use strict';
   var origin=location.origin;
   var project=/^\/(?:Monophenomenalism|map|yavlenie|second-reading|Justresearch)(?:\/|$)/;
-  var portal=/^\/(?:index\.html)?$/;
+  var portal=/^\/(?:index\.html|en\/?|en\/index\.html)?$/;
   var alias=/^\/projects\/(?:index\.html)?$/;
   var isPortal=portal.test(location.pathname);
   function localURL(value){
@@ -38,11 +38,11 @@
     else if(prior.searchParams.get('q')){
       // Same-origin referrers retain the query (but omit fragments).
       // The history path below still restores the original entry exactly.
-      var searched=new URL(origin+'/');
+      var searched=new URL(origin+(portal.test(prior.pathname)&&/^\/en(?:\/|$)/.test(prior.pathname)?'/en/':english?'/en/':'/'));
       searched.search=prior.search;
-      searched.hash=english?'en':'ru';
+      searched.hash='';
       link.href=searched.href;
-    }else link.href=origin+'/'+(english?'#en':'');
+    }else link.href=origin+(portal.test(prior.pathname)&&/^\/en(?:\/|$)/.test(prior.pathname)?'/en/':english?'/en/':'/');
   }
   link.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   language();

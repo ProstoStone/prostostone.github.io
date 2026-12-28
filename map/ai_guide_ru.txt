@@ -13,7 +13,7 @@
 Узлы и пояснения ко всем связям — https://prostostone.github.io/map/llms.txt
 Данные графа — https://prostostone.github.io/map/map-data.json
 English guide — https://prostostone.github.io/map/ai_guide_en.txt
-English map — https://prostostone.github.io/map/?lang=en
+English map — https://prostostone.github.io/map/en.html
 
 Как различать источники
 

@@ -1,5 +1,6 @@
 AI AND CRAWLER READING GUIDE
 Root index: https://prostostone.github.io/
+English portal: https://prostostone.github.io/en/
 Author of the original philosophical works: Roman Dudnikov (Роман Дудников).
 English version. Russian version: https://prostostone.github.io/ai_guide_ru.txt
 
@@ -67,7 +68,7 @@ ROOT INDEX:
 https://prostostone.github.io/llms.txt
 
 INTERACTIVE SEMANTIC MAP — NAVIGATION AID, NOT A PRIMARY SOURCE
-Map: https://prostostone.github.io/map/?lang=en
+Map: https://prostostone.github.io/map/en.html
 Text version: https://prostostone.github.io/map/text/en/
 English index: https://prostostone.github.io/map/llms-en.txt
 English graph data: https://prostostone.github.io/map/map-data-en.json

@@ -64,14 +64,14 @@ The map graph data — {len(nodes)} nodes, their titles and descriptions, {len(e
 You may copy, modify, distribute and use these data, including commercially, without asking permission or providing attribution. A source link is welcome but not required.
 This applies only to the map graph data. It does not apply to the three official philosophical works, articles on the Phenomenon website, software code, interface, design or fonts.
 
-Interactive map — {HOME}?lang=en
+Interactive map — {HOME}en.html
 Text version — {HOME}text/en/
 Guide to sources and interpretation — {HOME}ai_guide_en.txt
 Graph data — {HOME}map-data-en.json
 Russian index — {HOME}llms.txt
 
 ## Reading the map
-Choose a node and follow the source link to check its wording. Each node ID opens a panel, for example {HOME}?lang=en#node=p6.6
+Choose a node and follow the source link to check its wording. Each node ID opens a panel, for example {HOME}en.html#node=p6.6
 The adopted starting position and the limits of justification within experiencing have different statuses. Distinguish the author's claims from summaries, applications and interpretations. Arrows connect nodes for navigation. Distance, direction and path length do not establish causal order, chronology or proof.
 
 ## Official editions
@@ -88,7 +88,7 @@ The adopted starting position and the limits of justification within experiencin
 Starting Again is an article draft represented here by a summary.
 
 ## All projects
-- Project catalogue — {PROJECTS}#en
+- Project catalogue — {PROJECTS}en/
 - Whole-project machine index — {ROOT_INDEX}
 
 ## Concepts, works and model topics"""
@@ -106,7 +106,7 @@ Starting Again is an article draft represented here by a summary.
 Текстовая версия — {HOME}text/
 Инструкция для ИИ — {HOME}ai_guide_ru.txt
 Структурированные данные — {HOME}map-data.json
-English map — {HOME}?lang=en
+English map — {HOME}en.html
 English index — {HOME}llms-en.txt
 English guide — {HOME}ai_guide_en.txt
 
@@ -159,7 +159,7 @@ def directory(graph, en):
     suffix = tr('', '-en')
     url = HOME + tr('text/', 'text/en/')
     other = HOME + tr('text/en/', 'text/')
-    interactive = HOME + tr('', '?lang=en')
+    interactive = HOME + tr('', 'en.html')
     works = WORKS + tr('index.html', 'index.html#en')
     essays = ESSAYS + tr('', 'en/')
     title = tr('Карта смыслов', 'Semantic map')
@@ -237,7 +237,7 @@ def directory(graph, en):
 <nav><a href="{HOME}ai_guide_{lang}.txt">{tr('Инструкция для ИИ','AI guide')}</a>
 <a href="{HOME}llms{suffix}.txt">{tr('Узлы и связи','Nodes and connections')} (TXT)</a>
 <a href="{HOME}map-data{suffix}.json">{tr('Данные','Data')} (JSON)</a>
-<a href="{PROJECTS + ('#en' if en else '')}">{tr('Все проекты','All projects')}</a></nav></footer>
+<a href="{PROJECTS + ('en/' if en else '')}">{tr('Все проекты','All projects')}</a></nav></footer>
 </body></html>
 '''
 

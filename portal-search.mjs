@@ -12,7 +12,7 @@ document.body.append(backdrop);
 const slots={ru:document.querySelector('[data-search-slot="ru"]'),en:document.querySelector('[data-search-slot="en"]')};
 const inerted=new Set();
 let opened=false,suppressFocus=false,controller;
-const portalLang=()=>location.hash==='#en'?'en':'ru';
+const portalLang=()=>location.hash==='#en'||(location.hash!=='#ru'&&/^\/en(?:\/index\.html|\/)?$/.test(location.pathname))?'en':'ru';
 const singleSlot=!(slots.ru&&slots.en);
 
 function updateControls(){

@@ -1,0 +1,48 @@
+name: Synchronize English entry pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - map/index.html
+      - scripts/build_language_entries.py
+      - .github/workflows/language-entries.yml
+  workflow_dispatch:
+concurrency:
+  group: language-entries
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pages: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Synchronize generated English pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin main
+            git reset --hard origin/main
+            python3 scripts/build_language_entries.py
+            python3 scripts/build_language_entries.py --check
+            git add -- en/index.html map/en.html
+            if git diff --cached --quiet; then
+              echo "English entry pages are current."
+              exit 0
+            fi
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Synchronize English entry pages'
+            if git push origin HEAD:main; then
+              # A GITHUB_TOKEN push alone does not trigger a branch-based Pages build.
+              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+              exit 0
+            fi
+          done
+          echo "Concurrent main updates prevented a safe generated-only push." >&2
+          exit 1

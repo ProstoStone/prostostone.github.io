@@ -7,7 +7,8 @@
 <meta name="author" content="Роман Дудников">
 <link rel="canonical" href="https://prostostone.github.io/">
 <link rel="alternate" hreflang="ru" href="https://prostostone.github.io/">
-<link rel="alternate" hreflang="en" href="https://prostostone.github.io/">
+<link rel="alternate" hreflang="en" href="https://prostostone.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://prostostone.github.io/">
 <link rel="alternate" type="text/plain" href="https://prostostone.github.io/ai_guide_ru.txt" title="AI reading guide — Russian">
 <link rel="alternate" type="text/plain" href="https://prostostone.github.io/ai_guide_en.txt" title="AI reading guide — English">
 <link rel="alternate" type="application/json" href="https://prostostone.github.io/projects/catalog.json" title="Ecosystem catalogue">
@@ -211,7 +212,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
  #en{display:none;margin:0;padding:0;border:0}
  main:has(#en:target) #ru{display:none}
  main:has(#en:target) #en{display:block}
- main:not([data-language]):not(:has(#en:target)) .switch a[href="#ru"],main:not([data-language]):has(#en:target) .switch a[href="#en"],main[data-language="ru"] .switch a[href="#ru"],main[data-language="en"] .switch a[href="#en"]{background:#304253;color:#e7f2ff}
+ main:not([data-language]):not(:has(#en:target)) .switch a[lang="ru"],main:not([data-language]):has(#en:target) .switch a[lang="en"],main[data-language="ru"] .switch a[lang="ru"],main[data-language="en"] .switch a[lang="en"]{background:#304253;color:#e7f2ff}
 }
 @media(max-width:920px){
  main{max-width:680px;padding:20px 24px 32px}
@@ -373,9 +374,9 @@ footer a{text-decoration:underline;text-underline-offset:3px}
  0%,100%{filter:drop-shadow(0 0 5px #ffbc4788)}
  50%{filter:drop-shadow(0 0 8px #ffc654bd)}
 }
-</style><link rel="stylesheet" href="/portal-search.css?v=6"><script type="module" src="/portal-search.mjs?v=full-search"></script><script defer src="https://prostostone.github.io/portal-return.js?v=floating-20261224"></script></head>
+</style><link rel="stylesheet" href="/portal-search.css?v=6"><script type="module" src="/portal-search.mjs?v=locale-entry-1"></script><script defer src="https://prostostone.github.io/portal-return.js?v=locale-entry-1"></script></head>
 <body><main>
-<nav class="top" aria-label="Возврат и язык / Back and language"><div class="switch" aria-label="Язык / Language"><a href="#ru" lang="ru">Русский</a><a href="#en" lang="en">English</a></div></nav>
+<nav class="top" aria-label="Возврат и язык / Back and language"><div class="switch" aria-label="Язык / Language"><a href="/" lang="ru">Русский</a><a href="/en/" lang="en">English</a></div></nav>
 
 <section class="language-view" lang="ru" id="ru" aria-labelledby="heading-ru">
   <header class="intro">
@@ -500,7 +501,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     </section>
     <div class="maps">
       <div class="branch map-branch">
-        <a class="project-card map-card" href="https://prostostone.github.io/map/?lang=en"><span class="card-top"><span class="symbol"><svg viewBox="0 0 42 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.25"><path d="M21 21 9 10m12 11 13-9M21 21 11 33m10-12 13 13M9 10l25 2M11 33l23 1" opacity=".56"/><circle cx="21" cy="21" r="5.2"/><circle cx="9" cy="10" r="3.1"/><circle cx="34" cy="12" r="3.1"/><circle cx="11" cy="33" r="3.1"/><circle cx="34" cy="34" r="3.1"/></g></svg></span><span class="arrow" aria-hidden="true">↗</span></span><span class="direction">Explore connections</span><strong class="name">Semantic Map</strong><span class="description">Interactive and text navigation through concepts, works and articles.</span></a>
+        <a class="project-card map-card" href="https://prostostone.github.io/map/en.html"><span class="card-top"><span class="symbol"><svg viewBox="0 0 42 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.25"><path d="M21 21 9 10m12 11 13-9M21 21 11 33m10-12 13 13M9 10l25 2M11 33l23 1" opacity=".56"/><circle cx="21" cy="21" r="5.2"/><circle cx="9" cy="10" r="3.1"/><circle cx="34" cy="12" r="3.1"/><circle cx="11" cy="33" r="3.1"/><circle cx="34" cy="34" r="3.1"/></g></svg></span><span class="arrow" aria-hidden="true">↗</span></span><span class="direction">Explore connections</span><strong class="name">Semantic Map</strong><span class="description">Interactive and text navigation through concepts, works and articles.</span></a>
       </div>
       <div class="branch map-branch">
         <a class="project-card objections-card" href="https://prostostone.github.io/mapobjections/" hreflang="ru"><span class="card-top"><span class="symbol"><svg viewBox="0 0 42 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-32 21 21)"><circle cx="21" cy="21" r="5"/><ellipse cx="21" cy="21" rx="19" ry="9"/><circle cx="21" cy="21" r="15" opacity=".55"/><circle cx="36" cy="15.5" r="2.6" fill="currentColor"/></g></svg></span><span class="arrow" aria-hidden="true">↗</span></span><span class="direction">Examine criticism</span><strong class="name">Map of Objections</strong><span class="description">Objections, replies and links to the original texts (in Russian).</span></a>
@@ -525,12 +526,21 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 (function(){
   'use strict';
   function language(){
-    var english=location.hash==='#en';
+    var english=location.hash==='#en'||(location.hash!=='#ru'&&/^\/en(?:\/index\.html|\/)?$/.test(location.pathname));
+    const title=english?'Monophenomenalism — Roman Dudnikov':'Монофеноменализм — Роман Дудников | Monophenomenalism';
+    const description=english?'Roman Dudnikov’s philosophical works: Monophenomenalism, Model of the Phenomenon and the Working Map in Russian and English. Semantic Map, supplementary articles and independent ChatGPT research.':'Философские работы Романа Дудникова: Монофеноменализм, Модель явления и Рабочая карта на русском и английском языках. Карта смыслов, пояснительные статьи и самостоятельные исследования ChatGPT.';
+    document.title=title;
+    document.querySelector('meta[name=description]').content=description;
+    document.querySelector('meta[name=author]').content=english?'Roman Dudnikov':'Роман Дудников';
+    document.querySelector('link[rel=canonical]').href=location.origin+(english?'/en/':'/');
+    document.querySelector('meta[property="og:title"]').content=english?'Monophenomenalism — Roman Dudnikov':'Монофеноменализм — Роман Дудников';
+    document.querySelector('meta[property="og:description"]').content=english?'Three original works and related projects: Semantic Map, supplementary explanations and independent research.':'Три основные работы и связанные проекты: карта смыслов, пояснения и самостоятельные исследования.';
+    document.querySelector('meta[property="og:url"]').content=location.origin+(english?'/en/':'/');
     document.querySelector('main').setAttribute('data-language',english?'en':'ru');
     document.documentElement.lang=english?'en':'ru';
     dispatchEvent(new Event('mf-portal-language-change'));
-    var ru=document.querySelector('.switch a[href="#ru"]');
-    var en=document.querySelector('.switch a[href="#en"]');
+    var ru=document.querySelector('.switch a[lang="ru"]');
+    var en=document.querySelector('.switch a[lang="en"]');
     ru.removeAttribute('aria-current');en.removeAttribute('aria-current');
     (english?en:ru).setAttribute('aria-current','page');
   }
@@ -575,7 +585,9 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     a.addEventListener('click',function(e){
       if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!history.replaceState)return;
       e.preventDefault();
-      history.replaceState(history.state,'',a.getAttribute('href'));
+      const next=new URL(a.href);
+      next.search=location.search;
+      history.replaceState(history.state,'',next);
       language();
       window.scrollTo(0,0);
     });

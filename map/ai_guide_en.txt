@@ -8,7 +8,7 @@ This applies only to the map graph data. It does not apply to the three official
 
 The map is a starting point for exploring the works. Choose a concept or question, read the explanation of a connection and follow the source link. Use the complete works when stating the author's position.
 
-Interactive map — https://prostostone.github.io/map/?lang=en
+Interactive map — https://prostostone.github.io/map/en.html
 Text version without JavaScript — https://prostostone.github.io/map/text/en/
 Node and connection index — https://prostostone.github.io/map/llms-en.txt
 Graph data — https://prostostone.github.io/map/map-data-en.json
@@ -38,7 +38,7 @@ https://prostostone.github.io/yavlenie/en/catalog.json
 
 How to read the graph and verify claims
 
-The map is a navigation aid with 187 nodes and 513 connections. Each node has a stable id. In the English graph, page and en point to the English edition and ru to the Russian edition. The unpublished draft has empty source fields. For example, https://prostostone.github.io/map/?lang=en#node=p6.6 opens “Why is the phenomenon one?” in § 6.6 of Monophenomenalism.
+The map is a navigation aid with 187 nodes and 513 connections. Each node has a stable id. In the English graph, page and en point to the English edition and ru to the Russian edition. The unpublished draft has empty source fields. For example, https://prostostone.github.io/map/en.html#node=p6.6 opens “Why is the phenomenon one?” in § 6.6 of Monophenomenalism.
 
 Each edges entry gives two node IDs, a description and a connection type. The section type describes the structure of a work, reference identifies a cross-reference in the text, and reading suggests a thematic connection. Check references in context.
 
@@ -47,6 +47,6 @@ Positions, sizes, distances and shortest paths help readers navigate. They do no
 Distinguish the author's wording from summaries, explanations of connections and independent reconstructions. Cite the work, edition, language, section and link you actually consulted. If the full text was unavailable, identify the material you could check. Open questions and objections can be examined independently of the author's position.
 
 All projects and primary-source hierarchy:
-https://prostostone.github.io/#en
+https://prostostone.github.io/en/
 https://prostostone.github.io/llms.txt
 https://prostostone.github.io/projects/catalog.json

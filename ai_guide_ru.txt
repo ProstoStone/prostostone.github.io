@@ -1,5 +1,6 @@
 ИНСТРУКЦИЯ ДЛЯ ИИ И ПОИСКОВЫХ СИСТЕМ
 Корневой каталог: https://prostostone.github.io/
+Английская версия портала: https://prostostone.github.io/en/
 Автор оригинальных философских работ: Роман Дудников (Roman Dudnikov).
 Основной язык инструкции: русский. Английская версия: https://prostostone.github.io/ai_guide_en.txt
 
@@ -65,7 +66,7 @@ https://prostostone.github.io/llms.txt
 ИНТЕРАКТИВНАЯ КАРТА СМЫСЛОВ — НАВИГАЦИОННЫЙ ИНСТРУМЕНТ, НЕ ПЕРВОИСТОЧНИК
 Карта: https://prostostone.github.io/map/
 Текстовая версия: https://prostostone.github.io/map/text/
-Английская версия: https://prostostone.github.io/map/?lang=en
+Английская версия: https://prostostone.github.io/map/en.html
 Текстовая версия (EN): https://prostostone.github.io/map/text/en/
 Инструкция для ИИ: https://prostostone.github.io/map/ai_guide_ru.txt
 Текстовый индекс: https://prostostone.github.io/map/llms.txt

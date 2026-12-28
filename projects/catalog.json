@@ -5,6 +5,7 @@
     "en": "Monophenomenalism ecosystem"
   },
   "home": "https://prostostone.github.io/",
+  "home_en": "https://prostostone.github.io/en/",
   "catalog": "https://prostostone.github.io/",
   "root_index": "https://prostostone.github.io/llms.txt",
   "primary_library": "https://prostostone.github.io/Monophenomenalism/",
@@ -100,7 +101,7 @@
       "descEn": "Interactive and text navigation through concepts, works and articles.",
       "urls": {
         "ru": "https://prostostone.github.io/map/",
-        "en": "https://prostostone.github.io/map/?lang=en"
+        "en": "https://prostostone.github.io/map/en.html"
       },
       "llms": {
         "ru": "https://prostostone.github.io/map/llms.txt",
