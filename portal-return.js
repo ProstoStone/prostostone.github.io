@@ -65,6 +65,13 @@
       var meditation=document.getElementById('meditate');
       if(meditation)meditation.addEventListener('click',function(){link.remove();},{once:true});
     }
+    if(/^\/objections(?:\/|$)/.test(location.pathname)){
+      var depth=0;
+      addEventListener('mf-catalog-step',function(){depth++;if(depth>=3)link.hidden=true;});
+      addEventListener('popstate',function(){depth=Math.max(0,depth-1);if(depth<3){link.hidden=false;if(!link.isConnected)document.body.appendChild(link);}});
+      css.textContent+='html body>a#mf-portal-return[hidden]{display:none!important}';
+      return;
+    }
     var startHash=location.hash;
     addEventListener('hashchange',function(){
       if(location.hash!==startHash)link.remove();
