@@ -275,6 +275,26 @@
         "second-reading",
         "ordinary-life"
       ]
+    },
+    {
+      "id": "workspace",
+      "role": "technical-documentation",
+      "ru": "Рабочее пространство",
+      "en": "Workspace",
+      "descRu": "Техническая документация, карта экосистемы, реестры и инструкции для ИИ; не философский первоисточник.",
+      "descEn": "Technical documentation, ecosystem map, registries and AI workflows; not a philosophical primary source.",
+      "urls": {
+        "ru": "https://prostostone.github.io/workspace/#lang=ru&section=start",
+        "en": "https://prostostone.github.io/workspace/#lang=en&section=start"
+      },
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "llms": {
+        "ru": "https://prostostone.github.io/workspace/llms.txt",
+        "en": "https://prostostone.github.io/workspace/llms.txt"
+      }
     }
   ],
   "root_guides": {
