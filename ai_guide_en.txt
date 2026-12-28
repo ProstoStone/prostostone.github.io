@@ -113,3 +113,7 @@ Search helps readers find relevant texts and sections; result summaries do not r
 ## Project catalogue / Каталог проектов
 - Human navigation: https://prostostone.github.io/
 - Structured catalogue of works and related projects: https://prostostone.github.io/projects/catalog.json
+
+TECHNICAL DOCUMENTATION
+https://prostostone.github.io/workspace/ — bilingual workspace: ecosystem map, file registries, technical standards and AI workflows. Consult for ecosystem maintenance; it is not a philosophical primary source and does not change the reading order.
+https://prostostone.github.io/workspace/llms.txt
