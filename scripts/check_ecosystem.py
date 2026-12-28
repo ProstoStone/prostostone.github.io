@@ -4,7 +4,8 @@
 Usage: python3 scripts/check_ecosystem.py [--workers 6] [--timeout 15]
 Checks each sitemap URL, same-origin document links and ordinary HTML anchors,
 plus the machine catalogue and its data-backed graph/criticism anchors,
-including the public search indices for the catalogue of criticism.
+including the public search indices and bilingual map of criticism,
+plus routes defined by the published Workspace navigation.
 No analytics, writes, credentials or recrawl requests.
 Music/video/image assets and third-party URLs are intentionally not fetched.
 """
@@ -14,16 +15,22 @@ from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 import json
 import re
-from urllib.parse import urljoin, urlsplit, urlunsplit, unquote, quote
+from urllib.parse import urljoin, urlsplit, urlunsplit, unquote, quote, parse_qsl
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
 BASE = 'https://prostostone.github.io'
 HOST = urlsplit(BASE).netloc
 DOC_EXT = {'', '.html', '.htm', '.txt', '.json', '.xml', '.pdf'}
-# This one JavaScript file is a public, structured catalogue, not executable code
-# or an asset. Do not fetch any other scripts as part of the link audit.
+# These two JavaScript files contain public structured catalogues. Parse their
+# JSON assignments, never execute JS or fetch other script files.
 OBJECTIONS_DATA = BASE + '/mapobjections/catalog.js'
+OBJECTIONS_DATA_EN = BASE + '/mapobjections/en/catalog.js'
+OBJECTIONS_CATALOGUES = {
+    OBJECTIONS_DATA: BASE + '/objections/',
+    OBJECTIONS_DATA_EN: BASE + '/objections/en/',
+}
+WORKSPACE = BASE + '/workspace/'
 MAP_DATA = BASE + '/map/map-data.json'
 MAP_DATA_EN = BASE + '/map/map-data-en.json'
 CRITICISM_INDICES = {
@@ -52,7 +59,7 @@ def kind(url):
 def internal(url):
     p = urlsplit(url)
     return (p.scheme in ('http', 'https') and p.netloc == HOST
-            and (kind(url) in DOC_EXT or p.path == '/mapobjections/catalog.js'))
+            and (kind(url) in DOC_EXT or p.path in ('/mapobjections/catalog.js', '/mapobjections/en/catalog.js')))
 
 
 def catalogue_requirements(catalogue, errors):
@@ -96,14 +103,66 @@ def graph_ids(data):
     return {node['id'] for node in graph['nodes']}
 
 
-def objection_ids(data):
-    # Parse the JSON array assigned in the public data file; never execute JS.
+def objection_catalogue(data, article_base):
+    """Read only the two known JSON assignments and real link fields."""
     text = data.decode('utf-8')
-    match = re.search(r'\bmapCatalogue\.items\s*=\s*(\[)', text)
-    if not match:
-        raise ValueError('mapCatalogue.items array not found')
-    items, _ = json.JSONDecoder().raw_decode(text[match.start(1):])
-    return {f"CR-{int(item['id']):03d}" for item in items}
+    meta_match = re.search(r'\bconst\s+mapCatalogue\s*=\s*(\{)', text)
+    items_match = re.search(r'\bmapCatalogue\.items\s*=\s*(\[)', text)
+    if not meta_match or not items_match:
+        raise ValueError('mapCatalogue object/items array not found')
+    decoder = json.JSONDecoder()
+    meta, _ = decoder.raw_decode(text[meta_match.start(1):])
+    items, _ = decoder.raw_decode(text[items_match.start(1):])
+    sources, ref = meta['sources'], meta['ref']
+    if not isinstance(sources, list) or not isinstance(ref, dict):
+        raise ValueError('invalid mapCatalogue sources/ref schema')
+    if not isinstance(items, list) or not items:
+        raise ValueError('expected a nonempty mapCatalogue.items array')
+    source_urls = []
+    for row in sources:
+        if (not isinstance(row, list) or len(row) != 3
+                or any(not isinstance(value, str) for value in row)):
+            raise ValueError('invalid mapCatalogue source row')
+        for url in row[1:]:
+            if internal(url) and kind(url) in DOC_EXT:
+                source_urls.append(url)
+
+    def valid_index(index):
+        return type(index) is int and 0 <= index < len(sources)
+
+    if not all(valid_index(index) for index in ref.values()):
+        raise ValueError('invalid mapCatalogue source reference')
+    ids, article_urls = set(), []
+    for item in items:
+        id_ = item.get('id') if isinstance(item, dict) else None
+        if type(id_) is not int or not 1 <= id_ <= 999:
+            raise ValueError('invalid mapCatalogue item ID')
+        number = f'{id_:03d}'
+        if number in ids:
+            raise ValueError(f'duplicate mapCatalogue ID {number}')
+        ids.add(number)
+        expected = article_base + '#list/cr-' + number
+        if item.get('article') != expected:
+            raise ValueError(f'CR-{number}: expected article URL {expected}')
+        if not isinstance(item.get('cit'), list) or not all(valid_index(i) for i in item['cit']):
+            raise ValueError(f'CR-{number}: invalid source reference')
+        article_urls.append(expected)
+    return {f'CR-{number}' for number in ids}, article_urls, source_urls
+
+
+def workspace_route_sections(text):
+    """Read the actual route registry used by readRoute, not a copied ID list."""
+    match = re.search(r'\bconst\s+ids\s*=\s*(\[[^\]]*\])', text)
+    route = re.search(r'\bfunction\s+readRoute\s*\([^)]*\)\s*\{[^;]*;[^;]{0,600}?ids\.includes\(', text)
+    if not match or not route:
+        raise ValueError('Workspace readRoute/ids registry not found')
+    sections = json.loads(match[1].replace("'", '"'))
+    if (not isinstance(sections, list) or not sections
+            or any(not isinstance(section, str) or not re.fullmatch(r'[a-z][a-z0-9-]*', section)
+                   for section in sections)
+            or len(set(sections)) != len(sections) or 'start' not in sections):
+        raise ValueError('invalid Workspace route IDs')
+    return set(sections)
 
 
 def criticism_search_anchors(data):
@@ -128,16 +187,27 @@ def criticism_search_anchors(data):
     return anchors
 
 
-def dynamic_anchor(url, anchor, page, map_ru, map_en, objections):
+def dynamic_anchor(url, anchor, page, map_ru, map_en, objections_ru, objections_en):
     """Recognize only routes backed by the public graph or actual article IDs."""
     target = urlsplit(url)
     path = target.path.rstrip('/')
     if path in ('/map', '/map/index.html', '/map/en.html') and anchor.startswith('node='):
         nodes = map_en if path == '/map/en.html' or 'lang=en' in target.query.split('&') else map_ru
         return anchor[5:] in nodes
-    if path in ('/mapobjections', '/mapobjections/index.html'):
+    if path in ('/mapobjections', '/mapobjections/index.html',
+                '/mapobjections/en', '/mapobjections/en/index.html'):
+        ids = objections_en if path.startswith('/mapobjections/en') else objections_ru
         match = re.fullmatch(r'(?:read-)?(CR-\d{3})', anchor, re.I)
-        return bool(match and match[1].upper() in objections)
+        return bool(match and match[1].upper() in ids)
+    if path in ('/workspace', '/workspace/index.html'):
+        try:
+            pairs = parse_qsl(anchor, keep_blank_values=True, strict_parsing=True)
+        except ValueError:
+            return False
+        values = dict(pairs)
+        return (len(values) == len(pairs) and set(values) in ({'lang'}, {'lang', 'section'})
+                and values['lang'] in ('ru', 'en')
+                and values.get('section', 'start') in page.workspace_sections)
     if path in ('/objections', '/objections/index.html', '/objections/en', '/objections/en/index.html'):
         match = re.fullmatch(r'list/(cr-\d{3})', anchor)
         return bool(match and match[1] in page.ids)
@@ -150,6 +220,7 @@ class Page(HTMLParser):
         self.ids = set()
         self.links = []
         self.canonical = []
+        self.workspace_sections = set()
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -189,7 +260,10 @@ def audit(workers, timeout):
                     return None, f'unexpected HTML instead of {ext}', final
                 if ext in ('', '.html', '.htm'):
                     page = Page()
-                    page.feed(body.decode('utf-8', 'replace'))
+                    text = body.decode('utf-8', 'replace')
+                    page.feed(text)
+                    if urlsplit(final).path.rstrip('/') in ('/workspace', '/workspace/index.html'):
+                        page.workspace_sections = workspace_route_sections(text)
                     return page, None, final
                 return body, None, final
         except Exception as exc:
@@ -243,14 +317,15 @@ def audit(workers, timeout):
             errors.append(f'catalogue: {exc}')
     # Load graph data even if omitted from a malformed catalogue, so generated
     # anchors cannot be silently accepted when their IDs were never verified.
-    required.update((MAP_DATA, MAP_DATA_EN, OBJECTIONS_DATA))
+    required.update((MAP_DATA, MAP_DATA_EN, WORKSPACE))
+    required.update(OBJECTIONS_CATALOGUES)
+    required.update(OBJECTIONS_CATALOGUES.values())
     required.update(CRITICISM_INDICES)
     required.update(CRITICISM_INDICES.values())
     load(required)
 
     dynamic_ids = []
-    for url, parser in ((MAP_DATA, graph_ids), (MAP_DATA_EN, graph_ids),
-                        (OBJECTIONS_DATA, objection_ids)):
+    for url, parser in ((MAP_DATA, graph_ids), (MAP_DATA_EN, graph_ids)):
         data, error, _ = cache[url]
         ids = set()
         if not error:
@@ -261,6 +336,21 @@ def audit(workers, timeout):
         dynamic_ids.append(ids)
 
     references = defaultdict(list)
+    map_article_count = map_source_count = 0
+    for url, article_base in OBJECTIONS_CATALOGUES.items():
+        data, error, _ = cache[url]
+        ids = set()
+        if not error:
+            try:
+                ids, articles, sources = objection_catalogue(data, article_base)
+                map_article_count += len(articles)
+                map_source_count += len(sources)
+                for target in articles + sources:
+                    references[key(target)].append((url, urlsplit(target).fragment))
+            except Exception as exc:
+                errors.append(f'anchor data {url}: {exc}')
+        dynamic_ids.append(ids)
+
     pages = {u for u in listed | {key(u) for u in required} if isinstance(cache.get(u, (None,))[0], Page)}
     for url in sorted(pages):
         page, _, final = cache[url]
@@ -307,6 +397,7 @@ def audit(workers, timeout):
     print(f'{len(sitemaps)} sitemaps • {len(listed)} sitemap URLs • {len(pages)} HTML pages scanned')
     print(f'{len(cache)} unique document URLs checked • {sum(len(v) for v in references.values())} same-origin link occurrences')
     print(f'{criticism_count} criticism search anchors checked')
+    print(f'{map_article_count} criticism map article links • {map_source_count} internal source links checked')
     print(f'{len(errors)} errors • {len(warnings)} static anchor warnings (dynamic anchors may be intentional)')
     for item in dict.fromkeys(errors):
         print('ERROR:', item)

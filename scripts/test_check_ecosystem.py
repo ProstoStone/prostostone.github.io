@@ -13,13 +13,22 @@ class CheckerTests(TestCase):
             'projects': [{'id': f'other-{i}'} for i in range(8)]
         }
 
+    def map_catalogue(self, ids, target, sources=None):
+        sources = sources or []
+        meta = {'sources': sources, 'ref': {}}
+        items = [{'id': i, 'article': target + f'#list/cr-{i:03d}', 'cit': []}
+                 for i in ids]
+        return ('const mapCatalogue = ' + json.dumps(meta) + ';\n' +
+                'mapCatalogue.items = ' + json.dumps(items) + ';').encode()
+
     def test_catalogue_expands_with_links_and_relations(self):
         c = self.catalogue()
         c['projects'][0].update({
             'related': ['model'],
             'pdf': {'ru': checker.BASE + '/primary.pdf'},
             'graph_data': {'ru': checker.MAP_DATA, 'en': checker.MAP_DATA_EN},
-            'data': {'ru': checker.OBJECTIONS_DATA, 'format': 'JavaScript catalogue'},
+            'data': {'ru': checker.OBJECTIONS_DATA, 'en': checker.OBJECTIONS_DATA_EN,
+                     'format': 'JavaScript catalogue'},
             'text_urls': {'ru': checker.BASE + '/map/text/'},
             'urls': [checker.BASE + '/music.mp3', 'https://other.invalid/doc.pdf'],
             'other': checker.BASE + '/unrelated.json',
@@ -28,7 +37,7 @@ class CheckerTests(TestCase):
         errors = []
         self.assertEqual(checker.catalogue_requirements(c, errors), {
             checker.BASE + '/primary.pdf', checker.MAP_DATA, checker.MAP_DATA_EN,
-            checker.OBJECTIONS_DATA, checker.BASE + '/map/text/',
+            checker.OBJECTIONS_DATA, checker.OBJECTIONS_DATA_EN, checker.BASE + '/map/text/',
             c['primary_catalog']
         })
         self.assertEqual(errors, [])
@@ -91,8 +100,10 @@ class CheckerTests(TestCase):
                 body = json.dumps(self.catalogue()).encode()
             elif url in (checker.MAP_DATA, checker.MAP_DATA_EN):
                 body = b'{"nodes":[]}'
-            elif url == checker.OBJECTIONS_DATA:
-                body = b'mapCatalogue.items = [];'
+            elif url in checker.OBJECTIONS_CATALOGUES:
+                body = self.map_catalogue([1], checker.OBJECTIONS_CATALOGUES[url])
+            elif url == checker.WORKSPACE:
+                body = b"<script>const ids=['start']; function readRoute(hash){const p=new URLSearchParams(hash.slice(1));return {section:ids.includes(p.get('section'))?p.get('section'):'start'}}</script>"
             elif url in checker.CRITICISM_INDICES:
                 body = b'[["001","title","keywords",[]]]'
             elif url == checker.BASE + '/objections/':
@@ -114,13 +125,53 @@ class CheckerTests(TestCase):
         self.assertEqual(urls.count(checker.BASE + '/objections/'), 1)
         self.assertEqual(urls.count(checker.BASE + '/objections/en/'), 1)
 
+    def test_bilingual_map_catalogue_exact_articles_and_known_sources(self):
+        target = checker.BASE + '/objections/en/'
+        source = checker.BASE + '/Monophenomenalism/model_en-2.html#consequence-1-1'
+        data = self.map_catalogue([2, 205], target, [
+            ['primary', source, 'https://github.com/pinned'],
+            ['excluded', checker.BASE + '/music.mp3', ''],
+            ['external', 'https://other.invalid/doc.pdf', ''],
+        ])
+        ids, articles, sources = checker.objection_catalogue(data, target)
+        self.assertEqual(ids, {'CR-002', 'CR-205'})
+        self.assertEqual(articles, [target + '#list/cr-002', target + '#list/cr-205'])
+        self.assertEqual(sources, [source])
+        self.assertFalse(checker.internal(checker.BASE + '/mapobjections/en/map.js'))
+        for invalid in (
+            self.map_catalogue([2, 2], target),
+            data.replace(b'#list/cr-002', b'#list/cr-003'),
+            data.replace(b'/objections/en/', b'/objections/'),
+            data.replace(b'"cit": []', b'"cit": [999]'),
+        ):
+            with self.assertRaises(ValueError):
+                checker.objection_catalogue(invalid, target)
+
+    def test_workspace_routes_follow_published_ids(self):
+        page = checker.Page()
+        page.workspace_sections = checker.workspace_route_sections(
+            "const ids=['start','some-new-section']; function readRoute(hash){"
+            "const p=new URLSearchParams(hash.slice(1));return {lang:p.get('lang')==='en'?'en':'ru',"
+            "section:ids.includes(p.get('section'))?p.get('section'):'start'}}")
+        check = lambda anchor: checker.dynamic_anchor(checker.WORKSPACE, anchor, page, set(), set(), set(), set())
+        for good in ('lang=ru&section=start', 'lang=en&section=some-new-section',
+                     'lang=en', 'lang=ru'):
+            self.assertTrue(check(good), good)
+        for bad in ('lang=en&section=absent', 'lang=xx&section=start',
+                    'lang=en&section=start&section=absent', 'lang=en&junk=start',
+                    'lang=en&section=', 'lang=en&broken', 'section=start'):
+            self.assertFalse(check(bad), bad)
+        with self.assertRaises(ValueError):
+            checker.workspace_route_sections("const ids=['start'];")
+
     def test_exact_dynamic_ids_only(self):
         page = checker.Page()
         page.feed('<details id="cr-126"></details>')
         ru = checker.graph_ids(b'{"nodes":[{"id":"ru-node"}]}')
         en = checker.graph_ids(b'{"nodes":[{"id":"en-node"}]}')
-        cr = checker.objection_ids(b'const mapCatalogue = {}; mapCatalogue.items = [{"id":126}];')
-        check = lambda path, anchor: checker.dynamic_anchor(checker.BASE + path, anchor, page, ru, en, cr)
+        cr_ru, _, _ = checker.objection_catalogue(self.map_catalogue([126], checker.BASE + '/objections/'), checker.BASE + '/objections/')
+        cr_en, _, _ = checker.objection_catalogue(self.map_catalogue([127], checker.BASE + '/objections/en/'), checker.BASE + '/objections/en/')
+        check = lambda path, anchor: checker.dynamic_anchor(checker.BASE + path, anchor, page, ru, en, cr_ru, cr_en)
         self.assertTrue(check('/map/', 'node=ru-node'))
         self.assertTrue(check('/map/?lang=en', 'node=en-node'))
         self.assertTrue(check('/map/en.html', 'node=en-node'))
@@ -128,6 +179,9 @@ class CheckerTests(TestCase):
         self.assertTrue(check('/mapobjections/', 'read-CR-126'))
         self.assertTrue(check('/mapobjections/', 'CR-126'))
         self.assertFalse(check('/mapobjections/', 'read-CR-999'))
+        self.assertFalse(check('/mapobjections/en/', 'CR-126'))
+        self.assertTrue(check('/mapobjections/en/', 'read-CR-127'))
+        self.assertFalse(check('/mapobjections/', 'CR-127'))
         self.assertTrue(check('/objections/en/', 'list/cr-126'))
         self.assertFalse(check('/objections/en/', 'list/cr-999'))
 
