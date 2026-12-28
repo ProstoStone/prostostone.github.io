@@ -131,16 +131,19 @@
       "role": "objections-and-replies",
       "ru": "Карта возражений",
       "en": "Map of Objections",
-      "descRu": "Возражения, ответы и ссылки на исходные тексты. Русскоязычный навигационный материал, не первоисточник.",
-      "descEn": "Objections, replies and links to the original texts. Russian-language navigation material, not a primary source.",
+      "descRu": "Возражения, ответы и ссылки на исходные тексты. Двуязычный навигационный материал, не первоисточник.",
+      "descEn": "Objections, replies and links to the original texts. Bilingual navigation material, not a primary source.",
       "urls": {
-        "ru": "https://prostostone.github.io/mapobjections/"
+        "ru": "https://prostostone.github.io/mapobjections/",
+        "en": "https://prostostone.github.io/mapobjections/en/"
       },
       "languages": [
-        "ru"
+        "ru",
+        "en"
       ],
       "data": {
         "ru": "https://prostostone.github.io/mapobjections/catalog.js",
+        "en": "https://prostostone.github.io/mapobjections/en/catalog.js",
         "format": "JavaScript catalogue"
       },
       "related": [

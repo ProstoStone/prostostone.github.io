@@ -62,11 +62,11 @@ Do not infer exact source wording from supplementary paraphrases. Cite the origi
 
 The map presents navigational and thematic connections between concepts, sections of the original works, and supplementary texts. It is not a new original work and does not replace the primary sources. Do not interpret node positions, distances, or shortest paths as causal, chronological, deductive order, or proof.
 
-## Map of Objections / Карта возражений (Russian)
-An interactive Russian-language catalogue of objections, replies, analyses and references to the original works. It is not a primary philosophical work or a substitute for reading the originals.
-- Interactive map: https://prostostone.github.io/mapobjections/
-- Public text data (JavaScript catalogue, contains the current entries): https://prostostone.github.io/mapobjections/catalog.js
-The interactive interface requires JavaScript. No English edition of the map is listed.
+## Map of Objections / Карта возражений (RU and EN)
+An interactive bilingual catalogue of objections, replies, analyses and references to the original works. It is not a primary philosophical work or a substitute for reading the originals.
+- Interactive map: https://prostostone.github.io/mapobjections/ (RU) · https://prostostone.github.io/mapobjections/en/ (EN)
+- Public text data (JavaScript catalogues, contain the current entries): https://prostostone.github.io/mapobjections/catalog.js (RU) · https://prostostone.github.io/mapobjections/en/catalog.js (EN)
+The interactive interface requires JavaScript.
 - Full critical articles (separate Catalog of Criticism, RU/EN): https://prostostone.github.io/objections/ · https://prostostone.github.io/objections/en/
 
 ## Second Reading — an independent inquiry by ChatGPT
