@@ -247,8 +247,8 @@
     {
       "id": "search",
       "role": "source-search",
-      "ru": "Поиск по работам",
-      "en": "Search the works",
+      "ru": "Задай вопрос",
+      "en": "Ask a Question",
       "descRu": "Быстрый переход от вопросов к разделам первоисточников и связанным материалам. Поисковый инструмент, не отдельное философское исследование.",
       "descEn": "Question-based navigation to primary-source sections and related materials. A search tool, not a separate philosophical work or research project.",
       "urls": {
@@ -273,7 +273,8 @@
         "working-map",
         "phenomenon",
         "second-reading",
-        "ordinary-life"
+        "ordinary-life",
+        "criticism-catalogue"
       ]
     },
     {
