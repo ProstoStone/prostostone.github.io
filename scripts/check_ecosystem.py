@@ -3,7 +3,8 @@
 
 Usage: python3 scripts/check_ecosystem.py [--workers 6] [--timeout 15]
 Checks each sitemap URL, same-origin document links and ordinary HTML anchors,
-plus the machine catalogue. No analytics, writes, credentials or recrawl requests.
+plus the machine catalogue and its data-backed graph/criticism anchors.
+No analytics, writes, credentials or recrawl requests.
 Music/video/image assets and third-party URLs are intentionally not fetched.
 """
 import argparse
@@ -11,6 +12,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 import json
+import re
 from urllib.parse import urljoin, urlsplit, urlunsplit, unquote, quote
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
@@ -18,6 +20,16 @@ from xml.etree import ElementTree as ET
 BASE = 'https://prostostone.github.io'
 HOST = urlsplit(BASE).netloc
 DOC_EXT = {'', '.html', '.htm', '.txt', '.json', '.xml', '.pdf'}
+# This one JavaScript file is a public, structured catalogue, not executable code
+# or an asset. Do not fetch any other scripts as part of the link audit.
+OBJECTIONS_DATA = BASE + '/mapobjections/catalog.js'
+MAP_DATA = BASE + '/map/map-data.json'
+MAP_DATA_EN = BASE + '/map/map-data-en.json'
+WORK_IDS = {'monophenomenalism', 'model', 'working-map'}
+TOP_URLS = ('home', 'home_en', 'catalog', 'root_index', 'primary_library',
+            'root_guides', 'primary_index', 'primary_catalog', 'publication_catalogs')
+RECORD_URLS = ('urls', 'txt', 'pdf', 'llms', 'guides', 'local_reading_edition',
+               'text_urls', 'graph_data', 'data', 'full_html')
 
 
 def key(url):
@@ -34,7 +46,75 @@ def kind(url):
 
 def internal(url):
     p = urlsplit(url)
-    return p.scheme in ('http', 'https') and p.netloc == HOST and kind(url) in DOC_EXT
+    return (p.scheme in ('http', 'https') and p.netloc == HOST
+            and (kind(url) in DOC_EXT or p.path == '/mapobjections/catalog.js'))
+
+
+def catalogue_requirements(catalogue, errors):
+    """Validate identities and relationships; only collect known document URL fields."""
+    works, projects = catalogue['works'], catalogue['projects']
+    records = works + projects
+    item_ids = [record['id'] for record in records]
+    if any(not isinstance(i, str) or not i.strip() for i in item_ids):
+        errors.append('catalogue: empty or invalid project ID')
+        return set()
+    ids = set(item_ids)
+    if {w['id'] for w in works} != WORK_IDS or len(works) != len(WORK_IDS):
+        errors.append('catalogue: unexpected original work IDs')
+    if len(ids) != len(records):
+        errors.append('catalogue: duplicate project IDs')
+    urls = set()
+
+    def collect(value):
+        if isinstance(value, str) and internal(value):
+            urls.add(value)
+        elif isinstance(value, dict):
+            for part in value.values():
+                collect(part)
+        elif isinstance(value, list):
+            for part in value:
+                collect(part)
+
+    for field in TOP_URLS:
+        collect(catalogue.get(field))
+    for record in records:
+        for field in RECORD_URLS:
+            collect(record.get(field))
+        for related in record.get('related', []):
+            if related not in ids:
+                errors.append(f'catalogue: unknown relation {related}')
+    return urls
+
+
+def graph_ids(data):
+    graph = json.loads(data)
+    return {node['id'] for node in graph['nodes']}
+
+
+def objection_ids(data):
+    # Parse the JSON array assigned in the public data file; never execute JS.
+    text = data.decode('utf-8')
+    match = re.search(r'\bmapCatalogue\.items\s*=\s*(\[)', text)
+    if not match:
+        raise ValueError('mapCatalogue.items array not found')
+    items, _ = json.JSONDecoder().raw_decode(text[match.start(1):])
+    return {f"CR-{int(item['id']):03d}" for item in items}
+
+
+def dynamic_anchor(url, anchor, page, map_ru, map_en, objections):
+    """Recognize only routes backed by the public graph or actual article IDs."""
+    target = urlsplit(url)
+    path = target.path.rstrip('/')
+    if path in ('/map', '/map/index.html', '/map/en.html') and anchor.startswith('node='):
+        nodes = map_en if path == '/map/en.html' or 'lang=en' in target.query.split('&') else map_ru
+        return anchor[5:] in nodes
+    if path in ('/mapobjections', '/mapobjections/index.html'):
+        match = re.fullmatch(r'(?:read-)?(CR-\d{3})', anchor, re.I)
+        return bool(match and match[1].upper() in objections)
+    if path in ('/objections', '/objections/index.html', '/objections/en', '/objections/en/index.html'):
+        match = re.fullmatch(r'list/(cr-\d{3})', anchor)
+        return bool(match and match[1] in page.ids)
+    return False
 
 
 class Page(HTMLParser):
@@ -78,7 +158,7 @@ def audit(workers, timeout):
                 ct = response.headers.get('Content-Type', '')
                 body = response.read(8 * 1024 * 1024) if not head else b''
                 final = response.geturl()
-                if 'text/html' in ct and ext in ('.txt', '.pdf', '.json', '.xml'):
+                if 'text/html' in ct and ext in ('.txt', '.pdf', '.json', '.xml', '.js'):
                     return None, f'unexpected HTML instead of {ext}', final
                 if ext in ('', '.html', '.htm'):
                     page = Page()
@@ -131,21 +211,25 @@ def audit(workers, timeout):
     if not manifest_error:
         try:
             catalogue = json.loads(manifest_data)
-            ids = {w['id'] for w in catalogue['works']} | {p['id'] for p in catalogue['projects']}
-            if len(catalogue['works']) != 3 or len(catalogue['projects']) != 4 or len(ids) != 7:
-                errors.append('catalogue: unexpected or duplicate project IDs')
-            required.update(catalogue.get('root_guides', {}).values())
-            if catalogue.get('primary_index'):
-                required.add(catalogue['primary_index'])
-            for record in catalogue['works'] + catalogue['projects']:
-                for field in ('urls', 'txt', 'llms', 'guides', 'local_reading_edition'):
-                    required.update(record.get(field, {}).values())
-                for related in record.get('related', []):
-                    if related not in ids:
-                        errors.append(f'catalogue: unknown relation {related}')
+            required.update(catalogue_requirements(catalogue, errors))
         except Exception as exc:
             errors.append(f'catalogue: {exc}')
+    # Load graph data even if omitted from a malformed catalogue, so generated
+    # anchors cannot be silently accepted when their IDs were never verified.
+    required.update((MAP_DATA, MAP_DATA_EN, OBJECTIONS_DATA))
     load(required)
+
+    dynamic_ids = []
+    for url, parser in ((MAP_DATA, graph_ids), (MAP_DATA_EN, graph_ids),
+                        (OBJECTIONS_DATA, objection_ids)):
+        data, error, _ = cache[url]
+        ids = set()
+        if not error:
+            try:
+                ids = parser(data)
+            except Exception as exc:
+                errors.append(f'anchor data {url}: {exc}')
+        dynamic_ids.append(ids)
 
     references = defaultdict(list)
     pages = {u for u in listed | {key(u) for u in required} if isinstance(cache.get(u, (None,))[0], Page)}
@@ -172,8 +256,8 @@ def audit(workers, timeout):
             anchor = unquote(anchor).split(':~:', 1)[0]
             if not anchor:
                 continue  # text fragments depend on browser text matching, not HTML IDs
-            if urlsplit(final).path.rstrip('/') == '/map' and anchor.startswith('node='):
-                continue  # generated from graph IDs and checked by the map builder
+            if dynamic_anchor(final, anchor, data, *dynamic_ids):
+                continue
             if anchor not in data.ids:
                 warnings.append(f'{url}#{anchor} ← {source}: anchor not found in static HTML')
 
