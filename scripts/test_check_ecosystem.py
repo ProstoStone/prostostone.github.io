@@ -164,6 +164,35 @@ class CheckerTests(TestCase):
         with self.assertRaises(ValueError):
             checker.workspace_route_sections("const ids=['start'];")
 
+    def test_reader_generated_anchors_follow_real_heading_order_and_collisions(self):
+        script = b"""var toolbar=document.querySelector('.reading-toolbar'),themeButton=document.querySelector('.theme-toggle');
+        if(!toolbar||!themeButton)return;
+        var sectionHeadings=Array.from(document.querySelectorAll('h2,h3,h4'));
+        var counts={};
+        sectionHeadings.forEach(function(h){
+          var level=h.tagName.toLowerCase();counts[level]=(counts[level]||0)+1;
+          if(!h.id){
+            var id='mf-reader-'+level+'-'+counts[level];
+            while(document.getElementById(id))id+='-x';
+            h.id=id;
+          }
+        });
+        var articleTitle=document.querySelector('h1');
+        if(articleTitle&&!articleTitle.id)articleTitle.id='mf-reader-top';"""
+        page = checker.Page()
+        page.feed('<div class="reading-toolbar"><button class="theme-toggle"></button></div>'
+                  '<h1>Title</h1><h2 id="already">Heading</h2><h2>Second</h2>'
+                  '<span id="mf-reader-h2-2"></span><h4>Fourth</h4>')
+        page.generated_reader_ids = checker.generated_reader_ids(page, script)
+        self.assertEqual(page.generated_reader_ids, {'mf-reader-top', 'mf-reader-h2-2-x', 'mf-reader-h4-1'})
+        url = checker.BASE + '/Monophenomenalism/model-1.html'
+        check = lambda a: checker.dynamic_anchor(url, a, page, set(), set(), set(), set())
+        self.assertTrue(check('mf-reader-h2-2-x'))
+        self.assertFalse(check('mf-reader-h2-1'))
+        self.assertFalse(check('mf-reader-h4-99'))
+        with self.assertRaises(ValueError):
+            checker.generated_reader_ids(page, script.replace(b"'h2,h3,h4'", b"'h2,h3'"))
+
     def test_exact_dynamic_ids_only(self):
         page = checker.Page()
         page.feed('<details id="cr-126"></details>')

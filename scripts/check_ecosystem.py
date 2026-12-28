@@ -23,7 +23,8 @@ BASE = 'https://prostostone.github.io'
 HOST = urlsplit(BASE).netloc
 DOC_EXT = {'', '.html', '.htm', '.txt', '.json', '.xml', '.pdf'}
 # These two JavaScript files contain public structured catalogues. Parse their
-# JSON assignments, never execute JS or fetch other script files.
+# JSON assignments; the only additional allowed script is the primary reader's
+# known heading-ID generator, checked as text when its IDs are referenced.
 OBJECTIONS_DATA = BASE + '/mapobjections/catalog.js'
 OBJECTIONS_DATA_EN = BASE + '/mapobjections/en/catalog.js'
 OBJECTIONS_CATALOGUES = {
@@ -31,6 +32,8 @@ OBJECTIONS_CATALOGUES = {
     OBJECTIONS_DATA_EN: BASE + '/objections/en/',
 }
 WORKSPACE = BASE + '/workspace/'
+READER_SCRIPT = BASE + '/Monophenomenalism/reading-theme.js'
+READER_PAGE = re.compile(r'/Monophenomenalism/(?:model|monophenomenalism|working_map)(?:_en)?-[123]\.html')
 MAP_DATA = BASE + '/map/map-data.json'
 MAP_DATA_EN = BASE + '/map/map-data-en.json'
 CRITICISM_INDICES = {
@@ -59,7 +62,8 @@ def kind(url):
 def internal(url):
     p = urlsplit(url)
     return (p.scheme in ('http', 'https') and p.netloc == HOST
-            and (kind(url) in DOC_EXT or p.path in ('/mapobjections/catalog.js', '/mapobjections/en/catalog.js')))
+            and (kind(url) in DOC_EXT or p.path in ('/mapobjections/catalog.js', '/mapobjections/en/catalog.js',
+                         urlsplit(READER_SCRIPT).path)))
 
 
 def catalogue_requirements(catalogue, errors):
@@ -187,6 +191,46 @@ def criticism_search_anchors(data):
     return anchors
 
 
+def generated_reader_ids(page, script):
+    """Mirror only the verified reader algorithm, with every real heading counted."""
+    code = re.sub(r'\s+', '', script.decode('utf-8'))
+    algorithm = """var sectionHeadings=Array.from(document.querySelectorAll('h2,h3,h4'));
+    var counts={};
+    sectionHeadings.forEach(function(h){
+      var level=h.tagName.toLowerCase();counts[level]=(counts[level]||0)+1;
+      if(!h.id){
+        var id='mf-reader-'+level+'-'+counts[level];
+        while(document.getElementById(id))id+='-x';
+        h.id=id;
+      }
+    });
+    var articleTitle=document.querySelector('h1');
+    if(articleTitle&&!articleTitle.id)articleTitle.id='mf-reader-top';"""
+    guard = """var toolbar=document.querySelector('.reading-toolbar'),themeButton=document.querySelector('.theme-toggle');
+    if(!toolbar||!themeButton)return;"""
+    if re.sub(r'\s+', '', algorithm) not in code or re.sub(r'\s+', '', guard) not in code:
+        raise ValueError('reader heading-ID algorithm changed')
+    if not {'reading-toolbar', 'theme-toggle'} <= page.classes:
+        return set()
+    occupied = set(page.element_ids)
+    generated = set()
+    counts = defaultdict(int)
+    for level, existing in page.headings:
+        if level == 'h1':
+            continue
+        counts[level] += 1
+        if not existing:
+            anchor = f'mf-reader-{level}-{counts[level]}'
+            while anchor in occupied:
+                anchor += '-x'
+            generated.add(anchor)
+            occupied.add(anchor)
+    first_title = next((existing for level, existing in page.headings if level == 'h1'), None)
+    if first_title == '':
+        generated.add('mf-reader-top')
+    return generated
+
+
 def dynamic_anchor(url, anchor, page, map_ru, map_en, objections_ru, objections_en):
     """Recognize only routes backed by the public graph or actual article IDs."""
     target = urlsplit(url)
@@ -211,6 +255,8 @@ def dynamic_anchor(url, anchor, page, map_ru, map_en, objections_ru, objections_
     if path in ('/objections', '/objections/index.html', '/objections/en', '/objections/en/index.html'):
         match = re.fullmatch(r'list/(cr-\d{3})', anchor)
         return bool(match and match[1] in page.ids)
+    if READER_PAGE.fullmatch(path):
+        return anchor in page.generated_reader_ids
     return False
 
 
@@ -221,11 +267,22 @@ class Page(HTMLParser):
         self.links = []
         self.canonical = []
         self.workspace_sections = set()
+        self.element_ids = set()
+        self.headings = []
+        self.classes = set()
+        self.scripts = []
+        self.generated_reader_ids = set()
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if a.get('id'):
             self.ids.add(a['id'])
+            self.element_ids.add(a['id'])
+        self.classes.update((a.get('class') or '').split())
+        if tag in ('h1', 'h2', 'h3', 'h4'):
+            self.headings.append((tag, a.get('id') or ''))
+        if tag == 'script' and a.get('src'):
+            self.scripts.append(a['src'])
         if tag == 'a' and a.get('name'):
             self.ids.add(a['name'])
         if tag == 'a' and a.get('href'):
@@ -375,6 +432,29 @@ def audit(workers, timeout):
         criticism_count += len(anchors)
         references[key(target)].extend((source, anchor) for anchor in sorted(anchors))
     load(references.keys())
+    # Only the actual primary reader script is eligible; do not fetch other JS.
+    reader_pages = {}
+    for url, links in references.items():
+        page, error, final = cache[url]
+        if (error or not isinstance(page, Page) or not READER_PAGE.fullmatch(urlsplit(final).path)
+                or not any(unquote(anchor).startswith('mf-reader-') and unquote(anchor) not in page.ids
+                           for _, anchor in links)):
+            continue
+        scripts = {key(urljoin(final, src)) for src in page.scripts
+                   if key(urljoin(final, src)).split('?', 1)[0] == READER_SCRIPT}
+        if len(scripts) == 1:
+            reader_pages[url] = scripts.pop()
+    load(reader_pages.values())
+    for url, script in reader_pages.items():
+        body, error, _ = cache[script]
+        if error:
+            errors.append(f'reader route data {script}: {error}')
+            continue
+        try:
+            cache[url][0].generated_reader_ids = generated_reader_ids(cache[url][0], body)
+        except Exception as exc:
+            errors.append(f'reader route data {script}: {exc}')
+
     for url in sorted(listed | {key(u) for u in required} | references.keys()):
         if url not in cache:
             continue
