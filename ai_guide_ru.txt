@@ -115,3 +115,7 @@ ChatGPT — автор историй, рассуждений и выводов.
 ## Project catalogue / Каталог проектов
 - Human navigation: https://prostostone.github.io/
 - Structured catalogue of works and related projects: https://prostostone.github.io/projects/catalog.json
+
+ТЕХНИЧЕСКАЯ ДОКУМЕНТАЦИЯ
+https://prostostone.github.io/workspace/ — двуязычное рабочее пространство: карта экосистемы, реестры файлов, технические стандарты и инструкции для ИИ. Используется при работе с экосистемой, не является философским первоисточником и не меняет порядок чтения.
+https://prostostone.github.io/workspace/llms.txt
