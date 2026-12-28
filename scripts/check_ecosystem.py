@@ -3,7 +3,8 @@
 
 Usage: python3 scripts/check_ecosystem.py [--workers 6] [--timeout 15]
 Checks each sitemap URL, same-origin document links and ordinary HTML anchors,
-plus the machine catalogue and its data-backed graph/criticism anchors.
+plus the machine catalogue and its data-backed graph/criticism anchors,
+including the public search indices for the catalogue of criticism.
 No analytics, writes, credentials or recrawl requests.
 Music/video/image assets and third-party URLs are intentionally not fetched.
 """
@@ -25,6 +26,10 @@ DOC_EXT = {'', '.html', '.htm', '.txt', '.json', '.xml', '.pdf'}
 OBJECTIONS_DATA = BASE + '/mapobjections/catalog.js'
 MAP_DATA = BASE + '/map/map-data.json'
 MAP_DATA_EN = BASE + '/map/map-data-en.json'
+CRITICISM_INDICES = {
+    BASE + '/search/data/criticism-ru.json': BASE + '/objections/',
+    BASE + '/search/data/criticism-en.json': BASE + '/objections/en/',
+}
 WORK_IDS = {'monophenomenalism', 'model', 'working-map'}
 TOP_URLS = ('home', 'home_en', 'catalog', 'root_index', 'primary_library',
             'root_guides', 'primary_index', 'primary_catalog', 'publication_catalogs')
@@ -99,6 +104,28 @@ def objection_ids(data):
         raise ValueError('mapCatalogue.items array not found')
     items, _ = json.JSONDecoder().raw_decode(text[match.start(1):])
     return {f"CR-{int(item['id']):03d}" for item in items}
+
+
+def criticism_search_anchors(data):
+    """Derive exact article IDs from the search row schema, never from text."""
+    rows = json.loads(data)
+    if not isinstance(rows, list) or not rows:
+        raise ValueError('expected a nonempty criticism row array')
+    anchors = set()
+    for number, row in enumerate(rows, 1):
+        # prepareCriticism destructures [id, title, keywords, related, summary=[]].
+        if (not isinstance(row, list) or len(row) not in (4, 5)
+                or not isinstance(row[0], str) or not re.fullmatch(r'[0-9]{3}', row[0])
+                or not isinstance(row[1], str) or not isinstance(row[2], str)
+                or any(not isinstance(part, list)
+                       or any(not isinstance(item, str) for item in part)
+                       for part in row[3:])):
+            raise ValueError(f'invalid criticism row {number}')
+        anchor = 'cr-' + row[0]
+        if anchor in anchors:
+            raise ValueError(f'duplicate criticism ID {row[0]}')
+        anchors.add(anchor)
+    return anchors
 
 
 def dynamic_anchor(url, anchor, page, map_ru, map_en, objections):
@@ -217,6 +244,8 @@ def audit(workers, timeout):
     # Load graph data even if omitted from a malformed catalogue, so generated
     # anchors cannot be silently accepted when their IDs were never verified.
     required.update((MAP_DATA, MAP_DATA_EN, OBJECTIONS_DATA))
+    required.update(CRITICISM_INDICES)
+    required.update(CRITICISM_INDICES.values())
     load(required)
 
     dynamic_ids = []
@@ -241,6 +270,20 @@ def audit(workers, timeout):
             target = urljoin(final, href)
             if internal(target):
                 references[key(target)].append((url, urlsplit(target).fragment))
+    # Search lookup constructs links from exact row IDs, not literal hrefs.
+    # Use the same cached catalogue HTML and the ordinary static ID check.
+    criticism_count = 0
+    for source, target in CRITICISM_INDICES.items():
+        data, error, _ = cache[source]
+        if error:
+            continue  # the required URL check below reports this failure
+        try:
+            anchors = criticism_search_anchors(data)
+        except Exception as exc:
+            errors.append(f'criticism index {source}: {exc}')
+            continue
+        criticism_count += len(anchors)
+        references[key(target)].extend((source, anchor) for anchor in sorted(anchors))
     load(references.keys())
     for url in sorted(listed | {key(u) for u in required} | references.keys()):
         if url not in cache:
@@ -263,6 +306,7 @@ def audit(workers, timeout):
 
     print(f'{len(sitemaps)} sitemaps • {len(listed)} sitemap URLs • {len(pages)} HTML pages scanned')
     print(f'{len(cache)} unique document URLs checked • {sum(len(v) for v in references.values())} same-origin link occurrences')
+    print(f'{criticism_count} criticism search anchors checked')
     print(f'{len(errors)} errors • {len(warnings)} static anchor warnings (dynamic anchors may be intentional)')
     for item in dict.fromkeys(errors):
         print('ERROR:', item)
