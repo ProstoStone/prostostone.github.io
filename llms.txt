@@ -100,3 +100,7 @@ The short notes are for finding passages. Cite the linked originals for Roman Du
 ## Project catalogue / Каталог проектов
 - Human navigation: https://prostostone.github.io/
 - Structured catalogue of works and related projects: https://prostostone.github.io/projects/catalog.json
+
+## Technical workspace
+- https://prostostone.github.io/workspace/ — bilingual ecosystem documentation, registries and AI workflows. Consult for technical work, not as a philosophical primary source.
+- https://prostostone.github.io/workspace/llms.txt — machine-readable workspace index.
