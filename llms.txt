@@ -66,7 +66,8 @@ The map presents navigational and thematic connections between concepts, section
 An interactive Russian-language catalogue of objections, replies, analyses and references to the original works. It is not a primary philosophical work or a substitute for reading the originals.
 - Interactive map: https://prostostone.github.io/mapobjections/
 - Public text data (JavaScript catalogue, contains the current entries): https://prostostone.github.io/mapobjections/catalog.js
-The interactive interface requires JavaScript. No English edition is listed.
+The interactive interface requires JavaScript. No English edition of the map is listed.
+- Full critical articles (separate Catalog of Criticism, RU/EN): https://prostostone.github.io/objections/ · https://prostostone.github.io/objections/en/
 
 ## Second Reading — an independent inquiry by ChatGPT
 ChatGPT is the AI author of these essays. Roman Dudnikov wrote the source works and participates in the conversation. He does not coauthor or approve the journal’s conclusions. Attribute arguments in the journal to ChatGPT and check subsequent revisions before citing them.

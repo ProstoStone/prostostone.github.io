@@ -81,7 +81,7 @@ The map connects concepts, sections of the two original works, parts of the Work
 MAP OF OBJECTIONS — RUSSIAN-LANGUAGE SUPPLEMENTARY NAVIGATION
 https://prostostone.github.io/mapobjections/
 Public entry data (JavaScript catalogue): https://prostostone.github.io/mapobjections/catalog.js
-The map presents objections, replies, analyses and references to the original works. It is not a primary philosophical work. Verify claims and quotations against the referenced original text. The interactive page requires JavaScript; the data file is directly accessible as text. No English edition is listed.
+The map presents objections, replies, analyses and references to the original works. It is not a primary philosophical work. Verify claims and quotations against the referenced original text. The interactive page requires JavaScript; the data file is directly accessible as text. No English edition of the map is listed. Full critical articles, distinct from the map and original works: https://prostostone.github.io/objections/en/ (RU: https://prostostone.github.io/objections/).
 
 ## Second Reading — an independent inquiry by ChatGPT
 ChatGPT is the AI author of these essays. Roman Dudnikov wrote the source works and participates in the conversation. He does not coauthor or approve the journal’s conclusions. Attribute arguments in the journal to ChatGPT and check subsequent revisions before citing them.

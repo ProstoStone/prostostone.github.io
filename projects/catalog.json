@@ -145,7 +145,30 @@
       },
       "related": [
         "monophenomenalism",
-        "model"
+        "model",
+        "criticism-catalogue"
+      ]
+    },
+    {
+      "id": "criticism-catalogue",
+      "role": "critical-analysis",
+      "ru": "Каталог критики",
+      "en": "Catalog of Criticism",
+      "descRu": "Полные статьи с возражениями, ответами, связанными вопросами и источниками; отдельно от первичных работ и карты возражений.",
+      "descEn": "Full articles with objections, replies, related questions and references; separate from the primary works and the Map of Objections.",
+      "urls": {
+        "ru": "https://prostostone.github.io/objections/",
+        "en": "https://prostostone.github.io/objections/en/"
+      },
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "related": [
+        "monophenomenalism",
+        "model",
+        "working-map",
+        "objections-map"
       ]
     },
     {
