@@ -8,3 +8,5 @@ Root redirect and search metadata for Monophenomenalism by Roman Dudnikov
 - `python3 scripts/build_map_indexes.py` — regenerate the map text and machine indexes from its existing graph data. Keep the two data blocks and the philosophical content unchanged unless separately approved.
 
 - `portal-return.js` — shared, conditional navigation used on project entry pages. It only creates a return link when the visitor arrived from the same-origin portal, and uses browser history for the exact return. A project may mark an existing header or toolbar with `data-portal-return-anchor` so the compact link appears there; otherwise it is docked below the header. No return link is injected for direct visits or internal page navigation.
+
+- `/workspace/` — bilingual technical documentation, ecosystem map, file registries and AI workflows; not a philosophical primary source.
