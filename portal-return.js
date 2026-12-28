@@ -2,7 +2,7 @@
 (function(){
   'use strict';
   var origin=location.origin;
-  var project=/^\/(?:Monophenomenalism|map|yavlenie|second-reading|Justresearch|objections)(?:\/|$)/;
+  var project=/^\/(?:Monophenomenalism|map|yavlenie|second-reading|Justresearch|objections|workspace)(?:\/|$)/;
   var portal=/^\/(?:index\.html|en\/?|en\/index\.html)?$/;
   var alias=/^\/projects\/(?:index\.html)?$/;
   var isPortal=portal.test(location.pathname);
