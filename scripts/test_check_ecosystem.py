@@ -55,20 +55,24 @@ class CheckerTests(TestCase):
         checker.catalogue_requirements(c, errors)
         self.assertIn('catalogue: unexpected original work IDs', errors)
 
-    def test_criticism_index_derives_only_exact_static_anchors(self):
+    def test_criticism_index_derives_exact_new_and_legacy_routes(self):
         rows = [
-            ['001', 'Title with CR-999', 'keywords', ['related'], ['summary']],
+            ['001', 'Title with CR-999', 'keywords', ['related'], ['summary'], ['map question', 'map answer']],
             ['205', 'Another title', 'keywords', []],
+            ['206', 'Legacy summary', 'keywords', [], ['summary']],
         ]
-        anchors = checker.criticism_search_anchors(json.dumps(rows).encode())
-        self.assertEqual(anchors, {'cr-001', 'cr-205'})
-        self.assertEqual(checker.CRITICISM_INDICES, {
-            checker.BASE + '/search/data/criticism-ru.json': checker.BASE + '/objections/',
-            checker.BASE + '/search/data/criticism-en.json': checker.BASE + '/objections/en/',
+        map_base = checker.BASE + '/mapobjections/en/'
+        article_base = checker.BASE + '/objections/en/'
+        routes = checker.criticism_search_routes(json.dumps(rows).encode(), map_base, article_base)
+        self.assertEqual(routes, {
+            map_base + '#read-CR-001', article_base + '#list/cr-001',
+            article_base + '#cr-205', article_base + '#cr-206',
         })
-        page = checker.Page()
-        page.feed('<details id="cr-001"></details><details id="cr-999"></details>')
-        self.assertEqual(anchors - page.ids, {'cr-205'})
+        self.assertEqual(checker.CRITICISM_INDICES, {
+            checker.BASE + '/search/data/criticism-ru.json': (
+                checker.BASE + '/mapobjections/', checker.BASE + '/objections/'),
+            checker.BASE + '/search/data/criticism-en.json': (map_base, article_base),
+        })
 
     def test_criticism_index_rejects_malformed_and_duplicate_rows(self):
         valid = ['001', 'title', 'keywords', ['related'], ['summary']]
@@ -77,10 +81,14 @@ class CheckerTests(TestCase):
             [['001#fragment', *valid[1:]]], [[1, *valid[1:]]],
             [['001', 'title', 'keywords', 'not an array']],
             [['001', 'title', 'keywords', [], [1]]], [['001']],
+            [valid + [None]], [valid + [[]]], [valid + [['question']]],
+            [valid + [['question', 'answer', 'extra']]], [valid + [['question', 1]]],
+            [valid + [['question', 'answer'], []]], [valid, valid + [['question', 'answer']]],
         ):
             with self.subTest(invalid=invalid):
                 with self.assertRaises(ValueError):
-                    checker.criticism_search_anchors(json.dumps(invalid).encode())
+                    checker.criticism_search_routes(json.dumps(invalid).encode(),
+                        checker.BASE + '/mapobjections/', checker.BASE + '/objections/')
 
     def test_audit_checks_search_anchors_against_their_own_language(self):
         class Response(BytesIO):
@@ -101,11 +109,12 @@ class CheckerTests(TestCase):
             elif url in (checker.MAP_DATA, checker.MAP_DATA_EN):
                 body = b'{"nodes":[]}'
             elif url in checker.OBJECTIONS_CATALOGUES:
-                body = self.map_catalogue([1], checker.OBJECTIONS_CATALOGUES[url])
+                row_id = 2 if url == checker.OBJECTIONS_DATA_EN else 1
+                body = self.map_catalogue([row_id], checker.OBJECTIONS_CATALOGUES[url])
             elif url == checker.WORKSPACE:
                 body = b"<script>const ids=['start']; function readRoute(hash){const p=new URLSearchParams(hash.slice(1));return {section:ids.includes(p.get('section'))?p.get('section'):'start'}}</script>"
             elif url in checker.CRITICISM_INDICES:
-                body = b'[["001","title","keywords",[]]]'
+                body = b'[["001","title","keywords",[],[],["map question","map answer"]]]'
             elif url == checker.BASE + '/objections/':
                 body = b'<details id="cr-001"></details>'
             elif url == checker.BASE + '/objections/en/':
@@ -118,12 +127,16 @@ class CheckerTests(TestCase):
         with patch.object(checker, 'urlopen', side_effect=response) as fetched:
             with redirect_stdout(report):
                 self.assertEqual(checker.audit(1, 1), 1)
-        self.assertIn('2 criticism search anchors checked', report.getvalue())
-        self.assertIn('/objections/en/#cr-001', report.getvalue())
-        self.assertNotIn('/objections/#cr-001', report.getvalue())
+        self.assertIn('4 criticism search transitions checked', report.getvalue())
+        self.assertIn('/objections/en/#list/cr-001', report.getvalue())
+        self.assertIn('/mapobjections/en/#read-CR-001', report.getvalue())
+        self.assertNotIn('/objections/#list/cr-001', report.getvalue())
+        self.assertNotIn('/mapobjections/#read-CR-001', report.getvalue())
         urls = [call.args[0].full_url for call in fetched.call_args_list]
         self.assertEqual(urls.count(checker.BASE + '/objections/'), 1)
         self.assertEqual(urls.count(checker.BASE + '/objections/en/'), 1)
+        self.assertEqual(urls.count(checker.BASE + '/mapobjections/'), 1)
+        self.assertEqual(urls.count(checker.BASE + '/mapobjections/en/'), 1)
 
     def test_bilingual_map_catalogue_exact_articles_and_known_sources(self):
         target = checker.BASE + '/objections/en/'
