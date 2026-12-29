@@ -1,7 +1,7 @@
 {
   "pages": {
     "https://prostostone.github.io/": "64db01d14d60d8ebebccba178c78cc4b6a93d84fcbfbc3f41e5e8d2f9e737ae9",
-    "https://prostostone.github.io/Justresearch/": "3d61326437bbed3be40101e692e40353af18b98243a6b47296e1c31804add05e",
+    "https://prostostone.github.io/Justresearch/": "316dd1625615fe169275f9ec4a9b14c42e511f4945e0fce279d5bd19359ce25e",
     "https://prostostone.github.io/Justresearch/01.html": "2a71a01cc243f6f28adebba78c4fe042065805978bb9f766f8f4c4fe5324c138",
     "https://prostostone.github.io/Justresearch/02.html": "27914d5cad76e023092c03572b058395642f5d6c35497d43666655c97cc243bd",
     "https://prostostone.github.io/Justresearch/03.html": "243a473efd2585896394d42d9360f014300f7bfe60b1a5026eef9226a832fbc3",
@@ -53,7 +53,7 @@
     "https://prostostone.github.io/Justresearch/49.html": "e77284793ecfc9fd980e335e84eeef009809e6337f2fa8d383d4cac01795a651",
     "https://prostostone.github.io/Justresearch/50.html": "0c9f8fb4db1c746433e40d00f1ea1858f465422ab5bbf86f34bcddaafc474cf3",
     "https://prostostone.github.io/Justresearch/about.html": "aaa0878e6c2fb9e814378b4bf04b57e3ba459b93030dc58c4872940d7460a3a2",
-    "https://prostostone.github.io/Justresearch/en/": "8fbb1dbc9f8df1b2ed3eaebfbd1c40da2ff4bb9b351a833e78716dcfed844ff7",
+    "https://prostostone.github.io/Justresearch/en/": "07b77b3df0f817c3fb1f56b055f68e06218f670b82af6a7e759aadbad855794e",
     "https://prostostone.github.io/Justresearch/en/01.html": "37fa97a237b843ddbc7103f8f31e7ca80f3cdb67ccc0a9d7c536a93f7d781dc2",
     "https://prostostone.github.io/Justresearch/en/02.html": "fab63ef0fcdd0cf100a626185e02ca166f99965aab62578639305c67854e60c3",
     "https://prostostone.github.io/Justresearch/en/03.html": "65b152efb43c0dfaeb3312558275ad8c858f0574fa624a9f101b5a59ccbbdc49",
@@ -308,6 +308,8 @@
     "https://prostostone.github.io/yavlenie/zen-monophenomenalism/": "4d1e43fe161a63b3db70f97950c022cc8256e46fc4b0131f13b012245c0ff89b"
   },
   "pending": [
+    "https://prostostone.github.io/Justresearch/",
+    "https://prostostone.github.io/Justresearch/en/",
     "https://prostostone.github.io/second-reading/31.html",
     "https://prostostone.github.io/second-reading/32.html",
     "https://prostostone.github.io/second-reading/33.html",
