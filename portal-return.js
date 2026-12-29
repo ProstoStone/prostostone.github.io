@@ -2,7 +2,7 @@
 (function(){
   'use strict';
   var origin=location.origin;
-  var project=/^\/(?:Monophenomenalism|map|yavlenie|second-reading|Justresearch|objections|workspace)(?:\/|$)/;
+  var project=/^\/(?:Monophenomenalism|map|yavlenie|second-reading|Justresearch|objections|mapobjections|workspace)(?:\/|$)/;
   var portal=/^\/(?:index\.html|en\/?|en\/index\.html)?$/;
   var alias=/^\/projects\/(?:index\.html)?$/;
   var isPortal=portal.test(location.pathname);
@@ -72,6 +72,9 @@
       syncDepth();
       css.textContent+='html body>a#mf-portal-return.mf-portal-return[hidden]{display:none!important}';
       return;
+    }
+    if(/^\/mapobjections(?:\/|$)/.test(location.pathname)){
+      addEventListener('mf-mapobjections-step',function(){link.remove();},{once:true});
     }
     var startHash=location.hash;
     addEventListener('hashchange',function(){
