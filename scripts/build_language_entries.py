@@ -54,6 +54,14 @@ EDITS = json.loads(r'''{
   ],
   "map": [
     [
+      "<link rel=\"manifest\" href=\"./manifest.webmanifest\">",
+      "<link rel=\"manifest\" href=\"./manifest-en.webmanifest\">"
+    ],
+    [
+      "<meta name=\"apple-mobile-web-app-title\" content=\"Карта смыслов\">",
+      "<meta name=\"apple-mobile-web-app-title\" content=\"Semantic Map\">"
+    ],
+    [
       "<html lang=\"ru\">",
       "<html lang=\"en\">"
     ],
