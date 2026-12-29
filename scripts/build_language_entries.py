@@ -1,4 +1,4 @@
-"""Generate the English entry pages from the two existing bilingual sources.
+"""Synchronize portal structured data and generate English entry pages.
 
 Run from any directory: python3 scripts/build_language_entries.py
 Use --check in CI to ensure the generated pages match their sources.
@@ -7,7 +7,9 @@ and map/index.html, not in independently maintained English copies.
 """
 import argparse
 import json
+import re
 from pathlib import Path
+from urllib.parse import urldefrag, urljoin
 
 ROOT = Path(__file__).resolve().parents[1]
 HEADER = "<!-- Generated from the bilingual source by scripts/build_language_entries.py. Do not edit directly. -->\n"
@@ -115,6 +117,65 @@ EDITS = json.loads(r'''{
 }''')
 
 
+def portal_parts(catalog):
+    """Render the project catalogue as canonical, language-aware WebSite parts."""
+    languages = ("ru", "en")
+    library = catalog["primary_library"]
+    # The library publishes index.html as its explicit canonical address.
+    parts = [{
+        "@type": "CollectionPage",
+        "url": urljoin(library, "index.html"),
+        "name": "Official original works",
+        "inLanguage": list(languages),
+    }]
+    for project in catalog["projects"]:
+        # Language-specific fragment routes may share one indexable document.
+        documents = {}
+        for lang in languages:
+            url = urldefrag(project["urls"][lang]).url
+            documents.setdefault(url, []).append(lang)
+        kind = ("WebPage" if project["role"] in
+                ("technical-documentation", "source-search") else "CollectionPage")
+        for url, langs in documents.items():
+            shared = len(langs) > 1
+            language = "en" if shared else langs[0]
+            entry = {
+                "@type": kind,
+                "url": url,
+                "name": project[language],
+                "description": project["descEn" if language == "en" else "descRu"],
+                "inLanguage": langs if shared else language,
+            }
+            if shared:
+                entry["alternateName"] = project["ru"]
+            parts.append(entry)
+        # Keep the separate text edition of the semantic map, not data files.
+        if project["id"] == "semantic-map":
+            for lang, suffix in (("ru", " — текстовая версия"), ("en", " — text version")):
+                parts.append({
+                    "@type": "CollectionPage",
+                    "url": project["text_urls"][lang],
+                    "name": project[lang] + suffix,
+                    "inLanguage": lang,
+                })
+    if len({part["url"] for part in parts}) != len(parts):
+        raise ValueError("Duplicate canonical portal parts in the catalogue")
+    return parts
+
+
+def synchronize_portal(source, catalog):
+    """Only update hasPart inside the existing WebSite JSON-LD entity."""
+    pattern = re.compile(r'(<script type="application/ld\+json">\n)(.*?)(\n</script>)', re.DOTALL)
+    matches = [(match, json.loads(match[2])) for match in pattern.finditer(source)]
+    websites = [(match, entity) for match, entity in matches if entity.get("@type") == "WebSite"]
+    if len(websites) != 1:
+        raise ValueError("Expected exactly one WebSite JSON-LD entity on the portal")
+    match, entity = websites[0]
+    entity["hasPart"] = portal_parts(catalog)
+    data = json.dumps(entity, ensure_ascii=False, indent=2).replace("<", "\\u003c")
+    return source[:match.start(2)] + data + source[match.end(2):]
+
+
 def localized(source, edits):
     for old, new in edits:
         if source.count(old) != 1:
@@ -127,6 +188,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
+    portal = ROOT / "index.html"
+    source = portal.read_text(encoding="utf-8")
+    catalog = json.loads((ROOT / "projects/catalog.json").read_text(encoding="utf-8"))
+    synchronized = synchronize_portal(source, catalog)
+    if args.check:
+        if source != synchronized:
+            raise SystemExit("index.html structured data is out of sync. Run scripts/build_language_entries.py")
+    elif source != synchronized:
+        portal.write_text(synchronized, encoding="utf-8")
     pairs = [
         ("index.html", "en/index.html", EDITS["root"]),
         ("map/index.html", "map/en.html", EDITS["map"]),
