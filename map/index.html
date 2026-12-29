@@ -1435,7 +1435,9 @@ const landscape=matchMedia('(orientation:landscape) and (min-width:520px)');
 const rails=matchMedia('(min-width:560px) and (min-height:255px) and (min-aspect-ratio:17/10)');
 const useRails=()=>small.matches&&rails.matches&&!meditation;
 const laptopWidth=matchMedia('(max-width:1920px)');
-const homeZoom=()=>small.matches?1.5:1.25;
+const fitZoom=()=>small.matches?1.5:1.25;
+const homeZoom=()=>small.matches?2.5:2;
+const displayZoom=()=>Math.round(zoom*(small.matches?60:50));
 // Keep DOM controls and canvas lettering at the same scale without zooming the graph.
 let uiScale=1;
 function sizeInterface(){
@@ -2021,7 +2023,7 @@ function resize(){
    :Math.max(.15,Math.min((w-48)/1100,(h-125)/760));
  // Fit the initial globe by its projected radius, without stretching either axis.
  const room=Math.max(1,Math.min(w*.5-12,h*.49-30));
- base=Math.min(fit,room/(globeScreenRadius*homeZoom()));
+ base=Math.min(fit,room/(globeScreenRadius*fitZoom()));
  background();screenUI();clearHover();invalidate();
 }
 function colorToRgb(col){return 'rgba('+[1,3,5].map(i=>parseInt(col.slice(i,i+2),16)).join(',')+','}
@@ -2207,7 +2209,7 @@ function paintLabels(){
  for(const n of ordered){
    const center=localView?n===selected:n.id==='y',isBook=n.g==='work',detail=n.g==='detail';
    if(!localView&&detail&&n.faint||route&&n.faint)continue;
-   if(!localView&&!n.main&&!n.near&&zoom<1.17*homeZoom()&&active.size>3&&['essay','compare'].includes(n.g)){
+   if(!localView&&!n.main&&!n.near&&zoom<1.17*fitZoom()&&active.size>3&&['essay','compare'].includes(n.g)){
      if(width<850||small.matches&&base<.46||!['start','adv','bud','nih','gradient','people','err','zen'].includes(n.id))continue;
    }
    const regularSize=detail?12:isBook||n.g==='core'||n.g==='area'?15:13.5;
@@ -2266,7 +2268,7 @@ function draw(){
  project();network();paintLabels();
  if(meditation){dirty=false;return}
  drawStarLayer(placeStardust);
- const scale=byId('scale'),percent=Math.round(zoom*100)+'%';
+ const scale=byId('scale'),percent=displayZoom()+'%';
  if(scale.textContent!==percent)scale.textContent=percent;
  byId('less').toggleAttribute('disabled',zoom<=.501);
  byId('more').toggleAttribute('disabled',zoom>=5.99);
@@ -2603,7 +2605,7 @@ softPalette.addEventListener('change',()=>{
 small.addEventListener('change',()=>{
  sizeInterface();
  if(meditation)return;
- if(!localView&&!highlight&&zoom===(small.matches?1.25:1.5))zoom=homeZoom();
+ if(!localView&&!highlight&&zoom===(small.matches?2:2.5))zoom=homeZoom();
  showPanel(!small.matches);
 });
 applyLanguage(location.pathname==='/map/en.html'||new URLSearchParams(location.search).get('lang')==='en');
