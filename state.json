@@ -1,6 +1,6 @@
 {
   "pages": {
-    "https://prostostone.github.io/": "0dbdb651b41c4fd941f5105ceebd0ce3647f24dc43d42ad28cedc20b6cbec583",
+    "https://prostostone.github.io/": "e5f20ed985bef801a70b6e7a16f942cb9d7afe076016511250637cf16c2b8dba",
     "https://prostostone.github.io/Justresearch/": "178a90747daf30b03b4de5455a4aac3014760d7908fc4922381b973c37b41387",
     "https://prostostone.github.io/Justresearch/01.html": "a77f72c0f24c29a9c4cd339ede41ebbb1d8391b5ec3e512e5d6bf75cc1a89700",
     "https://prostostone.github.io/Justresearch/02.html": "b5cb1a0d34adb6dfe2103b238326b0fd3e46b3627df64983454b2ec18bda2794",
@@ -138,7 +138,7 @@
     "https://prostostone.github.io/Monophenomenalism/working_map_en-2.html": "a48270e085e557f5cc793bf4e899cd886ef7f37dd4bf282b5d7c3bfbb6eba3fb",
     "https://prostostone.github.io/Monophenomenalism/working_map_en-3.html": "9e731e2dce78a73aded18112db113f3b160b494c8158f0f4b481d753c440acc1",
     "https://prostostone.github.io/Monophenomenalism/zenodo.html": "5417d1abe60a0425c72644c59017f820dd6c789df48542058c7e2bb4835ff5a0",
-    "https://prostostone.github.io/en/": "34346f10e2e7d798e36b117be63047b6e613b5dc6957258ded7f3e508329ed75",
+    "https://prostostone.github.io/en/": "6c9bddb510d6e57d4e699fb58628eacf40e23ab218cb954a55bbd3367810c242",
     "https://prostostone.github.io/map/": "3480e67e0beeee4eb9b254a5e5f7519a6ae53bdd52b7e66eba2de698df4e061b",
     "https://prostostone.github.io/map/en.html": "d8e779e8e7e1c0352d0dca5bc41c3b2a67c84c54bf4cc954e5cbd7e42ab73fab",
     "https://prostostone.github.io/map/text/": "063ca5c768923711c469b5f0beb61f5cfa367438445a05cf3a8991816fe52894",
@@ -146,7 +146,7 @@
     "https://prostostone.github.io/mapobjections/": "0515a52548842e2399642c24ef19dfded03a868da7475261e8d1ed11d6992110",
     "https://prostostone.github.io/mapobjections/en/": "1851e7f42fd7601449d2bc7cf4f08f0f9ddb184ac809483a2dc93cb8e1d8e494",
     "https://prostostone.github.io/objections/en/": "1b53b083a0da671ff012ee47726eab8ba64dc8ca93f63a15e01d39236dcde90c",
-    "https://prostostone.github.io/search/": "e711508f7173a1a98b885d92518c7b786f45c796ada1a00f4de93f06118aa40d",
+    "https://prostostone.github.io/search/": "ba6c89f757d785dbfacef46bec16d177fc0528d343bb4098bff382d0094aca0b",
     "https://prostostone.github.io/search/questions-en.html": "f051b5239eeaf751b38ce17f90ae3387ee6d6230e82bafc34d22975bd8dcf337",
     "https://prostostone.github.io/search/questions-ru.html": "8764ddb57bd88c469706312945e0225bb2f55ef43b8bff019bb6e80071731935",
     "https://prostostone.github.io/second-reading/": "41a7da2f043a898d93c4d5089096d4f1cda0e61cc63a017ca7d6efacf2f4d303",
@@ -308,6 +308,7 @@
     "https://prostostone.github.io/yavlenie/zen-monophenomenalism/": "f60cd628484fcd38a6194ec87dd9247c8d3480ac5d565c5e24ea457d5b437a49"
   },
   "pending": [
+    "https://prostostone.github.io/",
     "https://prostostone.github.io/Monophenomenalism/model_en-2.html",
     "https://prostostone.github.io/Monophenomenalism/model_en-3.html",
     "https://prostostone.github.io/Monophenomenalism/model_en.html",
