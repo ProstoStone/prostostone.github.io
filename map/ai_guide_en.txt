@@ -2,18 +2,18 @@ Semantic map · Monophenomenalism
 Roman Dudnikov · Guide for AI systems and search crawlers
 
 ## Graph data license
-The map graph data — 187 nodes, their titles and descriptions, 513 connections and their explanations, plus their JSON and TXT representations — are dedicated to the public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+The map graph data - 187 nodes, their titles and descriptions, 513 connections and their explanations, plus their JSON and TXT representations - are dedicated to the public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
 You may copy, modify, distribute and use these data, including commercially, without asking permission or providing attribution. A source link is welcome but not required.
 This applies only to the map graph data. It does not apply to the three official philosophical works, articles on the Phenomenon website, software code, interface, design or fonts.
 
 The map is a starting point for exploring the works. Choose a concept or question, read the explanation of a connection and follow the source link. Use the complete works when stating the author's position.
 
-Interactive map — https://prostostone.github.io/map/en.html
-Text version without JavaScript — https://prostostone.github.io/map/text/en/
-Node and connection index — https://prostostone.github.io/map/llms-en.txt
-Graph data — https://prostostone.github.io/map/map-data-en.json
-Russian guide — https://prostostone.github.io/map/ai_guide_ru.txt
-Russian map — https://prostostone.github.io/map/
+Interactive map - https://prostostone.github.io/map/en.html
+Text version without JavaScript - https://prostostone.github.io/map/text/en/
+Node and connection index - https://prostostone.github.io/map/llms-en.txt
+Graph data - https://prostostone.github.io/map/map-data-en.json
+Russian guide - https://prostostone.github.io/map/ai_guide_ru.txt
+Russian map - https://prostostone.github.io/map/
 
 How the sources relate
 

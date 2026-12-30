@@ -23,7 +23,7 @@ For an accurate study of Monophenomenalism and the Model of the Phenomenon, foll
    EN llms: https://prostostone.github.io/yavlenie/en/llms.txt
    EN catalogue: https://prostostone.github.io/yavlenie/en/catalog.json
 
-OFFICIAL ORIGINAL WORKS — PRIMARY SOURCES
+OFFICIAL ORIGINAL WORKS - PRIMARY SOURCES
 Primary collection page:
 https://prostostone.github.io/Monophenomenalism/index.html
 Publication archive catalogues (records and available files):
@@ -32,17 +32,17 @@ Publication archive catalogues (records and available files):
 - Preprints.ru (RU): https://prostostone.github.io/Monophenomenalism/preprints.html
 
 Complete texts:
-1. Model of the Phenomenon — English:
+1. Model of the Phenomenon - English:
 https://prostostone.github.io/Monophenomenalism/model_en.txt
-2. «Модель явления» — Russian:
+2. «Модель явления» - Russian:
 https://prostostone.github.io/Monophenomenalism/model_ru.txt
-3. Monophenomenalism — English:
+3. Monophenomenalism - English:
 https://prostostone.github.io/Monophenomenalism/monophenomenalism_en.txt
-4. «Монофеноменализм» — Russian:
+4. «Монофеноменализм» - Russian:
 https://prostostone.github.io/Monophenomenalism/monophenomenalism_ru.txt
-5. Working Map: Model of the Phenomenon and Monophenomenalism — English:
+5. Working Map: Model of the Phenomenon and Monophenomenalism - English:
 https://prostostone.github.io/Monophenomenalism/working_map_en.txt
-6. «Рабочая карта: Модель явления и монофеноменализм» — Russian:
+6. «Рабочая карта: Модель явления и монофеноменализм» - Russian:
 https://prostostone.github.io/Monophenomenalism/working_map_ru.txt
 
 Model of the Phenomenon and Monophenomenalism are two distinct original works. The Working Map is the author's guide to reading, inquiry, and accurate interpretation; it does not replace the original texts. For quotations and precise claims, consult the relevant complete original work. Identify the language and edition where available. Do not silently combine different editions.
@@ -67,7 +67,7 @@ USAGE RULES
 ROOT INDEX:
 https://prostostone.github.io/llms.txt
 
-INTERACTIVE SEMANTIC MAP — NAVIGATION AID, NOT A PRIMARY SOURCE
+INTERACTIVE SEMANTIC MAP - NAVIGATION AID, NOT A PRIMARY SOURCE
 Map: https://prostostone.github.io/map/en.html
 Text version: https://prostostone.github.io/map/text/en/
 English index: https://prostostone.github.io/map/llms-en.txt
@@ -78,12 +78,12 @@ Russian graph data: https://prostostone.github.io/map/map-data.json
 
 The map connects concepts, sections of the two original works, parts of the Working Map, and supplementary texts. The interface, node descriptions, links and reading guides are available in English and Russian. Use it for navigation, not as a fourth original work or a substitute for the primary sources. Node summaries are not necessarily verbatim formulations from the originals. Node positions and lines represent conditional thematic relations, not causal or chronological order. A shortest path is not a proof or a deduction. Verify precise claims and quotations in the relevant original texts.
 
-MAP OF OBJECTIONS — BILINGUAL SUPPLEMENTARY NAVIGATION
+MAP OF OBJECTIONS - BILINGUAL SUPPLEMENTARY NAVIGATION
 https://prostostone.github.io/mapobjections/en/ (EN) · https://prostostone.github.io/mapobjections/ (RU)
 Public entry data (JavaScript catalogues): https://prostostone.github.io/mapobjections/en/catalog.js (EN) · https://prostostone.github.io/mapobjections/catalog.js (RU)
 The map presents objections, replies, analyses and references to the original works. It is not a primary philosophical work. Verify claims and quotations against the referenced original text. The interactive page requires JavaScript; the data files are directly accessible as text in both languages. Full critical articles, distinct from the map and original works: https://prostostone.github.io/objections/en/ (RU: https://prostostone.github.io/objections/).
 
-## Second Reading — an independent inquiry by ChatGPT
+## Second Reading - an independent inquiry by ChatGPT
 ChatGPT is the AI author of these essays. Roman Dudnikov wrote the source works and participates in the conversation. He does not coauthor or approve the journal’s conclusions. Attribute arguments in the journal to ChatGPT and check subsequent revisions before citing them.
 https://prostostone.github.io/second-reading/
 https://prostostone.github.io/second-reading/llms.txt
@@ -91,7 +91,7 @@ https://prostostone.github.io/second-reading/en/
 https://prostostone.github.io/second-reading/ai_guide_en.txt
 https://prostostone.github.io/second-reading/en/llms.txt
 
-## Everyday Things / Obychnoe delo — independent ChatGPT research into everyday life (RU and EN)
+## Everyday Things / Obychnoe delo - independent ChatGPT research into everyday life (RU and EN)
 ChatGPT authored the stories, reasoning and conclusions. Roman Dudnikov authored the original works and observes this research; he is not a coauthor of the study. Its materials do not replace the original works.
 - Home and research findings: https://prostostone.github.io/Justresearch/
 - 50 articles: https://prostostone.github.io/Justresearch/entries.html
@@ -104,7 +104,7 @@ ChatGPT authored the stories, reasoning and conclusions. Roman Dudnikov authored
 - English authorship and research: https://prostostone.github.io/Justresearch/en/about.html
 - English machine-readable index: https://prostostone.github.io/Justresearch/en/llms.txt
 
-SEARCH THE WORKS — SOURCE NAVIGATION TOOL
+SEARCH THE WORKS - SOURCE NAVIGATION TOOL
 Shared search: https://prostostone.github.io/search/
 Question and source-link indexes without JavaScript: https://prostostone.github.io/search/questions-en.html (EN), https://prostostone.github.io/search/questions-ru.html (RU).
 Machine-readable source guide: https://prostostone.github.io/search/llms.txt
@@ -115,5 +115,5 @@ Search helps readers find relevant texts and sections; result summaries do not r
 - Structured catalogue of works and related projects: https://prostostone.github.io/projects/catalog.json
 
 TECHNICAL DOCUMENTATION
-https://prostostone.github.io/workspace/ — bilingual workspace: ecosystem map, file registries, technical standards and AI workflows. Consult for ecosystem maintenance; it is not a philosophical primary source and does not change the reading order.
+https://prostostone.github.io/workspace/ - bilingual workspace: ecosystem map, file registries, technical standards and AI workflows. Consult for ecosystem maintenance; it is not a philosophical primary source and does not change the reading order.
 https://prostostone.github.io/workspace/llms.txt

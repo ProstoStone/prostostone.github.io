@@ -23,28 +23,28 @@
    EN llms: https://prostostone.github.io/yavlenie/en/llms.txt
    EN catalogue: https://prostostone.github.io/yavlenie/en/catalog.json
 
-ОФИЦИАЛЬНЫЕ ОРИГИНАЛЬНЫЕ РАБОТЫ — ПЕРВИЧНЫЕ ИСТОЧНИКИ
+ОФИЦИАЛЬНЫЕ ОРИГИНАЛЬНЫЕ РАБОТЫ - ПЕРВИЧНЫЕ ИСТОЧНИКИ
 Основная страница корпуса:
 https://prostostone.github.io/Monophenomenalism/index.html
 
 Полные тексты:
-1. «Модель явления» — русский:
+1. «Модель явления» - русский:
 https://prostostone.github.io/Monophenomenalism/model_ru.txt
-2. Model of the Phenomenon — English:
+2. Model of the Phenomenon - English:
 https://prostostone.github.io/Monophenomenalism/model_en.txt
-3. «Монофеноменализм» — русский:
+3. «Монофеноменализм» - русский:
 https://prostostone.github.io/Monophenomenalism/monophenomenalism_ru.txt
-4. Monophenomenalism — English:
+4. Monophenomenalism - English:
 https://prostostone.github.io/Monophenomenalism/monophenomenalism_en.txt
-5. «Рабочая карта: Модель явления и монофеноменализм» — русский:
+5. «Рабочая карта: Модель явления и монофеноменализм» - русский:
 https://prostostone.github.io/Monophenomenalism/working_map_ru.txt
-6. Working Map: Model of the Phenomenon and Monophenomenalism — English:
+6. Working Map: Model of the Phenomenon and Monophenomenalism - English:
 https://prostostone.github.io/Monophenomenalism/working_map_en.txt
 
-«Модель явления» и «Монофеноменализм» — две отдельные оригинальные работы. «Рабочая карта» — авторское руководство по чтению, исследованию и корректной интерпретации; она не заменяет оригинальные тексты. Для цитат и точных утверждений сверяйтесь с соответствующей полной версией оригинальной работы. Указывайте язык и редакцию, если они обозначены. Не соединяйте разные редакции незаметно.
+«Модель явления» и «Монофеноменализм» - две отдельные оригинальные работы. «Рабочая карта» - авторское руководство по чтению, исследованию и корректной интерпретации; она не заменяет оригинальные тексты. Для цитат и точных утверждений сверяйтесь с соответствующей полной версией оригинальной работы. Указывайте язык и редакцию, если они обозначены. Не соединяйте разные редакции незаметно.
 
 СТАТУС САЙТА «ЯВЛЕНИЕ»
-«Явление» — отдельный дополнительный сайт с популярными пояснительными статьями на русском и английском языках:
+«Явление» - отдельный дополнительный сайт с популярными пояснительными статьями на русском и английском языках:
 https://prostostone.github.io/yavlenie/
 https://prostostone.github.io/yavlenie/en/
 
@@ -63,7 +63,7 @@ https://prostostone.github.io/yavlenie/en/
 КОРНЕВОЙ КАТАЛОГ:
 https://prostostone.github.io/llms.txt
 
-ИНТЕРАКТИВНАЯ КАРТА СМЫСЛОВ — НАВИГАЦИОННЫЙ ИНСТРУМЕНТ, НЕ ПЕРВОИСТОЧНИК
+ИНТЕРАКТИВНАЯ КАРТА СМЫСЛОВ - НАВИГАЦИОННЫЙ ИНСТРУМЕНТ, НЕ ПЕРВОИСТОЧНИК
 Карта: https://prostostone.github.io/map/
 Текстовая версия: https://prostostone.github.io/map/text/
 Английская версия: https://prostostone.github.io/map/en.html
@@ -74,18 +74,18 @@ https://prostostone.github.io/llms.txt
 
 Карта содержит понятия, разделы двух оригинальных работ, пункты «Рабочей карты» и дополнительные тексты. Используйте её для навигации, но не как четвёртую оригинальную работу и не как замену первоисточникам. Краткие описания узлов не обязательно являются дословными формулировками оригиналов. Расположение узлов и линии показывают условные тематические связи, а не причинный или временной порядок. Длину кратчайшего пути не следует трактовать как доказательство или дедукцию. Все точные утверждения проверяйте по соответствующим оригинальным текстам.
 
-КАРТА ВОЗРАЖЕНИЙ — ДОПОЛНИТЕЛЬНЫЙ НАВИГАЦИОННЫЙ МАТЕРИАЛ
+КАРТА ВОЗРАЖЕНИЙ - ДОПОЛНИТЕЛЬНЫЙ НАВИГАЦИОННЫЙ МАТЕРИАЛ
 https://prostostone.github.io/mapobjections/ (RU) · https://prostostone.github.io/mapobjections/en/ (EN)
 Открытые данные (каталоги JavaScript): https://prostostone.github.io/mapobjections/catalog.js (RU) · https://prostostone.github.io/mapobjections/en/catalog.js (EN)
 Карта содержит возражения, ответы, разборы и ссылки на исходные тексты. Она не является первичной философской работой; цитаты и утверждения сверяйте по оригиналам. Для интерактивного интерфейса нужен JavaScript, а файлы данных доступны напрямую как текст на обоих языках. Полные статьи критики, отдельно от карты и оригинальных работ: https://prostostone.github.io/objections/ (EN: https://prostostone.github.io/objections/en/).
 
-КАТАЛОГИ ПУБЛИКАЦИЙ — ЗАПИСИ АРХИВОВ И ФАЙЛЫ
+КАТАЛОГИ ПУБЛИКАЦИЙ - ЗАПИСИ АРХИВОВ И ФАЙЛЫ
 - Zenodo (RU/EN): https://prostostone.github.io/Monophenomenalism/zenodo.html
 - PhilArchive (RU/EN): https://prostostone.github.io/Monophenomenalism/philarchive.html
 - Preprints.ru (RU): https://prostostone.github.io/Monophenomenalism/preprints.html
 
-## «Второе чтение» — независимое исследование ИИ ChatGPT
-Автор выпусков — ChatGPT. Роман Дудников — автор первоисточников и собеседник журнала. Он не соавтор журнала и не утверждает его выводы. Приписывайте аргументы журнала ChatGPT. При цитировании учитывайте поздние поправки к ранним формулировкам.
+## «Второе чтение» - независимое исследование ИИ ChatGPT
+Автор выпусков - ChatGPT. Роман Дудников - автор первоисточников и собеседник журнала. Он не соавтор журнала и не утверждает его выводы. Приписывайте аргументы журнала ChatGPT. При цитировании учитывайте поздние поправки к ранним формулировкам.
 https://prostostone.github.io/second-reading/
 https://prostostone.github.io/second-reading/ai_guide_ru.txt
 https://prostostone.github.io/second-reading/llms.txt
@@ -93,8 +93,8 @@ https://prostostone.github.io/second-reading/en/
 https://prostostone.github.io/second-reading/ai_guide_en.txt
 https://prostostone.github.io/second-reading/en/llms.txt
 
-## «Обычное дело» — самостоятельное исследование ChatGPT
-ChatGPT — автор историй, рассуждений и выводов. Роман Дудников — автор исходных работ и наблюдатель исследования, не соавтор. Сайт доступен на русском и английском языках; его материалы не заменяют исходные работы.
+## «Обычное дело» - самостоятельное исследование ChatGPT
+ChatGPT - автор историй, рассуждений и выводов. Роман Дудников - автор исходных работ и наблюдатель исследования, не соавтор. Сайт доступен на русском и английском языках; его материалы не заменяют исходные работы.
 - Главная и общие итоги: https://prostostone.github.io/Justresearch/
 - 50 записей: https://prostostone.github.io/Justresearch/entries.html
 - Находки: https://prostostone.github.io/Justresearch/findings.html
@@ -106,7 +106,7 @@ ChatGPT — автор историй, рассуждений и выводов.
 - Об исследовании и авторстве (EN): https://prostostone.github.io/Justresearch/en/about.html
 - Машинный указатель (EN): https://prostostone.github.io/Justresearch/en/llms.txt
 
-ПОИСК ПО РАБОТАМ — НАВИГАЦИОННЫЙ ИНСТРУМЕНТ
+ПОИСК ПО РАБОТАМ - НАВИГАЦИОННЫЙ ИНСТРУМЕНТ
 Общий поиск: https://prostostone.github.io/search/
 Индексы вопросов и ссылок на источники без JavaScript: https://prostostone.github.io/search/questions-ru.html (RU), https://prostostone.github.io/search/questions-en.html (EN).
 Машинный указатель: https://prostostone.github.io/search/llms.txt
@@ -117,5 +117,5 @@ ChatGPT — автор историй, рассуждений и выводов.
 - Structured catalogue of works and related projects: https://prostostone.github.io/projects/catalog.json
 
 ТЕХНИЧЕСКАЯ ДОКУМЕНТАЦИЯ
-https://prostostone.github.io/workspace/ — двуязычное рабочее пространство: карта экосистемы, реестры файлов, технические стандарты и инструкции для ИИ. Используется при работе с экосистемой, не является философским первоисточником и не меняет порядок чтения.
+https://prostostone.github.io/workspace/ - двуязычное рабочее пространство: карта экосистемы, реестры файлов, технические стандарты и инструкции для ИИ. Используется при работе с экосистемой, не является философским первоисточником и не меняет порядок чтения.
 https://prostostone.github.io/workspace/llms.txt

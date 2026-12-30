@@ -456,7 +456,7 @@ function ui(){
   'Drag or use the arrow keys to rotate. The focus bar fills as you approach a hidden view. From round two, you can also tilt up and down. Select a found shape to see it again.'
  )
  $('concept').textContent=tr(
-  'Проследи за золотой точкой. В одном ракурсе она на парусе, в другом — на хвосте кита. В последнем раунде можно увидеть, как меняется статус одного и того же контура. Что здесь становится фигурой, а что фоном?',
+  'Проследи за золотой точкой. В одном ракурсе она на парусе, в другом - на хвосте кита. В последнем раунде можно увидеть, как меняется статус одного и того же контура. Что здесь становится фигурой, а что фоном?',
   'Follow the gold star. The same point is part of one shape in one view and part of another in the next. In the last round, notice how the role of a single outline changes. What stands out as the figure, and what becomes the background?'
  )
  $('model').textContent=tr('Модель явления · Роман Дудников','Model of the Phenomenon · Roman Dudnikov')

@@ -20,8 +20,8 @@ EDITS = json.loads(r'''{
       "<html lang=\"en\">"
     ],
     [
-      "<title>Монофеноменализм — Роман Дудников | Monophenomenalism</title>",
-      "<title>Monophenomenalism — Roman Dudnikov</title>"
+      "<title>Монофеноменализм - Роман Дудников | Monophenomenalism</title>",
+      "<title>Monophenomenalism - Roman Dudnikov</title>"
     ],
     [
       "<meta name=\"description\" content=\"Философские работы Романа Дудникова: Монофеноменализм, Модель явления и Рабочая карта на русском и английском языках. Карта смыслов, пояснительные статьи и самостоятельные исследования ChatGPT.\">",
@@ -36,8 +36,8 @@ EDITS = json.loads(r'''{
       "<link rel=\"canonical\" href=\"https://prostostone.github.io/en/\">"
     ],
     [
-      "<meta property=\"og:title\" content=\"Монофеноменализм — Роман Дудников\">",
-      "<meta property=\"og:title\" content=\"Monophenomenalism — Roman Dudnikov\">"
+      "<meta property=\"og:title\" content=\"Монофеноменализм - Роман Дудников\">",
+      "<meta property=\"og:title\" content=\"Monophenomenalism - Roman Dudnikov\">"
     ],
     [
       "<meta property=\"og:description\" content=\"Три основные работы и связанные проекты: карта смыслов, пояснения и самостоятельные исследования.\">",
@@ -159,7 +159,7 @@ def portal_parts(catalog):
             parts.append(entry)
         # Keep the separate text edition of the semantic map, not data files.
         if project["id"] == "semantic-map":
-            for lang, suffix in (("ru", " — текстовая версия"), ("en", " — text version")):
+            for lang, suffix in (("ru", " - текстовая версия"), ("en", " - text version")):
                 parts.append({
                     "@type": "CollectionPage",
                     "url": project["text_urls"][lang],

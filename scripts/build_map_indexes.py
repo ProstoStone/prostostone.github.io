@@ -60,55 +60,55 @@ def text_index(graph, en):
 Roman Dudnikov · English · {len(nodes)} nodes · {len(edges)} connections
 
 ## Graph data license
-The map graph data — {len(nodes)} nodes, their titles and descriptions, {len(edges)} connections and their explanations, plus their JSON and TXT representations — are dedicated to the public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+The map graph data - {len(nodes)} nodes, their titles and descriptions, {len(edges)} connections and their explanations, plus their JSON and TXT representations - are dedicated to the public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
 You may copy, modify, distribute and use these data, including commercially, without asking permission or providing attribution. A source link is welcome but not required.
 This applies only to the map graph data. It does not apply to the three official philosophical works, articles on the Phenomenon website, software code, interface, design or fonts.
 
-Interactive map — {HOME}en.html
-Text version — {HOME}text/en/
-Guide to sources and interpretation — {HOME}ai_guide_en.txt
-Graph data — {HOME}map-data-en.json
-Russian index — {HOME}llms.txt
+Interactive map - {HOME}en.html
+Text version - {HOME}text/en/
+Guide to sources and interpretation - {HOME}ai_guide_en.txt
+Graph data - {HOME}map-data-en.json
+Russian index - {HOME}llms.txt
 
 ## Reading the map
 Choose a node and follow the source link to check its wording. Each node ID opens a panel, for example {HOME}en.html#node=p6.6
 The adopted starting position and the limits of justification within experiencing have different statuses. Distinguish the author's claims from summaries, applications and interpretations. Arrows connect nodes for navigation. Distance, direction and path length do not establish causal order, chronology or proof.
 
 ## Official editions
-- Monophenomenalism (starting position) — {WORKS}monophenomenalism_en.txt
-- Model of the Phenomenon (research tool) — {WORKS}model_en.txt
-- Working Map (reading guide to the two works) — {WORKS}working_map_en.txt
-- Full editions and PDFs — {WORKS}index.html#en
-- Source index — {WORKS}llms.txt
+- Monophenomenalism (starting position) - {WORKS}monophenomenalism_en.txt
+- Model of the Phenomenon (research tool) - {WORKS}model_en.txt
+- Working Map (reading guide to the two works) - {WORKS}working_map_en.txt
+- Full editions and PDFs - {WORKS}index.html#en
+- Source index - {WORKS}llms.txt
 
 ## Supplementary texts
-- Phenomenon — {ESSAYS}en/
-- Article guide — {ESSAYS}en/ai_guide.txt
-- Catalogue — {ESSAYS}en/catalog.json
+- Phenomenon - {ESSAYS}en/
+- Article guide - {ESSAYS}en/ai_guide.txt
+- Catalogue - {ESSAYS}en/catalog.json
 Starting Again is an article draft represented here by a summary.
 
 ## All projects
-- Project catalogue — {PROJECTS}en/
-- Whole-project machine index — {ROOT_INDEX}
+- Project catalogue - {PROJECTS}en/
+- Whole-project machine index - {ROOT_INDEX}
 
 ## Concepts, works and model topics"""
     else:
-        intro = f"""# Карта смыслов — монофеноменализм
-Автор карты и оригинальных философских работ — Роман Дудников.
+        intro = f"""# Карта смыслов - монофеноменализм
+Автор карты и оригинальных философских работ - Роман Дудников.
 Русская версия · {len(nodes)} узлов · {len(edges)} связей
 
 ## Лицензия данных карты
-Данные графа карты — {len(nodes)} узлов, их названия и описания, {len(edges)} связей и пояснения к ним, а также их JSON- и TXT-представления — доступны по CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+Данные графа карты - {len(nodes)} узлов, их названия и описания, {len(edges)} связей и пояснения к ним, а также их JSON- и TXT-представления - доступны по CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
 Их можно свободно копировать, изменять, распространять и использовать, в том числе в коммерческих целях, без запроса разрешения и без обязательного указания авторства. Указание источника приветствуется, но не обязательно.
 Эта лицензия относится только к данным графа карты. Она не распространяется на три официальные философские работы, статьи сайта «Явление», программный код, интерфейс, дизайн и шрифты.
 
-Интерактивная карта — {HOME}
-Текстовая версия — {HOME}text/
-Инструкция для ИИ — {HOME}ai_guide_ru.txt
-Структурированные данные — {HOME}map-data.json
-English map — {HOME}en.html
-English index — {HOME}llms-en.txt
-English guide — {HOME}ai_guide_en.txt
+Интерактивная карта - {HOME}
+Текстовая версия - {HOME}text/
+Инструкция для ИИ - {HOME}ai_guide_ru.txt
+Структурированные данные - {HOME}map-data.json
+English map - {HOME}en.html
+English index - {HOME}llms-en.txt
+English guide - {HOME}ai_guide_en.txt
 
 ## Статус карты
 Это интерактивный навигационный и пояснительный инструмент. Карта связывает понятия, разделы двух исходных работ, пункты «Рабочей карты» и дополнительные тексты. Открыть узел по его идентификатору можно по образцу {HOME}#node=p6.6
@@ -116,32 +116,32 @@ English guide — {HOME}ai_guide_en.txt
 Расположение узлов, расстояния и размеры условны. Линии показывают связи между понятиями и текстами, но сами по себе не задают причинный или временной порядок. Кратчайший путь показывает число переходов. Для цитат, определений и утверждений о позиции автора сверяйтесь с полными текстами работ.
 
 ## Официальные издания
-- «Монофеноменализм» (исходная позиция) — {WORKS}monophenomenalism_ru.txt
-- «Модель явления» (инструмент исследования) — {WORKS}model_ru.txt
-- «Рабочая карта» (руководство по чтению обеих работ) — {WORKS}working_map_ru.txt
-- Издания и PDF — {WORKS}index.html
-- Указатель первоисточников — {WORKS}llms.txt
+- «Монофеноменализм» (исходная позиция) - {WORKS}monophenomenalism_ru.txt
+- «Модель явления» (инструмент исследования) - {WORKS}model_ru.txt
+- «Рабочая карта» (руководство по чтению обеих работ) - {WORKS}working_map_ru.txt
+- Издания и PDF - {WORKS}index.html
+- Указатель первоисточников - {WORKS}llms.txt
 
 ## Дополнительные пояснения
-- Сайт «Явление» — {ESSAYS}
-- Инструкция для ИИ на «Явлении» — {ESSAYS}ai_guide.txt
-- Каталог статей — {ESSAYS}catalog.json
+- Сайт «Явление» - {ESSAYS}
+- Инструкция для ИИ на «Явлении» - {ESSAYS}ai_guide.txt
+- Каталог статей - {ESSAYS}catalog.json
 Узел «Начнём сначала» относится к черновику статьи.
 
 ## Все проекты
-- Каталог проектов — {PROJECTS}
-- Общий машинный указатель — {ROOT_INDEX}
+- Каталог проектов - {PROJECTS}
+- Общий машинный указатель - {ROOT_INDEX}
 
 ## Центральные понятия, работы и темы модели"""
     lines = [intro]
     for n in nodes:
         if n['g'] in ('core', 'work', 'area'):
-            lines.append(f"- {n['title']} — {n['summary'].splitlines()[0]}")
+            lines.append(f"- {n['title']} - {n['summary'].splitlines()[0]}")
             if n['page']:
                 lines.append('  ' + n['page'])
     lines += ['', '## ' + ('Node index' if en else 'Полный каталог узлов') + f' ({len(nodes)})']
     for n in nodes:
-        lines.append(f"- [{n['id']}] {n['title']} — {n['tag']}")
+        lines.append(f"- [{n['id']}] {n['title']} - {n['tag']}")
         lines.extend('  ' + p for p in n['summary'].splitlines() if p)
         if n['page']:
             lines += ['  RU: ' + n.get('ru', n['page']), '  EN: ' + n['en']]
