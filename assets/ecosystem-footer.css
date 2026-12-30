@@ -1,0 +1,85 @@
+/* Shared footer layout; each site retains its own palette and outer width. */
+footer.ecosystem-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  justify-content: stretch;
+  gap: 20px 32px;
+  border-top: 1px solid currentColor;
+  border-top-color: color-mix(in srgb, currentColor 28%, transparent);
+  padding-block: 18px 22px;
+  font-size: 12px;
+  line-height: 1.55;
+  text-align: left;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.ecosystem-footer .es-footer-local,
+.ecosystem-footer .es-footer-common { min-width: 0; }
+.ecosystem-footer .es-footer-local-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+  margin: 0 0 4px;
+}
+.ecosystem-footer .es-footer-local-note {
+  margin: 0 0 8px;
+  line-height: 1.55;
+}
+.ecosystem-footer .es-footer-common {
+  display: grid;
+  gap: 5px;
+}
+.ecosystem-footer .es-footer-group {
+  display: grid;
+  grid-template-columns: 6.3rem minmax(0, 1fr);
+  align-items: baseline;
+  justify-content: start;
+  align-content: start;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.ecosystem-footer .es-footer-label {
+  font-weight: 600;
+  opacity: .85;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.ecosystem-footer .es-footer-links,
+.ecosystem-footer .es-footer-local-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  align-items: baseline;
+  justify-content: start;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.ecosystem-footer a {
+  display: inline-block;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+  padding-block: 2px;
+}
+.ecosystem-footer .es-footer-local-title a { text-decoration: none; }
+.ecosystem-footer a:hover,
+.ecosystem-footer a:focus-visible { text-decoration-thickness: 2px; }
+.ecosystem-footer a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 760px) {
+  footer.ecosystem-footer { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 420px) {
+  .ecosystem-footer .es-footer-group { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ecosystem-footer .es-footer-common { gap: 8px; }
+}
+@media print { footer.ecosystem-footer { display: none; } }

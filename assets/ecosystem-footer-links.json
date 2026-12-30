@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "ru": "Экосистема",
+      "en": "Ecosystem",
+      "links": [
+        {
+          "ru": "Все проекты",
+          "en": "All projects",
+          "ruUrl": "/",
+          "enUrl": "/en/"
+        },
+        {
+          "ru": "Основные работы",
+          "en": "Original works",
+          "url": "/Monophenomenalism/index.html"
+        },
+        {
+          "ru": "Карта смыслов",
+          "en": "Semantic Map",
+          "ruUrl": "/map/",
+          "enUrl": "/map/en.html"
+        },
+        {
+          "ru": "Задай вопрос",
+          "en": "Ask a Question",
+          "url": "/search/"
+        }
+      ]
+    },
+    {
+      "ru": "Публикации",
+      "en": "Publications",
+      "links": [
+        {
+          "ru": "Полные тексты",
+          "en": "Full texts",
+          "url": "/Monophenomenalism/texts.html"
+        },
+        {
+          "ru": "preprints.ru",
+          "en": "preprints.ru",
+          "url": "/Monophenomenalism/preprints.html"
+        },
+        {
+          "ru": "Zenodo",
+          "en": "Zenodo",
+          "url": "/Monophenomenalism/zenodo.html"
+        },
+        {
+          "ru": "PhilArchive",
+          "en": "PhilArchive",
+          "url": "/Monophenomenalism/philarchive.html"
+        },
+        {
+          "ru": "ORCID",
+          "en": "ORCID",
+          "url": "https://orcid.org/0009-0003-2894-7386",
+          "external": true
+        },
+        {
+          "ru": "PhilPeople",
+          "en": "PhilPeople",
+          "url": "https://philpeople.org/profiles/roman-dudnikov",
+          "external": true
+        }
+      ]
+    },
+    {
+      "ru": "Для ИИ",
+      "en": "For AI",
+      "links": [
+        {
+          "ru": "AI RU",
+          "en": "AI RU",
+          "url": "/ai_guide_ru.txt"
+        },
+        {
+          "ru": "AI EN",
+          "en": "AI EN",
+          "url": "/ai_guide_en.txt"
+        },
+        {
+          "ru": "TXT",
+          "en": "TXT",
+          "url": "/llms.txt"
+        },
+        {
+          "ru": "JSON",
+          "en": "JSON",
+          "url": "/projects/catalog.json"
+        },
+        {
+          "ru": "Workspace",
+          "en": "Workspace",
+          "ruUrl": "/workspace/#lang=ru&section=start",
+          "enUrl": "/workspace/#lang=en&section=start"
+        }
+      ]
+    }
+  ]
+}
