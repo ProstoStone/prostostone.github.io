@@ -83,3 +83,56 @@ footer.ecosystem-footer {
   .ecosystem-footer .es-footer-common { gap: 8px; }
 }
 @media print { footer.ecosystem-footer { display: none; } }
+
+/* A project-specific navigation strip always precedes the shared footer. */
+.ecosystem-footer-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  justify-content: space-between;
+  gap: 6px 20px;
+  min-width: 0;
+  margin-block-start: 24px;
+  border-top: 1px solid currentColor;
+  border-top-color: color-mix(in srgb, currentColor 28%, transparent);
+  padding-block: 10px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.ecosystem-footer-tools .es-footer-tools-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 3px 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.ecosystem-footer-tools a {
+  display: inline-block;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+  padding-block: 2px;
+}
+.ecosystem-footer-tools a:hover,
+.ecosystem-footer-tools a:focus-visible { text-decoration-thickness: 2px; }
+.ecosystem-footer-tools a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.ecosystem-footer-tools .es-footer-to-top {
+  justify-self: end;
+  text-align: right;
+  white-space: nowrap;
+}
+.ecosystem-footer-tools + footer.ecosystem-footer { margin-top: 0; }
+@media (max-width: 420px) {
+  .ecosystem-footer-tools { gap: 4px 10px; }
+}
+@media print { .ecosystem-footer-tools { display: none; } }
