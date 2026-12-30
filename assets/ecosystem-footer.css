@@ -27,6 +27,7 @@ footer.ecosystem-footer {
   margin: 0 0 8px;
   line-height: 1.55;
 }
+.ecosystem-footer .es-footer-local-note:last-child { margin-bottom: 0; }
 .ecosystem-footer .es-footer-common {
   display: grid;
   gap: 10px;
