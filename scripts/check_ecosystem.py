@@ -154,11 +154,27 @@ def objection_catalogue(data, article_base):
     return {f'CR-{number}' for number in ids}, article_urls, source_urls
 
 
-def workspace_route_sections(text):
-    """Read the actual route registry used by readRoute, not a copied ID list."""
+def workspace_route_registry(text):
+    """Read the actual route registry and supported filter keys from readRoute."""
     match = re.search(r'\bconst\s+ids\s*=\s*(\[[^\]]*\])', text)
-    route = re.search(r'\bfunction\s+readRoute\s*\([^)]*\)\s*\{[^;]*;[^;]{0,600}?ids\.includes\(', text)
-    if not match or not route:
+    prefix = (r'\bfunction\s+readRoute\s*\(\s*hash\s*\)\s*\{\s*'
+              r'const\s+p\s*=\s*new\s+URLSearchParams\s*'
+              r'\(\s*hash\s*\.\s*slice\s*\(\s*1\s*\)\s*\)\s*')
+    section_get = r"""p\s*\.\s*get\s*\(\s*['"]section['"]\s*\)"""
+    selection = (r'ids\s*\.\s*includes\s*\(\s*' + section_get + r'\s*\)\s*\?\s*'
+                 + section_get + r"""\s*:\s*['"]start['"]""")
+    # The original route selected the section inside the returned object.
+    legacy = re.search(prefix + r';\s*return\s*\{[^{};]{0,600}?\bsection\s*:\s*'
+                       + selection + r'\s*(?=[,}])', text)
+    # The filtered route selects it in the same declaration as the hash parser.
+    filtered = re.search(
+        prefix + r',\s*section\s*=\s*' + selection
+        + r',\s*key\s*=\s*registryFilterParam\s*\(\s*section\s*\)\s*;'
+        + r'\s*return\s*\{[^{};]{0,600}?,\s*section\s*,'
+        + r"""\s*query\s*:\s*key\s*\?\s*p\s*\.\s*get\s*\(\s*['"]q['"]\s*\)\s*\|\|\s*''\s*:\s*''\s*,"""
+        + r"\s*filter\s*:\s*key\s*\?\s*p\s*\.\s*get\s*\(\s*key\s*\)\s*\|\|\s*''\s*:\s*''\s*\}",
+        text)
+    if not match or not (legacy or filtered):
         raise ValueError('Workspace readRoute/ids registry not found')
     sections = json.loads(match[1].replace("'", '"'))
     if (not isinstance(sections, list) or not sections
@@ -166,7 +182,23 @@ def workspace_route_sections(text):
                    for section in sections)
             or len(set(sections)) != len(sections) or 'start' not in sections):
         raise ValueError('invalid Workspace route IDs')
-    return set(sections)
+    filter_keys = {}
+    if filtered:
+        # Accept extra keys only on the sections whose controls actually restore them.
+        mapping = re.search(
+            r"""\bfunction\s+registryFilterParam\s*\(\s*id\s*\)\s*\{\s*return\s+"""
+            r"""id\s*===\s*['"]materials['"]\s*\?\s*['"]project['"]\s*:\s*"""
+            r"""id\s*===\s*['"]files['"]\s*\?\s*['"]repository['"]\s*:\s*null\s*;?\s*\}""",
+            text)
+        if not mapping or not {'materials', 'files'}.issubset(sections):
+            raise ValueError('Workspace filter registry not found')
+        filter_keys = {'materials': {'q', 'project'}, 'files': {'q', 'repository'}}
+    return set(sections), filter_keys
+
+
+def workspace_route_sections(text):
+    """Retain the section-only interface for callers that need just the IDs."""
+    return workspace_route_registry(text)[0]
 
 
 def criticism_search_routes(data, map_base, article_base):
@@ -256,9 +288,12 @@ def dynamic_anchor(url, anchor, page, map_ru, map_en, objections_ru, objections_
         except ValueError:
             return False
         values = dict(pairs)
-        return (len(values) == len(pairs) and set(values) in ({'lang'}, {'lang', 'section'})
-                and values['lang'] in ('ru', 'en')
-                and values.get('section', 'start') in page.workspace_sections)
+        section = values.get('section', 'start')
+        allowed = {'lang', 'section'} | page.workspace_filter_keys.get(section, set())
+        return (len(values) == len(pairs) and set(values).issubset(allowed)
+                and values.get('lang') in ('ru', 'en')
+                and section in page.workspace_sections
+                and all(values[key] for key in set(values) - {'lang', 'section'}))
     if path in ('/objections', '/objections/index.html', '/objections/en', '/objections/en/index.html'):
         match = re.fullmatch(r'list/(cr-\d{3})', anchor)
         return bool(match and match[1] in page.ids)
@@ -274,6 +309,7 @@ class Page(HTMLParser):
         self.links = []
         self.canonical = []
         self.workspace_sections = set()
+        self.workspace_filter_keys = {}
         self.element_ids = set()
         self.headings = []
         self.classes = set()
@@ -327,7 +363,7 @@ def audit(workers, timeout):
                     text = body.decode('utf-8', 'replace')
                     page.feed(text)
                     if urlsplit(final).path.rstrip('/') in ('/workspace', '/workspace/index.html'):
-                        page.workspace_sections = workspace_route_sections(text)
+                        page.workspace_sections, page.workspace_filter_keys = workspace_route_registry(text)
                     return page, None, final
                 return body, None, final
         except Exception as exc:
@@ -474,10 +510,15 @@ def audit(workers, timeout):
         if not isinstance(data, Page):
             continue
         for source, anchor in references.get(url, []):
+            raw_anchor = anchor
             anchor = unquote(anchor).split(':~:', 1)[0]
             if not anchor:
                 continue  # text fragments depend on browser text matching, not HTML IDs
-            if dynamic_anchor(final, anchor, data, *dynamic_ids):
+            # Workspace fragments are form-encoded; let parse_qsl decode their
+            # values once, preserving encoded '&' and '+' in search queries.
+            route_anchor = (raw_anchor.split(':~:', 1)[0] if urlsplit(final).path.rstrip('/') in
+                            ('/workspace', '/workspace/index.html') else anchor)
+            if dynamic_anchor(final, route_anchor, data, *dynamic_ids):
                 continue
             if anchor not in data.ids:
                 warnings.append(f'{url}#{anchor} ← {source}: anchor not found in static HTML')

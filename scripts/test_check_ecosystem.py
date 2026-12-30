@@ -112,7 +112,10 @@ class CheckerTests(TestCase):
                 row_id = 2 if url == checker.OBJECTIONS_DATA_EN else 1
                 body = self.map_catalogue([row_id], checker.OBJECTIONS_CATALOGUES[url])
             elif url == checker.WORKSPACE:
-                body = b"<script>const ids=['start']; function readRoute(hash){const p=new URLSearchParams(hash.slice(1));return {section:ids.includes(p.get('section'))?p.get('section'):'start'}}</script>"
+                body = ('<script>' + self.workspace_filtered_route() + '</script>').encode()
+            elif url == checker.BASE + '/':
+                body = (b'<a href="/workspace/#lang=en&amp;section=materials&amp;q=a%26b%2Bc&amp;project=yavlenie">'
+                        b'Material search</a>')
             elif url in checker.CRITICISM_INDICES:
                 body = b'[["001","title","keywords",[],[],["map question","map answer"]]]'
             elif url == checker.BASE + '/objections/':
@@ -132,6 +135,8 @@ class CheckerTests(TestCase):
         self.assertIn('/mapobjections/en/#read-CR-001', report.getvalue())
         self.assertNotIn('/objections/#list/cr-001', report.getvalue())
         self.assertNotIn('/mapobjections/#read-CR-001', report.getvalue())
+        self.assertNotIn('Workspace readRoute/ids registry not found', report.getvalue())
+        self.assertNotIn('ANCHOR: ' + checker.WORKSPACE, report.getvalue())
         urls = [call.args[0].full_url for call in fetched.call_args_list]
         self.assertEqual(urls.count(checker.BASE + '/objections/'), 1)
         self.assertEqual(urls.count(checker.BASE + '/objections/en/'), 1)
@@ -176,6 +181,72 @@ class CheckerTests(TestCase):
             self.assertFalse(check(bad), bad)
         with self.assertRaises(ValueError):
             checker.workspace_route_sections("const ids=['start'];")
+
+    def workspace_filtered_route(self):
+        return (
+            "const ids=['start','files','works','materials','some-new-section'];"
+            "function registryFilterParam(id){return id==='materials'?'project':id==='files'?'repository':null}"
+            "function readRoute(hash){const p=new URLSearchParams(hash.slice(1)),"
+            "section=ids.includes(p.get('section'))?p.get('section'):'start',"
+            "key=registryFilterParam(section);return {lang:p.get('lang')==='en'?'en':'ru',"
+            "section,query:key?p.get('q')||'':'',filter:key?p.get(key)||'':''}}"
+            "function sectionHash(id,language=lang,filters={}){}"
+        )
+
+    def test_workspace_filtered_routes_follow_section_registry(self):
+        page = checker.Page()
+        page.workspace_sections, page.workspace_filter_keys = checker.workspace_route_registry(
+            self.workspace_filtered_route())
+        self.assertEqual(page.workspace_sections, {'start', 'files', 'works', 'materials', 'some-new-section'})
+        self.assertEqual(page.workspace_filter_keys, {'materials': {'q', 'project'}, 'files': {'q', 'repository'}})
+        check = lambda anchor: checker.dynamic_anchor(checker.WORKSPACE, anchor, page, set(), set(), set(), set())
+        for good in (
+            'lang=ru', 'lang=en&section=works', 'lang=en&section=some-new-section',
+            'lang=en&section=materials&q=weightlessness&project=yavlenie',
+            'lang=ru&section=files&repository=ProstoStone%2Fyavlenie',
+            'lang=en&section=files&q=a%26b%2Bc',
+            'lang=ru&section=materials&project=Justresearch',
+        ):
+            self.assertTrue(check(good), good)
+        for bad in (
+            'lang=en&section=materials&repository=ProstoStone%2Fyavlenie',
+            'lang=en&section=files&project=yavlenie',
+            'lang=en&section=works&q=weightlessness',
+            'lang=en&q=weightlessness',
+            'lang=en&section=materials&q=',
+            'lang=en&section=materials&q=x&q=y',
+            'lang=en&section=files&repository=Repo&junk=x',
+            'lang=en&section=absent&q=x',
+            'section=materials&q=x',
+        ):
+            self.assertFalse(check(bad), bad)
+
+    def test_workspace_filtered_route_registry_fails_closed(self):
+        route = self.workspace_filtered_route()
+        mutations = (
+            route.replace("section=ids.includes(p.get('section'))?p.get('section'):'start'",
+                          "section=p.get('section')") + "function elsewhere(){return ids.includes(p.get('section'))}",
+            route.replace("section,query:", "section:'start',query:"),
+            route.replace("?'project':", "?'repository':"),
+            route.replace("registryFilterParam(section)", "otherFilterParam(section)"),
+            route.replace("['start','files','works','materials','some-new-section']", "['start','works']"),
+            "const ids=['start','files'];function readRoute(hash){const p=new URLSearchParams(hash.slice(1));"
+            "return {section:p.get('section')}}function other(){return {section:ids.includes(p.get('section'))?p.get('section'):'start'}}",
+        )
+        for broken in mutations:
+            with self.subTest(broken=broken):
+                with self.assertRaises(ValueError):
+                    checker.workspace_route_registry(broken)
+
+    def test_legacy_workspace_routes_do_not_accept_filter_keys(self):
+        page = checker.Page()
+        page.workspace_sections, page.workspace_filter_keys = checker.workspace_route_registry(
+            "const ids=['start','files','materials'];function readRoute(hash){"
+            "const p=new URLSearchParams(hash.slice(1));return {section:ids.includes(p.get('section'))?p.get('section'):'start'}}")
+        check = lambda anchor: checker.dynamic_anchor(checker.WORKSPACE, anchor, page, set(), set(), set(), set())
+        self.assertTrue(check('lang=en&section=files'))
+        self.assertFalse(check('lang=en&section=files&q=x'))
+        self.assertFalse(check('lang=ru&section=materials&project=yavlenie'))
 
     def test_reader_generated_anchors_follow_real_heading_order_and_collisions(self):
         script = b"""var toolbar=document.querySelector('.reading-toolbar'),themeButton=document.querySelector('.theme-toggle');
