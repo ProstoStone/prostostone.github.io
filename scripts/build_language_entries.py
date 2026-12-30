@@ -21,7 +21,7 @@ EDITS = json.loads(r'''{
     ],
     [
       "<title>Монофеноменализм - Роман Дудников | Monophenomenalism</title>",
-      "<title>Monophenomenalism - Roman Dudnikov</title>"
+      "<title>Monophenomenalism - Roman Dudnikov | Works and Research</title>"
     ],
     [
       "<meta name=\"description\" content=\"Философские работы Романа Дудникова: Монофеноменализм, Модель явления и Рабочая карта на русском и английском языках. Карта смыслов, пояснительные статьи и самостоятельные исследования ChatGPT.\">",
@@ -37,7 +37,7 @@ EDITS = json.loads(r'''{
     ],
     [
       "<meta property=\"og:title\" content=\"Монофеноменализм - Роман Дудников\">",
-      "<meta property=\"og:title\" content=\"Monophenomenalism - Roman Dudnikov\">"
+      "<meta property=\"og:title\" content=\"Monophenomenalism - Roman Dudnikov | Works and Research\">"
     ],
     [
       "<meta property=\"og:description\" content=\"Три основные работы и связанные проекты: карта смыслов, пояснения и самостоятельные исследования.\">",
