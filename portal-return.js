@@ -2,10 +2,12 @@
 (function(){
   'use strict';
   var origin=location.origin;
-  var project=/^\/(?:Monophenomenalism|map|yavlenie|second-reading|Justresearch|objections|mapobjections|workspace)(?:\/|$)/;
+  var project=/^\/(?:Monophenomenalism|map|yavlenie|second-reading|Justresearch|objections|mapobjections|workspace|search)(?:\/|$)/;
   var portal=/^\/(?:index\.html|en\/?|en\/index\.html)?$/;
   var alias=/^\/projects\/(?:index\.html)?$/;
   var isPortal=portal.test(location.pathname);
+  var isSearch=/^\/search(?:\/(?:index\.html)?)?$/.test(location.pathname);
+  var entryHash=location.hash;
   function localURL(value){
     if(!value)return null;
     try{var u=new URL(value);return u.origin===origin?u:null;}catch(e){return null;}
@@ -35,6 +37,7 @@
     link.lang=english?'en':'ru';
     link.setAttribute('aria-label',isPortal?(english?'Back to previous project':'Назад к предыдущему проекту'):(english?'Back to all projects':'Назад ко всем проектам'));
     if(isPortal)link.href=destination.href;
+    else if(isSearch&&portal.test(prior.pathname))link.href=prior.href;
     else if(prior.searchParams.get('q')){
       // Same-origin referrers retain the query (but omit fragments).
       // The history path below still restores the original entry exactly.
@@ -52,7 +55,7 @@
   document.head.appendChild(css);
   document.body.appendChild(link);
   link.addEventListener('click',function(e){
-    if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&history.length>1){
+    if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&history.length>1&&!(isSearch&&location.hash!==entryHash)){
       e.preventDefault();history.back();
     }
   });
@@ -61,6 +64,9 @@
     addEventListener('hashchange',language);
     addEventListener('popstate',language);
   }else{
+    if(isSearch&&typeof MutationObserver==='function'){
+      new MutationObserver(language).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    }
     if(location.pathname.startsWith('/map/')){
       var meditation=document.getElementById('meditate');
       if(meditation)meditation.addEventListener('click',function(){link.remove();},{once:true});
@@ -78,7 +84,7 @@
     }
     var startHash=location.hash;
     addEventListener('hashchange',function(){
-      if(location.hash!==startHash)link.remove();
+      if(location.hash!==startHash&&!(isSearch&&location.hash==='#top'))link.remove();
     });
   }
 })();
