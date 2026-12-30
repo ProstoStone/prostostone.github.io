@@ -134,3 +134,28 @@ footer.ecosystem-footer {
 /* Navigation buttons and links share the non-underlined footer style. */
 .ecosystem-footer button,
 .ecosystem-footer-tools button { text-decoration: none !important; }
+
+/* Keep the same link contrast on light and dark project themes. */
+.ecosystem-footer a,
+.ecosystem-footer-tools a,
+.ecosystem-footer button,
+.ecosystem-footer-tools button {
+  opacity: .85;
+  transition: opacity 140ms ease;
+}
+@media (hover: hover) {
+  .ecosystem-footer a:hover,
+  .ecosystem-footer-tools a:hover,
+  .ecosystem-footer button:hover,
+  .ecosystem-footer-tools button:hover { opacity: 1; }
+}
+.ecosystem-footer a:focus-visible,
+.ecosystem-footer-tools a:focus-visible,
+.ecosystem-footer button:focus-visible,
+.ecosystem-footer-tools button:focus-visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .ecosystem-footer a,
+  .ecosystem-footer-tools a,
+  .ecosystem-footer button,
+  .ecosystem-footer-tools button { transition: none; }
+}
