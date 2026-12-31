@@ -448,5 +448,99 @@ class CheckerTests(TestCase):
                 checker.objection_readings(broken, {'CR-001', 'CR-002'})
 
 
+
+class SitemapSeoTests(TestCase):
+    def page(self, url, lang='en', alternates=(), content=None, canonical=None):
+        c = f'<link rel="canonical" href="{canonical or url}">'
+        links = ''.join(f'<link rel="alternate" hreflang="{language}" href="{target}">'
+                        for language, target in alternates)
+        default = '<title>Read the work</title><meta name="description" content="An accurate description.">'
+        page = checker.Page()
+        page.feed(f'<html lang="{lang}"><head>{c}{links}{default if content is None else content}</head></html>')
+        page.close()
+        return page
+
+    def test_paired_pages_and_single_workspace_hash_app_are_valid(self):
+        ru, en = checker.BASE + '/ru/', checker.BASE + '/en/'
+        workspace = checker.WORKSPACE
+        alternate = [('ru', ru), ('en', en), ('x-default', ru)]
+        pages = {ru: self.page(ru, 'ru', alternate), en: self.page(en, 'en', alternate),
+                 workspace: self.page(workspace, 'ru')}
+        # Linked but intentionally not indexed utilities do not become SEO requirements.
+        alias = checker.BASE + '/projects/'
+        utility = self.page(alias, content='<meta name="robots" content="noindex">')
+        cache = {url: (page, None, url) for url, page in {**pages, alias: utility}.items()}
+        self.assertEqual(checker.sitemap_seo(set(pages), cache), (3, [], []))
+
+    def test_sitemap_canonical_lang_noindex_and_required_metadata(self):
+        u = checker.BASE + '/article/'
+        html = '<title></title><title>Duplicate</title><meta name="robots" content="noindex">'
+        page = self.page(u, 'invalid language', content=html, canonical=checker.BASE + '/wrong/')
+        result = checker.sitemap_seo({u}, {u: (page, None, u)})
+        self.assertEqual(result[0], 1)
+        for fragment in ('canonical does not match', 'noindex directive', 'invalid HTML language',
+                         'nonempty title', 'nonempty meta description'):
+            self.assertTrue(any(fragment in line for line in result[1]), fragment)
+
+    def test_missing_canonical_and_header_noindex_and_redirect(self):
+        u, final = checker.BASE + '/old/', checker.BASE + '/new/'
+        page = self.page(u)
+        page.canonical = []
+        page.x_robots = ['googlebot: noindex']
+        page.content_type = 'application/json'
+        _, errors, _ = checker.sitemap_seo({u}, {u: (page, None, final)})
+        for fragment in ('missing canonical', 'noindex directive', 'redirects to', 'returned application/json'):
+            self.assertTrue(any(fragment in line for line in errors), fragment)
+
+    def test_hreflang_requires_self_correct_language_and_reciprocal_peer(self):
+        ru, en, other = (checker.BASE + '/' + k + '/' for k in ('ru', 'en', 'other'))
+        a = self.page(ru, 'ru', [('ru', ru), ('en', en), ('de', other), ('x-default', ru)])
+        b = self.page(en, 'fr', [('en', en), ('en', en), ('ru', ru + '#view')])
+        _, errors, _ = checker.sitemap_seo({ru, en}, {ru: (a, None, ru), en: (b, None, en)})
+        for fragment in ('disagrees with peer HTML language', 'lacks reciprocal link', 'non-sitemap HTML',
+                         'duplicate hreflang', 'invalid hreflang URL', 'lacks a self link'):
+            self.assertTrue(any(fragment in line for line in errors), fragment)
+
+    def test_jsonld_optional_valid_object_array_and_invalid_json(self):
+        u = checker.BASE + '/article/'
+        metadata = '<title>Title</title><meta name="description" content="Description">'
+        for raw in ('{"@type":"WebPage"}', '[{"@type":"WebPage"}]', ''):
+            extra = f'<script type="application/ld+json">{raw}</script>' if raw else ''
+            p = self.page(u, content=metadata + extra)
+            self.assertEqual(checker.sitemap_seo({u}, {u: (p, None, u)})[1], [])
+        for raw in ('{oops}', '123', '[1]', '[]'):
+            p = self.page(u, content=metadata + f'<script type="application/ld+json">{raw}</script>')
+            self.assertTrue(any('invalid JSON-LD' in issue for issue in checker.sitemap_seo(
+                {u}, {u: (p, None, u)})[1]))
+
+    def test_size_budget_is_advisory_not_error(self):
+        u = checker.BASE + '/objections/en/'
+        page = self.page(u)
+        for size, warning in ((1_799_999, ''), (1_800_000, 'approaches'), (2_000_000, 'exceeds'), (3_078_632, 'exceeds')):
+            page.byte_length = size
+            count, errors, warnings = checker.sitemap_seo({u}, {u: (page, None, u)})
+            self.assertEqual(count, 1)
+            self.assertEqual(errors, [])
+            self.assertEqual(len(warnings), int(bool(warning)))
+            if warning:
+                self.assertIn(warning, warnings[0])
+
+    def test_author_profile_pair_uses_catalogue_urls_and_local_footer(self):
+        ru, en = checker.BASE + '/author/', checker.BASE + '/en/author/'
+        c = CheckerTests().catalogue()
+        c['author_profile'] = {'ru': ru, 'en': en}
+        errors = []
+        self.assertEqual(checker.catalogue_requirements(c, errors), {ru, en})
+        self.assertEqual(errors, [])
+        self.assertEqual(checker.footer_mode(ru), 'ru')
+        self.assertEqual(checker.footer_mode(en + 'index.html'), 'en')
+        self.assertIsNone(checker.footer_mode(checker.BASE + '/map/text/en/topics/five-theses/'))
+
+    def test_non_html_primary_editions_are_not_metadata_failures(self):
+        pdf, text = checker.BASE + '/edition.pdf', checker.BASE + '/edition.txt'
+        self.assertEqual(checker.sitemap_seo({pdf, text}, {pdf: (b'', None, pdf), text: (b'', None, text)}),
+                         (0, [], []))
+
+
 if __name__ == '__main__':
     unittest_main()

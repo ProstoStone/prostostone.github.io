@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Read-only public ecosystem audit; run manually after Pages publication.
 
-Usage: python3 scripts/check_ecosystem.py [--workers 6] [--timeout 15]
+Usage: python3 scripts/check_ecosystem.py [--workers 6] [--timeout 15] [--seo]
 Checks each sitemap URL, same-origin document links and ordinary HTML anchors,
 plus the machine catalogue and its data-backed graph/criticism anchors,
 including the public search indices and bilingual map of criticism,
 plus the new bilingual objection readings, Workspace navigation and common footer links.
+Optional --seo also validates metadata on canonical sitemap HTML, without extra fetches.
 No analytics, writes, credentials or recrawl requests.
 Music/video/image assets and third-party URLs are intentionally not fetched.
 """
@@ -46,7 +47,7 @@ CRITICISM_INDICES = {
 }
 WORK_IDS = {'monophenomenalism', 'model', 'working-map'}
 TOP_URLS = ('home', 'home_en', 'catalog', 'root_index', 'primary_library',
-            'root_guides', 'primary_index', 'primary_catalog', 'publication_catalogs')
+            'root_guides', 'primary_index', 'primary_catalog', 'publication_catalogs', 'author_profile')
 RECORD_URLS = ('urls', 'txt', 'pdf', 'llms', 'guides', 'local_reading_edition',
                'text_urls', 'graph_data', 'data', 'full_html')
 
@@ -413,6 +414,8 @@ def footer_mode(url):
     path = footer_path(url)
     if path in ('/', '/en/'):
         return 'both'
+    if path in ('/author/', '/en/author/'):
+        return 'en' if path.startswith('/en/') else 'ru'
     if path in ('/search/', '/search'):
         return 'excluded'
     if path in ('/search/questions-ru.html', '/search/questions-en.html'):
@@ -602,9 +605,34 @@ class Page(HTMLParser):
         self.classes = set()
         self.scripts = []
         self.generated_reader_ids = set()
+        # Metadata only; the ordinary link audit still uses its original scope.
+        self.lang = ''
+        self.titles = []
+        self.descriptions = []
+        self.robots = []
+        self.hreflangs = []
+        self.jsonld = []
+        self.jsonld_errors = []
+        self.byte_length = 0
+        self.content_type = ''
+        self.x_robots = []
+        self._title = None
+        self._jsonld = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == 'html':
+            self.lang = (a.get('lang') or '').strip()
+        if tag == 'title':
+            self._title = []
+        if tag == 'script' and (a.get('type') or '').strip().lower() == 'application/ld+json':
+            self._jsonld = []
+        if tag == 'meta':
+            name = (a.get('name') or '').strip().lower()
+            if name == 'description':
+                self.descriptions.append((a.get('content') or '').strip())
+            elif name in ('robots', 'googlebot', 'bingbot', 'yandex', 'yandexbot'):
+                self.robots.append(a.get('content') or '')
         if a.get('id'):
             self.ids.add(a['id'])
             self.element_ids.add(a['id'])
@@ -617,17 +645,151 @@ class Page(HTMLParser):
             self.ids.add(a['name'])
         if tag == 'a' and a.get('href'):
             self.links.append(a['href'])
-        if tag == 'link' and a.get('href'):
-            rel = (a.get('rel') or '').split()
-            if 'canonical' in rel:
+        if tag == 'link':
+            rel = (a.get('rel') or '').lower().split()
+            if 'canonical' in rel and a.get('href'):
                 self.canonical.append(a['href'])
-            if any(r in rel for r in ('canonical', 'alternate', 'help')):
+            if 'alternate' in rel and 'hreflang' in a:
+                self.hreflangs.append(((a.get('hreflang') or '').strip().lower(), a.get('href') or ''))
+            if a.get('href') and any(r in rel for r in ('canonical', 'alternate', 'help')):
                 self.links.append(a['href'])
         if tag == 'meta' and a.get('name') == 'citation_pdf_url' and a.get('content'):
             self.links.append(a['content'])
+ 
+
+    def handle_data(self, data):
+        if self._title is not None:
+            self._title.append(data)
+        if self._jsonld is not None:
+            self._jsonld.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == 'title' and self._title is not None:
+            self.titles.append(' '.join(''.join(self._title).split()))
+            self._title = None
+        if tag == 'script' and self._jsonld is not None:
+            try:
+                data = json.loads(''.join(self._jsonld))
+                if not isinstance(data, (dict, list)) or not data or (
+                        isinstance(data, list) and not all(isinstance(item, dict) for item in data)):
+                    raise ValueError('expected a JSON-LD object or array of objects')
+                self.jsonld.append(data)
+            except (ValueError, TypeError) as exc:
+                self.jsonld_errors.append(str(exc))
+            finally:
+                self._jsonld = None
 
 
-def audit(workers, timeout):
+SEO_HTML_WARNING_BYTES = 1_800_000
+SEO_HTML_LIMIT_BYTES = 2_000_000  # conservative current Googlebot HTML fetch limit; not a ranking rule
+
+
+def seo_url(base, href):
+    """A crawlable same-site HTTPS URL, never a fragment/UI state."""
+    if not isinstance(href, str) or not href.strip() or re.search(r'\s', href):
+        return None
+    try:
+        resolved = urljoin(base, href)
+        parsed = urlsplit(resolved)
+        if parsed.scheme != 'https' or parsed.netloc != HOST or parsed.fragment:
+            return None
+        return key(resolved)
+    except ValueError:
+        return None
+
+
+def seo_language(language):
+    # Accept normal BCP 47 tags used by pages (ru, en, en-GB, etc.).
+    return bool(re.fullmatch(r'[a-z]{2,8}(?:-[a-z0-9]{1,8})*', language.lower()))
+
+
+def seo_noindex(page):
+    return bool(re.search(r'\b(?:noindex|none)\b', ' '.join(page.robots + page.x_robots), re.I))
+
+
+def sitemap_seo(listed, cache):
+    """Check only published sitemap HTML, not linked utilities, aliases or hash routes.
+
+    Reuses existing responses. Non-HTML editions are outside this metadata check.
+    JSON-LD is optional and never interpreted as proof of Google rich-result eligibility.
+    """
+    issues, notices = [], []
+    records = {}
+    for url in sorted(listed):
+        data, error, final = cache.get(url, (None, 'not fetched', url))
+        if not error and isinstance(data, Page) and kind(url) in ('', '.html', '.htm'):
+            records[url] = (data, final)
+        elif not error and kind(url) in ('', '.html', '.htm'):
+            issues.append(f'{url}: sitemap HTML did not return HTML')
+    def issue(url, message):
+        issues.append(f'{url}: {message}')
+
+    for url, (page, final) in records.items():
+        if len(page.canonical) != 1:
+            # The ordinary audit already diagnoses multiple canonicals; avoid redundant logs there.
+            if not page.canonical:
+                issue(url, 'missing canonical link')
+        elif seo_url(final, page.canonical[0]) != url:
+            issue(url, f'canonical does not match sitemap URL ({page.canonical[0]})')
+        if key(final) != url:
+            issue(url, f'sitemap URL redirects to {final}')
+        if page.content_type and page.content_type.split(';', 1)[0].strip().lower() != 'text/html':
+            issue(url, f'sitemap HTML returned {page.content_type}')
+        if seo_noindex(page):
+            issue(url, 'noindex directive on sitemap page')
+        if not seo_language(page.lang):
+            issue(url, 'missing or invalid HTML language')
+        if len(page.titles) != 1 or not page.titles[0] or page._title is not None:
+            issue(url, 'expected one nonempty title')
+        if len(page.descriptions) != 1 or not page.descriptions[0]:
+            issue(url, 'expected one nonempty meta description')
+        for error in page.jsonld_errors:
+            issue(url, f'invalid JSON-LD: {error}')
+        if page._jsonld is not None:
+            issue(url, 'unterminated JSON-LD script')
+        if page.byte_length >= SEO_HTML_WARNING_BYTES:
+            size = f'HTML {page.byte_length:,} bytes'
+            reason = ('exceeds the current 2 MB Googlebot HTML fetch budget'
+                      if page.byte_length >= SEO_HTML_LIMIT_BYTES
+                      else 'approaches the current 2 MB Googlebot HTML fetch budget')
+            notices.append(f'{url}: {size}; {reason}. Check full-text discovery.')
+
+        if not page.hreflangs:
+            continue  # e.g. Workspace is one canonical bilingual hash application
+        alternates = {}
+        for language, href in page.hreflangs:
+            target = seo_url(final, href)
+            if language != 'x-default' and not seo_language(language):
+                issue(url, f'invalid hreflang language ({language})')
+                continue
+            if target is None:
+                issue(url, f'invalid hreflang URL ({href})')
+                continue
+            if language in alternates:
+                issue(url, f'duplicate hreflang ({language})')
+                continue
+            alternates[language] = target
+        self_langs = [lang for lang, target in alternates.items()
+                      if lang != 'x-default' and target == url
+                      and lang.split('-', 1)[0] == page.lang.lower().split('-', 1)[0]]
+        if not self_langs:
+            issue(url, 'hreflang set lacks a self link in the page language')
+        for language, target in alternates.items():
+            if target not in records:
+                issue(url, f'hreflang ({language}) targets non-sitemap HTML ({target})')
+                continue
+            if target == url or language == 'x-default':
+                continue
+            peer, peer_final = records[target]
+            if language.split('-', 1)[0] != peer.lang.lower().split('-', 1)[0]:
+                issue(url, f'hreflang ({language}) disagrees with peer HTML language ({target})')
+            peer_links = {(lang, seo_url(peer_final, href)) for lang, href in peer.hreflangs}
+            if self_langs and not any((lang, url) in peer_links for lang in self_langs):
+                issue(url, f'hreflang ({language}) lacks reciprocal link ({target})')
+    return len(records), issues, notices
+
+
+def audit(workers, timeout, seo=False):
     errors = []
     warnings = []
     cache = {}
@@ -649,6 +811,14 @@ def audit(workers, timeout):
                     page = Page()
                     text = body.decode('utf-8', 'replace')
                     page.feed(text)
+                    page.close()
+                    page.byte_length = len(body)
+                    page.content_type = ct
+                    # Read up to 8 MiB as before; preserve a larger declared size for SEO diagnostics.
+                    declared_size = response.headers.get('Content-Length', '')
+                    if declared_size.isdigit() and not response.headers.get('Content-Encoding'):
+                        page.byte_length = max(page.byte_length, int(declared_size))
+                    page.x_robots = response.headers.get_all('X-Robots-Tag', []) if hasattr(response.headers, 'get_all') else [response.headers.get('X-Robots-Tag', '')]
                     page.footer = None
                     if footer_mode(final):
                         page.footer = Footer()
@@ -689,6 +859,10 @@ def audit(workers, timeout):
             if root.tag.endswith('sitemapindex'):
                 next_scan |= {key(x) for x in locs if internal(x)} - sitemaps
             else:
+                if seo:
+                    for loc in sorted(locs):
+                        if urlsplit(loc).fragment:
+                            errors.append(f'sitemap fragment is not a crawlable page: {loc}')
                 listed |= {key(x) for x in locs if internal(x)}
         sitemaps |= next_scan
         scan = next_scan
@@ -854,6 +1028,15 @@ def audit(workers, timeout):
             if anchor not in data.ids:
                 warnings.append(f'{url}#{anchor} ← {source}: anchor not found in static HTML')
 
+    seo_issues = []
+    if seo:
+        count, seo_issues, seo_notices = sitemap_seo(listed, cache)
+        print(f'SEO: {count} sitemap HTML pages • {len(seo_issues)} metadata errors • {len(seo_notices)} advisory warnings')
+        for item in dict.fromkeys(seo_issues):
+            print('SEO ERROR:', item)
+        for item in dict.fromkeys(seo_notices):
+            print('SEO WARNING:', item)
+
     print(f'{len(sitemaps)} sitemaps • {len(listed)} sitemap URLs • {len(pages)} HTML pages scanned')
     print(f'{len(cache)} unique document URLs checked • {sum(len(v) for v in references.values())} same-origin link occurrences')
     print(f'{footers_checked} shared footer pages checked against manifest')
@@ -865,12 +1048,13 @@ def audit(workers, timeout):
         print('ERROR:', item)
     for item in dict.fromkeys(warnings):
         print('ANCHOR:', item)
-    return int(bool(errors or warnings))
+    return int(bool(errors or warnings or seo_issues))
 
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--workers', type=int, default=6)
     p.add_argument('--timeout', type=int, default=15)
+    p.add_argument('--seo', action='store_true', help='check sitemap HTML metadata and crawl size')
     args = p.parse_args()
-    raise SystemExit(audit(max(1, min(args.workers, 10)), args.timeout))
+    raise SystemExit(audit(max(1, min(args.workers, 10)), args.timeout, seo=args.seo))
