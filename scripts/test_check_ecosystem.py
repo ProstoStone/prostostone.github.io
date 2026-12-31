@@ -298,5 +298,103 @@ class CheckerTests(TestCase):
         self.assertTrue(check('/objections/en/', 'list/cr-126'))
         self.assertFalse(check('/objections/en/', 'list/cr-999'))
 
+    def footer_spec(self):
+        return {'version': 1, 'groups': [
+            {'ru': 'Группа', 'en': 'Group', 'links': [
+                {'ru': 'Все проекты', 'en': 'All projects', 'ruUrl': '/', 'enUrl': '/en/'},
+                {'ru': 'Workspace', 'en': 'Workspace',
+                 'ruUrl': '/workspace/#lang=ru&section=start',
+                 'enUrl': '/workspace/#lang=en&section=start'},
+                {'ru': 'ORCID', 'en': 'ORCID', 'url': 'https://orcid.org/0000',
+                 'external': True},
+                {'ru': 'Текст', 'en': 'Text', 'url': '/llms.txt'},
+            ]}
+        ]}
+
+    def footer_html(self, expected, mode):
+        # Exercise real markup semantics, including bilingual labels, nesting,
+        # HTML-escaped fragments and relative or absolute same-origin addresses.
+        from html import escape
+        langs = ('ru', 'en') if mode == 'both' else (mode,)
+        html = '<html lang="ru"><link rel="stylesheet" href="/assets/ecosystem-footer.css?v=2">'
+        html += '<div class="ecosystem-footer-tools"><a class="es-footer-to-top" href="#top">Top</a></div>' * len(langs)
+        html += '<footer class="ecosystem-footer">'
+        for lang in langs:
+            html += f'<div class="es-footer-common" lang="{lang}">'
+            for label, links in expected[lang]:
+                html += f'<nav class="es-footer-group" aria-label="{escape(label)}"><span>{escape(label)}</span>'
+                for text, href, external in links:
+                    extra = ' target="_blank" rel="noopener noreferrer"' if external else ''
+                    href = href.removeprefix(checker.BASE)
+                    html += f'<a href="{escape(href)}"{extra}><span>{escape(text)}</span></a>'
+                html += '</nav>'
+            html += '</div>'
+        return html + '</footer></html>'
+
+    def test_footer_manifest_derives_localized_and_bilingual_links(self):
+        expected = checker.footer_manifest(json.dumps(self.footer_spec()).encode())
+        self.assertEqual([len(expected[l][0][1]) for l in ('ru', 'en', 'bilingual')], [4, 4, 6])
+        self.assertEqual(expected['bilingual'][0][1][2][0], 'Workspace RU')
+        self.assertEqual(expected['bilingual'][0][1][-1][0], 'Текст / Text')
+        for mode in ('ru', 'en', 'both', 'bilingual'):
+            with self.subTest(mode=mode):
+                page = checker.Footer()
+                page.feed(self.footer_html(expected, mode))
+                self.assertEqual(checker.footer_issues(page, checker.BASE + '/', mode, expected), [])
+
+    def test_footer_manifest_rejects_malformed_or_misclassified_links(self):
+        import copy
+        for change in ({'url': '/same', 'ruUrl': '/ru'}, {'enUrl': None},
+                       {'ruUrl': 'https://other.invalid/'}, {'ruUrl': 'javascript:alert(1)'},
+                       {'ruUrl': ''}, {'external': True}):
+            spec = copy.deepcopy(self.footer_spec())
+            spec['groups'][0]['links'][0].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                checker.footer_manifest(json.dumps(spec).encode())
+
+    def test_footer_checks_missing_wrong_duplicate_external_language_and_strip(self):
+        expected = checker.footer_manifest(json.dumps(self.footer_spec()).encode())
+        original = self.footer_html(expected, 'en')
+        for html in (
+            original.replace('<a href="/llms.txt"><span>Text</span></a>', ''),
+            original.replace('href="/llms.txt"', 'href="/other.txt"'),
+            original.replace('<span>Text</span>', '<span>Wrong</span>'),
+            original.replace('target="_blank" rel="noopener noreferrer"', 'target="_self"'),
+            original.replace('lang="en"', 'lang="ru"'),
+            original.replace('class="ecosystem-footer-tools"', 'class="other"'),
+            original.replace('class="es-footer-to-top"', 'class="other"'),
+            original.replace('</nav>', '<a href="/llms.txt">Text</a></nav>'),
+            original.replace('ecosystem-footer.css', 'wrong.css'),
+            '<html><p>No footer</p></html>',
+        ):
+            with self.subTest(html=html[:80]):
+                page = checker.Footer()
+                page.feed(html)
+                self.assertTrue(checker.footer_issues(page, checker.BASE + '/en/', 'en', expected))
+
+    def test_footer_scope_keeps_intentional_exceptions_and_covers_new_pages(self):
+        for path, mode in (
+            ('/', 'both'), ('/en/index.html', 'both'),
+            ('/Monophenomenalism/index.html', 'bilingual'), ('/Monophenomenalism/zenodo.html', 'bilingual'),
+            ('/Monophenomenalism/model_en-1.html', 'en'), ('/Monophenomenalism/working_map-2.html', 'ru'),
+            ('/second-reading/en/52.html', 'en'), ('/Justresearch/bookmarks.html', 'ru'),
+            ('/yavlenie/new-article/', 'ru'), ('/yavlenie/en/new-article/index.html', 'en'),
+            ('/yavlenie/en/404.html', 'en'), ('/objections/en/', 'en'),
+            ('/yavlenie/works/model/', 'ru'), ('/yavlenie/en/works/model/', 'en'),
+            ('/search/questions-en.html', 'en'), ('/search/?q=test', 'excluded'),
+            ('/map/', None), ('/mapobjections/en/', None), ('/workspace/', None),
+            ('/projects/', None), ('/yavlenie/originals/model-1.html', None),
+            ('/Monophenomenalism/music-credits.html', None)
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(checker.footer_mode(checker.BASE + path), mode)
+        expected = checker.footer_manifest(json.dumps(self.footer_spec()).encode())
+        page = checker.Footer()
+        page.feed('<input type="search">')
+        self.assertEqual(checker.footer_issues(page, checker.BASE + '/search/', 'excluded', expected), [])
+        page.feed(self.footer_html(expected, 'ru'))
+        self.assertTrue(checker.footer_issues(page, checker.BASE + '/search/', 'excluded', expected))
+
+
 if __name__ == '__main__':
     unittest_main()

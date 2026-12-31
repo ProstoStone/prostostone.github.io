@@ -5,7 +5,7 @@ Usage: python3 scripts/check_ecosystem.py [--workers 6] [--timeout 15]
 Checks each sitemap URL, same-origin document links and ordinary HTML anchors,
 plus the machine catalogue and its data-backed graph/criticism anchors,
 including the public search indices and bilingual map of criticism,
-plus routes defined by the published Workspace navigation.
+plus routes defined by the published Workspace navigation and the common footer links.
 No analytics, writes, credentials or recrawl requests.
 Music/video/image assets and third-party URLs are intentionally not fetched.
 """
@@ -302,6 +302,203 @@ def dynamic_anchor(url, anchor, page, map_ru, map_en, objections_ru, objections_
     return False
 
 
+# The footer manifest is the source of the common links, not of local navigation.
+FOOTER_MANIFEST = BASE + '/assets/ecosystem-footer-links.json'
+FOOTER_EXTRA_PAGES = {BASE + path for path in (
+    '/yavlenie/404.html', '/yavlenie/en/404.html',
+    '/Justresearch/bookmarks.html', '/Justresearch/en/bookmarks.html',
+    '/search/questions-ru.html', '/search/questions-en.html',
+)}
+FOOTER_BILINGUAL_LIBRARY = {'index.html', 'texts.html', 'preprints.html',
+                            'zenodo.html', 'philarchive.html'}
+
+
+def footer_path(url):
+    path = urlsplit(url).path
+    return path[:-10] if path.endswith('/index.html') else path
+
+
+def footer_mode(url):
+    """Require the standard on the published projects that adopted it."""
+    path = footer_path(url)
+    if path in ('/', '/en/'):
+        return 'both'
+    if path in ('/search/', '/search'):
+        return 'excluded'
+    if path in ('/search/questions-ru.html', '/search/questions-en.html'):
+        return 'en' if '-en.html' in path else 'ru'
+    if path.startswith('/Monophenomenalism/'):
+        file = path.removeprefix('/Monophenomenalism/') or 'index.html'
+        if file in FOOTER_BILINGUAL_LIBRARY:
+            return 'bilingual'
+        if (re.fullmatch(r'[a-zA-Z0-9_.-]+\.html', file)
+                and file not in ('download.html', 'music-credits.html')
+                and not file.startswith(('google', 'yandex_'))):
+            return 'en' if re.search(r'_en(?:-\d+)?\.html$', file) else 'ru'
+        return None
+    if re.fullmatch(r'/(?:second-reading|Justresearch|objections)/(?:en/)?(?:[a-zA-Z0-9_.-]+\.html)?', path):
+        if path.rsplit('/', 1)[-1].startswith(('google', 'yandex_')):
+            return None
+        return 'en' if '/en/' in path else 'ru'
+    if re.fullmatch(r'/yavlenie/(?:en/)?(?:[a-z0-9-]+/)*(?:404\.html)?', path):
+        if path.startswith(('/yavlenie/originals/', '/yavlenie/templates/')):
+            return None
+        return 'en' if path.startswith('/yavlenie/en/') else 'ru'
+    return None
+
+
+def footer_manifest(data):
+    """Validate the known manifest schema and derive the three rendering modes."""
+    root = json.loads(data)
+    if (not isinstance(root, dict) or root.get('version') != 1
+            or not isinstance(root.get('groups'), list) or not root['groups']):
+        raise ValueError('invalid footer manifest')
+    expected = {'ru': [], 'en': [], 'bilingual': []}
+    labels = {'ru': set(), 'en': set()}
+
+    def label(obj, lang):
+        value = obj.get(lang)
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError('missing footer label')
+        return value
+
+    def address(value, external):
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError('missing footer address')
+        full = urljoin(BASE + '/', value)
+        p = urlsplit(full)
+        if p.scheme != 'https' or not p.hostname or (p.netloc != HOST) != external:
+            raise ValueError('invalid footer address or external flag')
+        return full
+
+    for group in root['groups']:
+        if not isinstance(group, dict) or not isinstance(group.get('links'), list) or not group['links']:
+            raise ValueError('invalid footer group')
+        ru, en = label(group, 'ru'), label(group, 'en')
+        for lang, text in (('ru', ru), ('en', en)):
+            if text in labels[lang]:
+                raise ValueError('duplicate footer group')
+            labels[lang].add(text)
+        ru_links, en_links, both_links = [], [], []
+        for item in group['links']:
+            if not isinstance(item, dict) or type(item.get('external', False)) is not bool:
+                raise ValueError('invalid footer link')
+            r, e = label(item, 'ru'), label(item, 'en')
+            external = item.get('external', False)
+            if 'url' in item and not ('ruUrl' in item or 'enUrl' in item):
+                r_url = e_url = address(item['url'], external)
+            elif 'url' not in item and 'ruUrl' in item and 'enUrl' in item:
+                r_url, e_url = address(item['ruUrl'], external), address(item['enUrl'], external)
+            else:
+                raise ValueError('ambiguous footer address')
+            ru_links.append((r, r_url, external))
+            en_links.append((e, e_url, external))
+            if r_url == e_url:
+                both_links.append((r if r == e else r + ' / ' + e, r_url, external))
+            else:
+                both_links.extend(((r if r != e else r + ' RU', r_url, external),
+                                   (e if r != e else e + ' EN', e_url, external)))
+        for records in (ru_links, en_links, both_links):
+            if len({url for _, url, _ in records}) != len(records):
+                raise ValueError('duplicate footer address within group')
+        expected['ru'].append((ru, ru_links))
+        expected['en'].append((en, en_links))
+        expected['bilingual'].append((ru + ' / ' + en, both_links))
+    return expected
+
+
+class Footer(HTMLParser):
+    """Read semantic footer groups and the local strip, without executing JS."""
+    VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.footers = 0
+        self.tools = 0
+        self.top = 0
+        self.styles = []
+        self.groups = []
+        self.anchor = None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        classes = set((a.get('class') or '').split())
+        _, lang, inside, group = self.stack[-1] if self.stack else ('', '', False, None)
+        lang = a.get('lang') or lang
+        if 'ecosystem-footer' in classes:
+            self.footers += 1
+            inside = True
+        if 'ecosystem-footer-tools' in classes:
+            self.tools += 1
+        if 'es-footer-to-top' in classes:
+            self.top += 1
+        if tag == 'link' and 'stylesheet' in (a.get('rel') or '').split():
+            if urlsplit(a.get('href') or '').path.endswith('/assets/ecosystem-footer.css'):
+                self.styles.append(a.get('href'))
+        if inside and 'es-footer-group' in classes:
+            group = len(self.groups)
+            self.groups.append((lang, a.get('aria-label'), []))
+        if tag == 'a' and inside and group is not None:
+            self.anchor = (group, a, [])
+        if tag not in self.VOID:
+            self.stack.append((tag, lang, inside, group))
+
+    def handle_data(self, text):
+        if self.anchor:
+            self.anchor[2].append(text)
+
+    def handle_endtag(self, tag):
+        if tag == 'a' and self.anchor:
+            group, attrs, text = self.anchor
+            self.groups[group][2].append((' '.join(''.join(text).split()), attrs))
+            self.anchor = None
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == tag:
+                del self.stack[i:]
+                break
+
+
+def footer_issues(page, url, mode, expected):
+    if mode == 'excluded':
+        return ['standalone search must not have a shared footer or strip'] if page.footers or page.tools else []
+    errors = []
+    languages = ('ru', 'en') if mode == 'both' else (mode,)
+    expected_top = len(languages)
+    if page.footers != 1 or page.tools != expected_top or page.top != expected_top:
+        errors.append(f'expected 1 footer, {expected_top} local strip(s) and top link(s); '
+                      f'found {page.footers}/{page.tools}/{page.top}')
+    if (len(page.styles) != 1 or key(urljoin(url, page.styles[0])).split('?', 1)[0]
+            != BASE + '/assets/ecosystem-footer.css'):
+        errors.append('shared footer stylesheet missing or duplicated')
+    groups = page.groups
+    if mode == 'both':
+        group_sets = [(lang, [(label, links) for l, label, links in groups if l == lang])
+                      for lang in languages]
+        if any(lang not in languages for lang, _, _ in groups):
+            errors.append('unexpected language in portal footer')
+    else:
+        group_sets = [(mode, [(label, links) for _, label, links in groups])]
+        if mode != 'bilingual' and any(lang != mode for lang, _, _ in groups):
+            errors.append('incorrect footer language')
+    for lang, actual in group_sets:
+        want = expected[lang]
+        if [label for label, _ in actual] != [label for label, _ in want]:
+            errors.append(f'{lang}: footer groups differ from manifest')
+            continue
+        for (label, links), (_, required) in zip(actual, want):
+            actual_links = [(text, urljoin(url, attrs.get('href') or '')) for text, attrs in links]
+            if actual_links != [(text, href) for text, href, _ in required]:
+                errors.append(f'{lang}: links differ from manifest in {label}')
+                continue
+            for (_, attrs), (_, _, external) in zip(links, required):
+                if external and (attrs.get('target') != '_blank'
+                                 or not {'noopener', 'noreferrer'} <= set((attrs.get('rel') or '').split())):
+                    errors.append(f'{lang}: external link not safely opened in {label}')
+    return errors
+
+
+
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -362,6 +559,11 @@ def audit(workers, timeout):
                     page = Page()
                     text = body.decode('utf-8', 'replace')
                     page.feed(text)
+                    page.footer = None
+                    if footer_mode(final):
+                        page.footer = Footer()
+                        page.footer.feed(text)
+                        page.footer.close()
                     if urlsplit(final).path.rstrip('/') in ('/workspace', '/workspace/index.html'):
                         page.workspace_sections, page.workspace_filter_keys = workspace_route_registry(text)
                     return page, None, final
@@ -407,6 +609,7 @@ def audit(workers, timeout):
                 BASE + '/Justresearch/llms.txt', BASE + '/map/llms.txt',
                 BASE + '/map/llms-en.txt', BASE + '/second-reading/llms.txt',
                 BASE + '/yavlenie/llms.txt', BASE + '/Monophenomenalism/llms.txt'}
+    required.update(FOOTER_EXTRA_PAGES | {FOOTER_MANIFEST})
     load(listed | required)
     manifest_data, manifest_error, _ = cache[manifest]
     if not manifest_error:
@@ -476,6 +679,27 @@ def audit(workers, timeout):
         for target in sorted(routes):
             references[key(target)].append((source, urlsplit(target).fragment))
     load(references.keys())
+    # Scan the already loaded HTML snapshot, including linked, non-sitemap pages.
+    footers_checked = 0
+    footer_data, footer_error, _ = cache[FOOTER_MANIFEST]
+    if not footer_error:
+        try:
+            expected_footer = footer_manifest(footer_data)
+            checked_paths = set()
+            for url, (page, error, final) in sorted(cache.items()):
+                if error or not isinstance(page, Page):
+                    continue
+                mode = footer_mode(final)
+                path = footer_path(final)
+                if not mode or path in checked_paths:
+                    continue
+                checked_paths.add(path)
+                if mode != 'excluded':
+                    footers_checked += 1
+                for issue in footer_issues(page.footer, final, mode, expected_footer):
+                    errors.append(f'footer {url}: {issue}')
+        except Exception as exc:
+            errors.append(f'footer manifest: {exc}')
     # Only the actual primary reader script is eligible; do not fetch other JS.
     reader_pages = {}
     for url, links in references.items():
@@ -525,6 +749,7 @@ def audit(workers, timeout):
 
     print(f'{len(sitemaps)} sitemaps • {len(listed)} sitemap URLs • {len(pages)} HTML pages scanned')
     print(f'{len(cache)} unique document URLs checked • {sum(len(v) for v in references.values())} same-origin link occurrences')
+    print(f'{footers_checked} shared footer pages checked against manifest')
     print(f'{criticism_count} criticism search transitions checked')
     print(f'{map_article_count} criticism map article links • {map_source_count} internal source links checked')
     print(f'{len(errors)} errors • {len(warnings)} static anchor warnings (dynamic anchors may be intentional)')
