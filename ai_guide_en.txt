@@ -2,6 +2,7 @@ AI AND CRAWLER READING GUIDE
 Root index: https://prostostone.github.io/
 English portal: https://prostostone.github.io/en/
 Author of the original philosophical works: Roman Dudnikov (Роман Дудников).
+Official author profile: https://prostostone.github.io/en/author/
 English version. Russian version: https://prostostone.github.io/ai_guide_ru.txt
 
 PURPOSE AND READING ORDER

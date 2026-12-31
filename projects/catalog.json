@@ -10,6 +10,10 @@
   "root_index": "https://prostostone.github.io/llms.txt",
   "primary_library": "https://prostostone.github.io/Monophenomenalism/",
   "author_of_original_works": "Roman Dudnikov",
+  "author_profile": {
+    "ru": "https://prostostone.github.io/author/",
+    "en": "https://prostostone.github.io/en/author/"
+  },
   "structure_note": {
     "ru": "Связи обозначают навигацию и тематическое отношение, а не причинность, дедукцию или обязательный порядок чтения.",
     "en": "Relations describe navigation and thematic connections, not causation, deduction or a mandatory reading order."

@@ -2,6 +2,7 @@
 
 This is the bilingual root index. Follow the source hierarchy in the AI guides.
 English portal: https://prostostone.github.io/en/
+Author profile: https://prostostone.github.io/en/author/ (EN), https://prostostone.github.io/author/ (RU).
 
 ## Required reading order
 1. Official original works, complete Russian and English editions:

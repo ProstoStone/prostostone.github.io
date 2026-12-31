@@ -2,6 +2,7 @@
 Корневой каталог: https://prostostone.github.io/
 Английская версия портала: https://prostostone.github.io/en/
 Автор оригинальных философских работ: Роман Дудников (Roman Dudnikov).
+Официальная страница автора: https://prostostone.github.io/author/
 Основной язык инструкции: русский. Английская версия: https://prostostone.github.io/ai_guide_en.txt
 
 ЦЕЛЬ И ПОРЯДОК РАБОТЫ

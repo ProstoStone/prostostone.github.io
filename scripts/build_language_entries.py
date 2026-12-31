@@ -121,6 +121,64 @@ EDITS = json.loads(r'''{
       "  <h1>Монофеноменализм · Карта смыслов</h1>\n  <p>Карта связывает понятия, разделы работ Романа Дудникова и дополнительные статьи. Для вращения карты требуется JavaScript. В текстовой версии можно выбрать тему и открыть источник.</p>\n  <p><a href=\"https://prostostone.github.io/map/text/\">Текстовая версия карты</a> · <a href=\"https://prostostone.github.io/Monophenomenalism/index.html\">Официальные работы</a> · <a href=\"https://prostostone.github.io/yavlenie/\">«Явление»</a></p>\n  <section lang=\"en\"><h2>Monophenomenalism · Semantic map</h2>",
       "  <section lang=\"en\"><h1>Monophenomenalism · Semantic map</h1>"
     ]
+  ],
+  "author": [
+    [
+      "<html lang=\"ru\">\n",
+      "<html lang=\"en\">\n"
+    ],
+    [
+      "<title>Роман Дудников - монофеноменализм, работы и публикации</title>\n<meta name=\"description\" content=\"Роман Дудников - независимый исследователь, автор работ «Монофеноменализм», «Модель явления» и «Рабочая карта». Официальные тексты на русском и английском языках, публикации и профили.\">\n<meta name=\"author\" content=\"Роман Валентинович Дудников\">\n",
+      "<title>Roman Dudnikov - Monophenomenalism, Works and Publications</title>\n<meta name=\"description\" content=\"Roman Dudnikov is an independent researcher and the author of Monophenomenalism, Model of the Phenomenon and the Working Map. Official English and Russian texts, publications and profiles.\">\n<meta name=\"author\" content=\"Roman Dudnikov\">\n"
+    ],
+    [
+      "<link rel=\"canonical\" href=\"https://prostostone.github.io/author/\">\n",
+      "<link rel=\"canonical\" href=\"https://prostostone.github.io/en/author/\">\n"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"Роман Дудников - монофеноменализм, работы и публикации\">\n<meta property=\"og:description\" content=\"Роман Дудников - независимый исследователь, автор работ «Монофеноменализм», «Модель явления» и «Рабочая карта». Официальные тексты на русском и английском языках, публикации и профили.\">\n<meta property=\"og:url\" content=\"https://prostostone.github.io/author/\">\n",
+      "<meta property=\"og:title\" content=\"Roman Dudnikov - Monophenomenalism, Works and Publications\">\n<meta property=\"og:description\" content=\"Roman Dudnikov is an independent researcher and the author of Monophenomenalism, Model of the Phenomenon and the Working Map. Official English and Russian texts, publications and profiles.\">\n<meta property=\"og:url\" content=\"https://prostostone.github.io/en/author/\">\n"
+    ],
+    [
+      "  \"@id\": \"https://prostostone.github.io/author/#profile\",\n  \"url\": \"https://prostostone.github.io/author/\",\n  \"name\": \"Роман Дудников - монофеноменализм, работы и публикации\",\n  \"description\": \"Роман Дудников - независимый исследователь, автор работ «Монофеноменализм», «Модель явления» и «Рабочая карта». Официальные тексты на русском и английском языках, публикации и профили.\",\n  \"inLanguage\": \"ru\",\n",
+      "  \"@id\": \"https://prostostone.github.io/en/author/#profile\",\n  \"url\": \"https://prostostone.github.io/en/author/\",\n  \"name\": \"Roman Dudnikov - Monophenomenalism, Works and Publications\",\n  \"description\": \"Roman Dudnikov is an independent researcher and the author of Monophenomenalism, Model of the Phenomenon and the Working Map. Official English and Russian texts, publications and profiles.\",\n  \"inLanguage\": \"en\",\n"
+    ],
+    [
+      "    \"name\": \"Роман Валентинович Дудников\",\n",
+      "    \"name\": \"Roman Dudnikov\",\n"
+    ],
+    [
+      "      \"Roman Dudnikov\",\n",
+      "      \"Роман Валентинович Дудников\",\n"
+    ],
+    [
+      "<nav class=\"top\" aria-label=\"Навигация\"><a href=\"/\">Все проекты</a><span class=\"switch\"><a href=\"/author/\" lang=\"ru\" aria-current=\"page\">RU</a><a href=\"/en/author/\" lang=\"en\">EN</a></span></nav>\n",
+      "<nav class=\"top\" aria-label=\"Navigation\"><a href=\"/en/\">All projects</a><span class=\"switch\"><a href=\"/author/\" lang=\"ru\">RU</a><a href=\"/en/author/\" lang=\"en\" aria-current=\"page\">EN</a></span></nav>\n"
+    ],
+    [
+      "  <span class=\"kicker\">Автор оригинальных работ</span>\n  <h1>Роман Валентинович Дудников</h1>\n  <p>Независимый исследователь. Автор работ «Монофеноменализм», «Модель явления» и «Рабочая карта».</p>\n  <nav class=\"profiles\" aria-label=\"Профили автора\">\n",
+      "  <span class=\"kicker\">Author of the original works</span>\n  <h1>Roman Dudnikov</h1>\n  <p>Independent researcher and author of Monophenomenalism, Model of the Phenomenon and the Working Map.</p>\n  <nav class=\"profiles\" aria-label=\"Author profiles\">\n"
+    ],
+    [
+      "<h2 id=\"works\">Основные работы</h2>\n",
+      "<h2 id=\"works\">Original works</h2>\n"
+    ],
+    [
+      "  <article class=\"work\"><h3>Монофеноменализм</h3><p>Исходная философская позиция.</p><div class=\"editions\"><div class=\"edition\"><strong lang=\"ru\">RU</strong><a href=\"/Monophenomenalism/monophenomenalism.html\" hreflang=\"ru\" aria-label=\"Монофеноменализм · HTML · RU\">HTML</a><a href=\"/Monophenomenalism/monophenomenalism_ru.txt\" hreflang=\"ru\" aria-label=\"Монофеноменализм · TXT · RU\">TXT</a></div><div class=\"edition\"><strong lang=\"en\">EN</strong><a href=\"/Monophenomenalism/monophenomenalism_en.html\" hreflang=\"en\" aria-label=\"Monophenomenalism · HTML · EN\">HTML</a><a href=\"/Monophenomenalism/monophenomenalism_en.txt\" hreflang=\"en\" aria-label=\"Monophenomenalism · TXT · EN\">TXT</a></div></div></article>\n  <article class=\"work\"><h3>Модель явления</h3><p>Пять тезисов и примеры исследования.</p><div class=\"editions\"><div class=\"edition\"><strong lang=\"ru\">RU</strong><a href=\"/Monophenomenalism/model.html\" hreflang=\"ru\" aria-label=\"Модель явления · HTML · RU\">HTML</a><a href=\"/Monophenomenalism/model_ru.txt\" hreflang=\"ru\" aria-label=\"Модель явления · TXT · RU\">TXT</a></div><div class=\"edition\"><strong lang=\"en\">EN</strong><a href=\"/Monophenomenalism/model_en.html\" hreflang=\"en\" aria-label=\"Model of the Phenomenon · HTML · EN\">HTML</a><a href=\"/Monophenomenalism/model_en.txt\" hreflang=\"en\" aria-label=\"Model of the Phenomenon · TXT · EN\">TXT</a></div></div></article>\n  <article class=\"work\"><h3>Рабочая карта</h3><p>Авторское руководство по чтению и исследованию двух работ.</p><div class=\"editions\"><div class=\"edition\"><strong lang=\"ru\">RU</strong><a href=\"/Monophenomenalism/working_map-1.html\" hreflang=\"ru\" aria-label=\"Рабочая карта · HTML · RU\">HTML</a><a href=\"/Monophenomenalism/working_map_ru.txt\" hreflang=\"ru\" aria-label=\"Рабочая карта · TXT · RU\">TXT</a></div><div class=\"edition\"><strong lang=\"en\">EN</strong><a href=\"/Monophenomenalism/working_map_en-1.html\" hreflang=\"en\" aria-label=\"Working Map · HTML · EN\">HTML</a><a href=\"/Monophenomenalism/working_map_en.txt\" hreflang=\"en\" aria-label=\"Working Map · TXT · EN\">TXT</a></div></div></article>\n",
+      "  <article class=\"work\"><h3>Monophenomenalism</h3><p>The starting philosophical position.</p><div class=\"editions\"><div class=\"edition\"><strong lang=\"en\">EN</strong><a href=\"/Monophenomenalism/monophenomenalism_en.html\" hreflang=\"en\" aria-label=\"Monophenomenalism · HTML · EN\">HTML</a><a href=\"/Monophenomenalism/monophenomenalism_en.txt\" hreflang=\"en\" aria-label=\"Monophenomenalism · TXT · EN\">TXT</a></div><div class=\"edition\"><strong lang=\"ru\">RU</strong><a href=\"/Monophenomenalism/monophenomenalism.html\" hreflang=\"ru\" aria-label=\"Монофеноменализм · HTML · RU\">HTML</a><a href=\"/Monophenomenalism/monophenomenalism_ru.txt\" hreflang=\"ru\" aria-label=\"Монофеноменализм · TXT · RU\">TXT</a></div></div></article>\n  <article class=\"work\"><h3>Model of the Phenomenon</h3><p>Five theses and examples of inquiry.</p><div class=\"editions\"><div class=\"edition\"><strong lang=\"en\">EN</strong><a href=\"/Monophenomenalism/model_en.html\" hreflang=\"en\" aria-label=\"Model of the Phenomenon · HTML · EN\">HTML</a><a href=\"/Monophenomenalism/model_en.txt\" hreflang=\"en\" aria-label=\"Model of the Phenomenon · TXT · EN\">TXT</a></div><div class=\"edition\"><strong lang=\"ru\">RU</strong><a href=\"/Monophenomenalism/model.html\" hreflang=\"ru\" aria-label=\"Модель явления · HTML · RU\">HTML</a><a href=\"/Monophenomenalism/model_ru.txt\" hreflang=\"ru\" aria-label=\"Модель явления · TXT · RU\">TXT</a></div></div></article>\n  <article class=\"work\"><h3>Working Map</h3><p>The author’s reading and research guide to the two works.</p><div class=\"editions\"><div class=\"edition\"><strong lang=\"en\">EN</strong><a href=\"/Monophenomenalism/working_map_en-1.html\" hreflang=\"en\" aria-label=\"Working Map · HTML · EN\">HTML</a><a href=\"/Monophenomenalism/working_map_en.txt\" hreflang=\"en\" aria-label=\"Working Map · TXT · EN\">TXT</a></div><div class=\"edition\"><strong lang=\"ru\">RU</strong><a href=\"/Monophenomenalism/working_map-1.html\" hreflang=\"ru\" aria-label=\"Рабочая карта · HTML · RU\">HTML</a><a href=\"/Monophenomenalism/working_map_ru.txt\" hreflang=\"ru\" aria-label=\"Рабочая карта · TXT · RU\">TXT</a></div></div></article>\n"
+    ],
+    [
+      "<h2 id=\"roles\">Роль материалов</h2>\n<p><a href=\"/second-reading/\">«Второе чтение»</a> и <a href=\"/Justresearch/\">«Обычное дело»</a> - самостоятельные исследования ChatGPT, а не работы Романа Дудникова. Официальные работы и вспомогательные материалы различаются по статусу.</p>\n",
+      "<h2 id=\"roles\">Status of the materials</h2>\n<p><a href=\"/second-reading/en/\">Second Reading</a> and <a href=\"/Justresearch/en/\">Everyday Things</a> are independent studies by ChatGPT, not works authored by Roman Dudnikov. The original works and supplementary materials have distinct roles.</p>\n"
+    ],
+    [
+      "<div class=\"ecosystem-footer-tools\"><nav class=\"es-footer-tools-links\" aria-label=\"Дополнительная навигация\"><a href=\"/Monophenomenalism/index.html\">К основным работам</a></nav><a class=\"es-footer-to-top\" href=\"#top\">Наверх ↑</a></div>\n",
+      "<div class=\"ecosystem-footer-tools\"><nav class=\"es-footer-tools-links\" aria-label=\"Further navigation\"><a href=\"/Monophenomenalism/index.html\">Original works</a></nav><a class=\"es-footer-to-top\" href=\"#top\">Back to top ↑</a></div>\n"
+    ],
+    [
+      "  <div class=\"es-footer-local\"><strong class=\"es-footer-local-title\">Роман Валентинович Дудников</strong><p class=\"es-footer-local-note\">Официальная страница автора</p></div>\n  <div class=\"es-footer-common\" lang=\"ru\">\n    <nav class=\"es-footer-group\" aria-label=\"Экосистема\"><span class=\"es-footer-label\">Экосистема</span><div class=\"es-footer-links\"><a href=\"/\">Все проекты</a><a href=\"/Monophenomenalism/index.html\">Основные работы</a><a href=\"/map/\">Карта смыслов</a><a href=\"/search/\">Задай вопрос</a></div></nav>\n<nav class=\"es-footer-group\" aria-label=\"Публикации\"><span class=\"es-footer-label\">Публикации</span><div class=\"es-footer-links\"><a href=\"/Monophenomenalism/texts.html\">Полные тексты</a><a href=\"/Monophenomenalism/preprints.html\">preprints.ru</a><a href=\"/Monophenomenalism/zenodo.html\">Zenodo</a><a href=\"/Monophenomenalism/philarchive.html\">PhilArchive</a><a href=\"https://orcid.org/0009-0003-2894-7386\" target=\"_blank\" rel=\"noopener noreferrer\">ORCID</a><a href=\"https://philpeople.org/profiles/roman-dudnikov\" target=\"_blank\" rel=\"noopener noreferrer\">PhilPeople</a></div></nav>\n<nav class=\"es-footer-group\" aria-label=\"Для ИИ\"><span class=\"es-footer-label\">Для ИИ</span><div class=\"es-footer-links\"><a href=\"/ai_guide_ru.txt\" lang=\"ru\">AI RU</a><a href=\"/ai_guide_en.txt\" lang=\"en\">AI EN</a><a href=\"/llms.txt\">TXT</a><a href=\"/projects/catalog.json\">JSON</a><a href=\"/workspace/#lang=ru&amp;section=start\">Workspace</a></div></nav>\n",
+      "  <div class=\"es-footer-local\"><strong class=\"es-footer-local-title\">Roman Dudnikov</strong><p class=\"es-footer-local-note\">Official author profile</p></div>\n  <div class=\"es-footer-common\" lang=\"en\">\n    <nav class=\"es-footer-group\" aria-label=\"Ecosystem\"><span class=\"es-footer-label\">Ecosystem</span><div class=\"es-footer-links\"><a href=\"/en/\">All projects</a><a href=\"/Monophenomenalism/index.html\">Original works</a><a href=\"/map/en.html\">Semantic Map</a><a href=\"/search/\">Ask a Question</a></div></nav>\n<nav class=\"es-footer-group\" aria-label=\"Publications\"><span class=\"es-footer-label\">Publications</span><div class=\"es-footer-links\"><a href=\"/Monophenomenalism/texts.html\">Full texts</a><a href=\"/Monophenomenalism/preprints.html\">preprints.ru</a><a href=\"/Monophenomenalism/zenodo.html\">Zenodo</a><a href=\"/Monophenomenalism/philarchive.html\">PhilArchive</a><a href=\"https://orcid.org/0009-0003-2894-7386\" target=\"_blank\" rel=\"noopener noreferrer\">ORCID</a><a href=\"https://philpeople.org/profiles/roman-dudnikov\" target=\"_blank\" rel=\"noopener noreferrer\">PhilPeople</a></div></nav>\n<nav class=\"es-footer-group\" aria-label=\"For AI\"><span class=\"es-footer-label\">For AI</span><div class=\"es-footer-links\"><a href=\"/ai_guide_ru.txt\" lang=\"ru\">AI RU</a><a href=\"/ai_guide_en.txt\" lang=\"en\">AI EN</a><a href=\"/llms.txt\">TXT</a><a href=\"/projects/catalog.json\">JSON</a><a href=\"/workspace/#lang=en&amp;section=start\">Workspace</a></div></nav>\n"
+    ]
   ]
 }''')
 
@@ -136,6 +194,15 @@ def portal_parts(catalog):
         "name": "Official original works",
         "inLanguage": list(languages),
     }]
+    for lang in languages:
+        profile_url = catalog["author_profile"][lang]
+        parts.append({
+            "@type": "ProfilePage",
+            "url": profile_url,
+            "name": "Роман Дудников - автор" if lang == "ru" else "Roman Dudnikov - author",
+            "inLanguage": lang,
+            "mainEntity": {"@id": catalog["author_profile"]["ru"] + "#person"},
+        })
     for project in catalog["projects"]:
         # Language-specific fragment routes may share one indexable document.
         documents = {}
@@ -208,6 +275,7 @@ def main():
     pairs = [
         ("index.html", "en/index.html", EDITS["root"]),
         ("map/index.html", "map/en.html", EDITS["map"]),
+        ("author/index.html", "en/author/index.html", EDITS["author"]),
     ]
     for src, dst, edits in pairs:
         target = ROOT / dst
