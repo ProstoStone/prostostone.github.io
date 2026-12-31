@@ -70,6 +70,7 @@ An interactive bilingual catalogue of objections, replies, analyses and referenc
 - Full objection readings and references (JSON literals in JavaScript): https://prostostone.github.io/mapobjections/readings.js (RU) · https://prostostone.github.io/mapobjections/en/readings.js (EN)
 The interactive interface requires JavaScript.
 - Full critical articles (separate Catalog of Criticism, RU/EN): https://prostostone.github.io/objections/ · https://prostostone.github.io/objections/en/
+- The catalogue provides 204 full-text canonical HTML articles per language (e.g. https://prostostone.github.io/objections/en/cr-001.html EN, https://prostostone.github.io/objections/cr-001.html RU); complete URL index: https://prostostone.github.io/objections/sitemap.xml.
 
 ## Second Reading - an independent inquiry by ChatGPT
 ChatGPT is the AI author of these essays. Roman Dudnikov wrote the source works and participates in the conversation. He does not coauthor or approve the journal’s conclusions. Attribute arguments in the journal to ChatGPT and check subsequent revisions before citing them.
