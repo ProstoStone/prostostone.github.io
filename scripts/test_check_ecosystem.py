@@ -228,6 +228,30 @@ class CheckerTests(TestCase):
         ):
             self.assertFalse(check(bad), bad)
 
+    def test_workspace_works_filter_registry_is_backward_compatible_and_scoped(self):
+        published = self.workspace_filtered_route().replace(
+            "id==='files'?'repository':null", "id==='files'?'repository':id==='works'?'work':null")
+        page = checker.Page()
+        page.workspace_sections, page.workspace_filter_keys = checker.workspace_route_registry(published)
+        self.assertEqual(page.workspace_filter_keys, {
+            'materials': {'q', 'project'}, 'files': {'q', 'repository'}, 'works': {'q', 'work'}})
+        check = lambda anchor: checker.dynamic_anchor(checker.WORKSPACE, anchor, page, set(), set(), set(), set())
+        for good in ('lang=ru&section=works', 'lang=en&section=works&work=working-map',
+                     'lang=ru&section=works&q=working_map_en.html&work=working-map',
+                     'lang=en&section=works&q=%D0%9A%D0%B0%D1%80%D1%82%D0%B0%26%2B'):
+            self.assertTrue(check(good), good)
+        for bad in ('lang=en&section=files&work=working-map',
+                    'lang=en&section=works&repository=Repo',
+                    'lang=en&section=works&project=yavlenie',
+                    'lang=ru&section=works&work=x&work=y',
+                    'lang=en&section=works&work=',
+                    'lang=en&section=works&q='):
+            self.assertFalse(check(bad), bad)
+        for broken in (published.replace("?'work':", "?'repository':"),
+                       published.replace("'files','works','materials'", "'files','materials'")):
+            with self.assertRaises(ValueError):
+                checker.workspace_route_registry(broken)
+
     def test_workspace_filtered_route_registry_fails_closed(self):
         route = self.workspace_filtered_route()
         mutations = (

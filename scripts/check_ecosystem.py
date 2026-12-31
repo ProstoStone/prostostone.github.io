@@ -279,11 +279,16 @@ def workspace_route_registry(text):
         mapping = re.search(
             r"""\bfunction\s+registryFilterParam\s*\(\s*id\s*\)\s*\{\s*return\s+"""
             r"""id\s*===\s*['"]materials['"]\s*\?\s*['"]project['"]\s*:\s*"""
-            r"""id\s*===\s*['"]files['"]\s*\?\s*['"]repository['"]\s*:\s*null\s*;?\s*\}""",
-            text)
+            r"""id\s*===\s*['"]files['"]\s*\?\s*['"]repository['"]\s*:\s*"""
+            r"""(?P<works>id\s*===\s*['"]works['"]\s*\?\s*['"]work['"]\s*:\s*)?"""
+            r"""null\s*;?\s*\}""", text)
         if not mapping or not {'materials', 'files'}.issubset(sections):
             raise ValueError('Workspace filter registry not found')
         filter_keys = {'materials': {'q', 'project'}, 'files': {'q', 'repository'}}
+        if mapping['works']:
+            if 'works' not in sections:
+                raise ValueError('Workspace works filter has no section')
+            filter_keys['works'] = {'q', 'work'}
     return set(sections), filter_keys
 
 
