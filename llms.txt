@@ -66,6 +66,7 @@ The map presents navigational and thematic connections between concepts, section
 An interactive bilingual catalogue of objections, replies, analyses and references to the original works. It is not a primary philosophical work or a substitute for reading the originals.
 - Interactive map: https://prostostone.github.io/mapobjections/ (RU) · https://prostostone.github.io/mapobjections/en/ (EN)
 - Public text data (JavaScript catalogues, contain the current entries): https://prostostone.github.io/mapobjections/catalog.js (RU) · https://prostostone.github.io/mapobjections/en/catalog.js (EN)
+- Full objection readings and references (JSON literals in JavaScript): https://prostostone.github.io/mapobjections/readings.js (RU) · https://prostostone.github.io/mapobjections/en/readings.js (EN)
 The interactive interface requires JavaScript.
 - Full critical articles (separate Catalog of Criticism, RU/EN): https://prostostone.github.io/objections/ · https://prostostone.github.io/objections/en/
 

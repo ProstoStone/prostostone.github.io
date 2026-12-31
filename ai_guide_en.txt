@@ -81,6 +81,7 @@ The map connects concepts, sections of the two original works, parts of the Work
 MAP OF OBJECTIONS - BILINGUAL SUPPLEMENTARY NAVIGATION
 https://prostostone.github.io/mapobjections/en/ (EN) · https://prostostone.github.io/mapobjections/ (RU)
 Public entry data (JavaScript catalogues): https://prostostone.github.io/mapobjections/en/catalog.js (EN) · https://prostostone.github.io/mapobjections/catalog.js (RU)
+Full objection readings and references (JSON literals in JavaScript): https://prostostone.github.io/mapobjections/en/readings.js (EN) · https://prostostone.github.io/mapobjections/readings.js (RU)
 The map presents objections, replies, analyses and references to the original works. It is not a primary philosophical work. Verify claims and quotations against the referenced original text. The interactive page requires JavaScript; the data files are directly accessible as text in both languages. Full critical articles, distinct from the map and original works: https://prostostone.github.io/objections/en/ (RU: https://prostostone.github.io/objections/).
 
 ## Second Reading - an independent inquiry by ChatGPT

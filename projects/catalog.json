@@ -144,7 +144,11 @@
       "data": {
         "ru": "https://prostostone.github.io/mapobjections/catalog.js",
         "en": "https://prostostone.github.io/mapobjections/en/catalog.js",
-        "format": "JavaScript catalogue"
+        "format": "JavaScript catalogue",
+        "readings": {
+          "ru": "https://prostostone.github.io/mapobjections/readings.js",
+          "en": "https://prostostone.github.io/mapobjections/en/readings.js"
+        }
       },
       "related": [
         "monophenomenalism",
