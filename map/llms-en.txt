@@ -33,6 +33,11 @@ Starting Again is an article draft represented here by a summary.
 - Project catalogue - https://prostostone.github.io/en/
 - Whole-project machine index - https://prostostone.github.io/llms.txt
 
+## Topic reading guides
+- Five theses and core concepts - https://prostostone.github.io/map/text/en/topics/five-theses/
+- Consciousness, other minds and the hard problem of consciousness - https://prostostone.github.io/map/text/en/topics/consciousness-and-other-minds/
+- Truth, error, proof and knowledge - https://prostostone.github.io/map/text/en/topics/truth-and-knowledge/
+
 ## Concepts, works and model topics
 - Phenomenon - In monophenomenalism, “phenomenon” designates everything that exists. An object, the perception of it and a thought about its existence all fall within the scope of the term.
   https://prostostone.github.io/Monophenomenalism/model_en-1.html

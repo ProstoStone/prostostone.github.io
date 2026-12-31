@@ -7,6 +7,8 @@ on:
       - projects/catalog.json
       - map/index.html
       - scripts/build_language_entries.py
+      - scripts/build_map_indexes.py
+      - scripts/test_map_topics.py
       - .github/workflows/language-entries.yml
   workflow_dispatch:
 concurrency:
@@ -33,12 +35,15 @@ jobs:
             git reset --hard origin/main
             python3 scripts/build_language_entries.py
             python3 scripts/build_language_entries.py --check
-            git add -- index.html en/index.html map/en.html
+            python3 scripts/build_map_indexes.py
+            python3 scripts/build_map_indexes.py --check
+            python3 scripts/test_map_topics.py
+            git add -- index.html en/index.html map/en.html map/map-data.json map/map-data-en.json map/llms.txt map/llms-en.txt map/text/index.html map/text/en/index.html map/text/topics map/text/en/topics map/sitemap.xml
             if git diff --cached --quiet; then
-              echo "Portal metadata and English entry pages are current."
+              echo "Portal metadata, English entries and text map are current."
               exit 0
             fi
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Synchronize portal metadata and English entry pages'
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Synchronize portal metadata, English entries and text map'
             if git push origin HEAD:main; then
               # A GITHUB_TOKEN push alone does not trigger a branch-based Pages build.
               gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

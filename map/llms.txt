@@ -37,6 +37,11 @@ English guide - https://prostostone.github.io/map/ai_guide_en.txt
 - Каталог проектов - https://prostostone.github.io/
 - Общий машинный указатель - https://prostostone.github.io/llms.txt
 
+## Тематические маршруты
+- Пять тезисов и основные понятия - https://prostostone.github.io/map/text/topics/five-theses/
+- Сознание, другие сознания и трудная проблема сознания - https://prostostone.github.io/map/text/topics/consciousness-and-other-minds/
+- Истина, ошибка, доказательство и познание - https://prostostone.github.io/map/text/topics/truth-and-knowledge/
+
 ## Центральные понятия, работы и темы модели
 - Явление - Бытие - явление. В монофеноменализме «явление» обозначает всё, что есть. В этом смысле и предмет, и восприятие предмета, и мысль о его существовании одинаково подпадают под слово «явление».
   https://prostostone.github.io/Monophenomenalism/model-1.html
