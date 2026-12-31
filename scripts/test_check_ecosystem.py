@@ -111,6 +111,9 @@ class CheckerTests(TestCase):
             elif url in checker.OBJECTIONS_CATALOGUES:
                 row_id = 2 if url == checker.OBJECTIONS_DATA_EN else 1
                 body = self.map_catalogue([row_id], checker.OBJECTIONS_CATALOGUES[url])
+            elif url in checker.READING_CATALOGUES:
+                row_id = 2 if checker.READING_CATALOGUES[url] == checker.OBJECTIONS_DATA_EN else 1
+                body = self.map_readings([row_id])
             elif url == checker.WORKSPACE:
                 body = ('<script>' + self.workspace_filtered_route() + '</script>').encode()
             elif url == checker.BASE + '/':
@@ -131,6 +134,7 @@ class CheckerTests(TestCase):
             with redirect_stdout(report):
                 self.assertEqual(checker.audit(1, 1), 1)
         self.assertIn('4 criticism search transitions checked', report.getvalue())
+        self.assertIn('2 objection readings • 6 distinct same-origin reading routes checked', report.getvalue())
         self.assertIn('/objections/en/#list/cr-001', report.getvalue())
         self.assertIn('/mapobjections/en/#read-CR-001', report.getvalue())
         self.assertNotIn('/objections/#list/cr-001', report.getvalue())
@@ -142,6 +146,9 @@ class CheckerTests(TestCase):
         self.assertEqual(urls.count(checker.BASE + '/objections/en/'), 1)
         self.assertEqual(urls.count(checker.BASE + '/mapobjections/'), 1)
         self.assertEqual(urls.count(checker.BASE + '/mapobjections/en/'), 1)
+        self.assertTrue(set(checker.READING_CATALOGUES) <= set(urls))
+        self.assertNotIn('https://example.invalid/paper', urls)
+        self.assertNotIn(checker.BASE + '/music.mp3', urls)
 
     def test_bilingual_map_catalogue_exact_articles_and_known_sources(self):
         target = checker.BASE + '/objections/en/'
@@ -394,6 +401,51 @@ class CheckerTests(TestCase):
         self.assertEqual(checker.footer_issues(page, checker.BASE + '/search/', 'excluded', expected), [])
         page.feed(self.footer_html(expected, 'ru'))
         self.assertTrue(checker.footer_issues(page, checker.BASE + '/search/', 'excluded', expected))
+
+
+    def map_readings(self, ids, local=None):
+        local = local or checker.BASE + '/Monophenomenalism/model-1.html#thesis-2'
+        archive = 'https://github.com/ProstoStone/Monophenomenalism/blob/revision/model_ru.txt#L1'
+        refs = [
+            ['Primary', local, 'Title', archive, 'Archived text'],
+            ['External', 'https://example.invalid/paper'],
+            ['Media (not fetched)', checker.BASE + '/music.mp3'],
+        ]
+        rows = [{'id': i, 'where': [['Text', local, 'Title']],
+                 'quote': '<p><a href="' + local + '">quote</a></p>',
+                 'reply': '<p><a href="' + local.replace('#thesis-2', '#thesis-4')
+                           + '">reply</a></p>',
+                 'challenge': '<a href="' + local.replace('#thesis-2', '#other') + '">challenge</a>',
+                 'note': 'A bare URL is not a link: https://prostostone.github.io/unrelated.html',
+                 'refs': [0, 1, 2, 1]} for i in ids]
+        return ('// public data only\nmapCatalogue.references = ' + json.dumps(refs)
+                + ';\n// One full entry per CR number\nmapCatalogue.readings = '
+                + json.dumps(rows) + ';\n').encode()
+
+    def test_objection_readings_schema_and_exact_explicit_routes(self):
+        data = self.map_readings([1, 2])
+        count, routes = checker.objection_readings(data, {'CR-001', 'CR-002'})
+        self.assertEqual(count, 2)
+        self.assertEqual(routes, {checker.BASE + '/Monophenomenalism/model-1.html#' + f
+                                  for f in ('thesis-2', 'thesis-4', 'other')})
+        for url in checker.READING_CATALOGUES:
+            self.assertTrue(checker.internal(url))
+        self.assertFalse(checker.internal(checker.BASE + '/mapobjections/other.js'))
+
+    def test_objection_readings_fails_on_invalid_ids_links_or_executable_suffix(self):
+        data = self.map_readings([1, 2])
+        for broken in (
+            self.map_readings([1, 1]),
+            self.map_readings([1]),
+            data.replace(b'"refs": [0, 1, 2, 1]', b'"refs": [0, 999]'),
+            data.replace(b'"refs": [0, 1, 2, 1]', b'"refs": [true]'),
+            data.replace(b'https://example.invalid/paper', b'javascript:alert(1)'),
+            data.replace(b'"where":', b'"unknown":'),
+            data.replace(b'"challenge":', b'"unknown":'),
+            data + b'alert(1);',
+        ):
+            with self.subTest(broken=broken[:70]), self.assertRaises(ValueError):
+                checker.objection_readings(broken, {'CR-001', 'CR-002'})
 
 
 if __name__ == '__main__':

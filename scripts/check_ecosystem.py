@@ -5,7 +5,7 @@ Usage: python3 scripts/check_ecosystem.py [--workers 6] [--timeout 15]
 Checks each sitemap URL, same-origin document links and ordinary HTML anchors,
 plus the machine catalogue and its data-backed graph/criticism anchors,
 including the public search indices and bilingual map of criticism,
-plus routes defined by the published Workspace navigation and the common footer links.
+plus the new bilingual objection readings, Workspace navigation and common footer links.
 No analytics, writes, credentials or recrawl requests.
 Music/video/image assets and third-party URLs are intentionally not fetched.
 """
@@ -22,14 +22,18 @@ from xml.etree import ElementTree as ET
 BASE = 'https://prostostone.github.io'
 HOST = urlsplit(BASE).netloc
 DOC_EXT = {'', '.html', '.htm', '.txt', '.json', '.xml', '.pdf'}
-# These two JavaScript files contain public structured catalogues. Parse their
-# JSON assignments; the only additional allowed script is the primary reader's
+# Only these explicitly registered JavaScript files contain public structured
+# catalogues and readings. Parse their JSON assignments; the only other script is the primary reader's
 # known heading-ID generator, checked as text when its IDs are referenced.
 OBJECTIONS_DATA = BASE + '/mapobjections/catalog.js'
 OBJECTIONS_DATA_EN = BASE + '/mapobjections/en/catalog.js'
 OBJECTIONS_CATALOGUES = {
     OBJECTIONS_DATA: BASE + '/objections/',
     OBJECTIONS_DATA_EN: BASE + '/objections/en/',
+}
+READING_CATALOGUES = {
+    BASE + '/mapobjections/readings.js': OBJECTIONS_DATA,
+    BASE + '/mapobjections/en/readings.js': OBJECTIONS_DATA_EN,
 }
 WORKSPACE = BASE + '/workspace/'
 READER_SCRIPT = BASE + '/Monophenomenalism/reading-theme.js'
@@ -63,7 +67,8 @@ def internal(url):
     p = urlsplit(url)
     return (p.scheme in ('http', 'https') and p.netloc == HOST
             and (kind(url) in DOC_EXT or p.path in ('/mapobjections/catalog.js', '/mapobjections/en/catalog.js',
-                         urlsplit(READER_SCRIPT).path)))
+                         urlsplit(READER_SCRIPT).path,
+                         *(urlsplit(u).path for u in READING_CATALOGUES))))
 
 
 def catalogue_requirements(catalogue, errors):
@@ -152,6 +157,91 @@ def objection_catalogue(data, article_base):
             raise ValueError(f'CR-{number}: invalid source reference')
         article_urls.append(expected)
     return {f'CR-{number}' for number in ids}, article_urls, source_urls
+
+
+def objection_readings(data, expected_ids):
+    """Read published JSON literals, and only explicit URL fields/HTML hrefs."""
+    text = data.decode('utf-8')
+    decoder = json.JSONDecoder()
+    prefix = r'\s*(?://[^\n]*\n\s*)*'
+    start = re.match(prefix + r'mapCatalogue\.references\s*=\s*', text)
+    if not start:
+        raise ValueError('mapCatalogue.references assignment not found')
+    refs, end = decoder.raw_decode(text, start.end())
+    middle = re.match(r'\s*;' + prefix + r'mapCatalogue\.readings\s*=\s*', text[end:])
+    if not middle:
+        raise ValueError('mapCatalogue.readings assignment not found')
+    readings, end = decoder.raw_decode(text, end + middle.end())
+    if not re.fullmatch(r'\s*;\s*', text[end:]):
+        raise ValueError('unexpected readings data suffix')
+    if not isinstance(refs, list) or not refs or not isinstance(readings, list) or not readings:
+        raise ValueError('invalid readings collections')
+    routes = set()
+
+    def reference(url):
+        if not isinstance(url, str):
+            raise ValueError('non-string reading URL')
+        p = urlsplit(url)
+        if p.scheme not in ('http', 'https') or not p.hostname:
+            raise ValueError('invalid reading URL')
+        if internal(url) and kind(url) in DOC_EXT:
+            routes.add(url)
+
+    for row in refs:
+        if (not isinstance(row, list) or len(row) not in (2, 5)
+                or any(not isinstance(part, str) for part in row) or not row[0]):
+            raise ValueError('invalid reading reference row')
+        reference(row[1])
+        if len(row) == 5 and row[3]:
+            archive = urlsplit(row[3])
+            if archive.scheme not in ('http', 'https') or not archive.hostname:
+                raise ValueError('invalid archive URL')
+            # Archive pins are checked separately; do not crawl them here.
+
+    required = {'id', 'where', 'quote', 'reply', 'note', 'refs'}
+    ids = set()
+    for item in readings:
+        if (not isinstance(item, dict) or not required <= set(item)
+                or not set(item) <= required | {'challenge'}):
+            raise ValueError('invalid reading item fields')
+        n = item['id']
+        if type(n) is not int or not 1 <= n <= 999 or n in ids:
+            raise ValueError('invalid or duplicate reading ID')
+        ids.add(n)
+        if (not isinstance(item['where'], list) or not item['where']
+                or not isinstance(item['refs'], list) or not item['refs']
+                or any(type(i) is not int or not 0 <= i < len(refs) for i in item['refs'])):
+            raise ValueError(f'CR-{n:03}: invalid source reference')
+        for row in item['where']:
+            if not isinstance(row, list) or len(row) != 3 or any(not isinstance(part, str) for part in row):
+                raise ValueError(f'CR-{n:03}: invalid reading location')
+            reference(row[1])
+        for field in ('quote', 'reply', 'note', 'challenge'):
+            if field in item and not isinstance(item[field], str):
+                raise ValueError(f'CR-{n:03}: invalid {field}')
+        for field in ('quote', 'reply', 'challenge'):
+            if field in item:
+                page = ReadingLinks()
+                page.feed(item[field])
+                page.close()
+                for url in page.links:
+                    reference(url)
+    if {f'CR-{n:03}' for n in ids} != expected_ids:
+        raise ValueError('reading IDs do not match the corresponding catalogue')
+    return len(ids), routes
+
+
+class ReadingLinks(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'a':
+            href = dict(attrs).get('href')
+            if href:
+                self.links.append(href)
+
 
 
 def workspace_route_registry(text):
@@ -623,6 +713,7 @@ def audit(workers, timeout):
     required.update((MAP_DATA, MAP_DATA_EN, WORKSPACE))
     required.update(OBJECTIONS_CATALOGUES)
     required.update(OBJECTIONS_CATALOGUES.values())
+    required.update(READING_CATALOGUES)
     required.update(CRITICISM_INDICES)
     required.update(base for bases in CRITICISM_INDICES.values() for base in bases)
     load(required)
@@ -640,6 +731,7 @@ def audit(workers, timeout):
 
     references = defaultdict(list)
     map_article_count = map_source_count = 0
+    catalogue_ids = {}
     for url, article_base in OBJECTIONS_CATALOGUES.items():
         data, error, _ = cache[url]
         ids = set()
@@ -653,6 +745,21 @@ def audit(workers, timeout):
             except Exception as exc:
                 errors.append(f'anchor data {url}: {exc}')
         dynamic_ids.append(ids)
+        catalogue_ids[url] = ids
+
+    reading_count = reading_route_count = 0
+    for source, catalogue_url in READING_CATALOGUES.items():
+        data, error, _ = cache[source]
+        if error:
+            continue  # the required URL check below reports the fetch failure
+        try:
+            count, routes = objection_readings(data, catalogue_ids[catalogue_url])
+            reading_count += count
+            reading_route_count += len(routes)
+            for target in sorted(routes):
+                references[key(target)].append((source, urlsplit(target).fragment))
+        except Exception as exc:
+            errors.append(f'objection readings {source}: {exc}')
 
     pages = {u for u in listed | {key(u) for u in required} if isinstance(cache.get(u, (None,))[0], Page)}
     for url in sorted(pages):
@@ -752,6 +859,7 @@ def audit(workers, timeout):
     print(f'{footers_checked} shared footer pages checked against manifest')
     print(f'{criticism_count} criticism search transitions checked')
     print(f'{map_article_count} criticism map article links • {map_source_count} internal source links checked')
+    print(f'{reading_count} objection readings • {reading_route_count} distinct same-origin reading routes checked')
     print(f'{len(errors)} errors • {len(warnings)} static anchor warnings (dynamic anchors may be intentional)')
     for item in dict.fromkeys(errors):
         print('ERROR:', item)
