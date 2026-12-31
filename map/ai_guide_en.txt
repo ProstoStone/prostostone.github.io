@@ -6,7 +6,7 @@ The map graph data - 187 nodes, their titles and descriptions, 513 connections a
 You may copy, modify, distribute and use these data, including commercially, without asking permission or providing attribution. A source link is welcome but not required.
 This applies only to the map graph data. It does not apply to the three official philosophical works, articles on the Phenomenon website, software code, interface, design or fonts.
 
-The map is a starting point for exploring the works. Choose a concept or question, read the explanation of a connection and follow the source link. Use the complete works when stating the author's position.
+Map entries link concepts and questions to published works. The explanations help locate relevant sections. The full text of each work is the source for the author’s wording.
 
 Interactive map - https://prostostone.github.io/map/en.html
 Text version without JavaScript - https://prostostone.github.io/map/text/en/
@@ -17,13 +17,13 @@ Russian map - https://prostostone.github.io/map/
 
 How the sources relate
 
-1. Monophenomenalism (§ 1.3). “Everything that exists is a phenomenon. The phenomenon is one.” The author adopts this as a starting proposition. Distinguish the limits of justification within experiencing from the claim that everything exists only as experiencing. The former does not by itself establish the latter.
+1. Monophenomenalism (§ 1.3). “Everything that exists is a phenomenon. The phenomenon is one.” The author adopts this as a starting proposition. The fact that justification is available within experiencing does not in itself establish that everything exists only as experiencing.
 https://prostostone.github.io/Monophenomenalism/monophenomenalism_en.txt
 
-2. Model of the Phenomenon offers a research tool. Distinguish its five theses, their explanations and examples of application. Identify additional premises when assessing implications. The English edition distinguishes “experiencing” (переживание), “sensory experiencing” (чувственное переживание) and “experience” (опыт).
+2. The Model of the Phenomenon offers a research tool. Its five theses, explanations and examples of application have distinct roles. An assessment of an implication should identify any additional premises required. The English edition distinguishes “experiencing” (переживание), “sensory experiencing” (чувственное переживание) and “experience” (опыт).
 https://prostostone.github.io/Monophenomenalism/model_en.txt
 
-3. The Working Map is the author's guide to reading and investigating these two works. Keep the written Working Map distinct from the interactive Semantic Map.
+3. The Working Map is the author's guide to reading and investigating these two works. The interactive Semantic Map is a separate project for navigating the texts.
 https://prostostone.github.io/Monophenomenalism/working_map_en.txt
 
 Official works, Russian and English editions, PDFs
@@ -31,7 +31,7 @@ https://prostostone.github.io/Monophenomenalism/index.html#en
 https://prostostone.github.io/Monophenomenalism/llms.txt
 https://prostostone.github.io/Monophenomenalism/ai_guide_en.txt
 
-4. Phenomenon provides supplementary explanations, examples and comparisons. Check the byline of each article before attributing it. The Starting Again node gives an English summary of a draft. Keep it separate from the published editions of the works.
+4. Phenomenon provides supplementary explanations, examples and comparisons. Each article page is the source for its byline. The Starting Again node summarizes a draft. No published edition of this article is linked on the map.
 https://prostostone.github.io/yavlenie/en/
 https://prostostone.github.io/yavlenie/en/ai_guide.txt
 https://prostostone.github.io/yavlenie/en/catalog.json
@@ -40,11 +40,13 @@ How to read the graph and verify claims
 
 The map is a navigation aid with 187 nodes and 513 connections. Each node has a stable id. In the English graph, page and en point to the English edition and ru to the Russian edition. The unpublished draft has empty source fields. For example, https://prostostone.github.io/map/en.html#node=p6.6 opens “Why is the phenomenon one?” in § 6.6 of Monophenomenalism.
 
-Each edges entry gives two node IDs, a description and a connection type. The section type describes the structure of a work, reference identifies a cross-reference in the text, and reading suggests a thematic connection. Check references in context.
+Each entry in edges contains two node IDs, an explanation and a connection type. The section type locates a section within a work. The reference type records the author’s cross-reference from the first section listed to the second. The reading type marks a thematic connection proposed by the map.
+
+The map has 513 connection records for 512 distinct pairs of nodes. The author refers from § 7.2 of the model to § 5.2. A separate record for the same pair explains the relationship between progress and value. An accurate account includes both records. The short field holds the map label. The full heading is in title, the paraphrase in summary and the source excerpt, when present, in paragraphs.
 
 Positions, sizes, distances and shortest paths help readers navigate. They do not establish chronological order, causation, logical entailment or equivalence between philosophical positions.
 
-Distinguish the author's wording from summaries, explanations of connections and independent reconstructions. Cite the work, edition, language, section and link you actually consulted. If the full text was unavailable, identify the material you could check. Open questions and objections can be examined independently of the author's position.
+The author’s wording, summaries, explanations of connections and independent reconstructions have different roles. A citation should identify the work, edition, language, section and link consulted. If the full text was unavailable, the citation should state what could be checked. Open questions and objections can be examined independently of the author’s position.
 
 All projects and primary-source hierarchy:
 https://prostostone.github.io/en/

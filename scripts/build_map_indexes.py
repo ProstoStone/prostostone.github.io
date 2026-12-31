@@ -71,8 +71,8 @@ Graph data - {HOME}map-data-en.json
 Russian index - {HOME}llms.txt
 
 ## Reading the map
-Choose a node and follow the source link to check its wording. Each node ID opens a panel, for example {HOME}en.html#node=p6.6
-The adopted starting position and the limits of justification within experiencing have different statuses. Distinguish the author's claims from summaries, applications and interpretations. Arrows connect nodes for navigation. Distance, direction and path length do not establish causal order, chronology or proof.
+A node links to its source when the text is published. A node ID also opens its entry directly, for example {HOME}en.html#node=p6.6
+The starting commitment and the limits of justification within experiencing have different roles. The full works supply the author’s wording. The entries and thematic connections on the map summarize and interpret those works. Arrows aid navigation. Distance, direction and path length do not establish causation, chronology or proof.
 
 ## Official editions
 - Monophenomenalism (starting position) - {WORKS}monophenomenalism_en.txt
@@ -111,9 +111,9 @@ English index - {HOME}llms-en.txt
 English guide - {HOME}ai_guide_en.txt
 
 ## Статус карты
-Это интерактивный навигационный и пояснительный инструмент. Карта связывает понятия, разделы двух исходных работ, пункты «Рабочей карты» и дополнительные тексты. Открыть узел по его идентификатору можно по образцу {HOME}#node=p6.6
+Карта связывает понятия, разделы исходных работ, части «Рабочей карты» и дополнительные тексты. Карточка узла открывается по его идентификатору, например {HOME}#node=p6.6
 
-Расположение узлов, расстояния и размеры условны. Линии показывают связи между понятиями и текстами, но сами по себе не задают причинный или временной порядок. Кратчайший путь показывает число переходов. Для цитат, определений и утверждений о позиции автора сверяйтесь с полными текстами работ.
+Расположение узлов, расстояния и размеры условны. Линии показывают связи между понятиями и текстами. Кратчайший путь указывает число переходов. По нему нельзя установить последовательность событий, причинность или логическое следование. Источником точных цитат, определений и положений автора служат полные тексты работ.
 
 ## Официальные издания
 - «Монофеноменализм» (исходная позиция) - {WORKS}monophenomenalism_ru.txt
@@ -146,6 +146,8 @@ English guide - {HOME}ai_guide_en.txt
         if n['page']:
             lines += ['  RU: ' + n.get('ru', n['page']), '  EN: ' + n['en']]
     lines += ['', '## ' + ('Connections' if en else 'Пояснения к связям') + f' ({len(edges)})']
+    lines += [('У одной пары узлов могут быть разные связи. Отсылка автора (reference) направлена от первого указанного пункта ко второму. Тематическая связь (reading) предложена в карте. Структурная связь (section) показывает место раздела в работе.' if not en else
+               'Two nodes can have more than one connection. An author’s cross-reference (reference) leads from the first section listed to the second. A thematic connection (reading) is proposed by the map. A structural connection (section) locates a section within a work.'), '']
     for a, b, desc, kind in edges:
         lines.append(f"- {lookup[a]['title']} → {lookup[b]['title']} [{kind}]: {desc}")
     return '\n'.join(lines) + '\n'
@@ -165,8 +167,8 @@ def directory(graph, en):
     title = tr('Карта смыслов', 'Semantic map')
     topic = tr('Монофеноменализм', 'Monophenomenalism')
     author = tr('Роман Дудников', 'Roman Dudnikov')
-    lead = tr('Заголовки ведут к исходным текстам. Ссылка «На карте» открывает соответствующий узел и его связи.',
-              'Headings link to source texts. “On the map” opens the corresponding node and its connections.')
+    lead = tr('Заголовки опубликованных работ ведут к исходным текстам. Ссылка «На карте» открывает соответствующий узел и его связи.',
+              'Titles of published works link to their source texts. “On the map” opens the corresponding node and its connections.')
     about = tr('«Монофеноменализм» излагает исходную позицию. «Модель явления» предлагает инструмент исследования. «Рабочая карта» помогает читать обе работы. На сайте «Явление» собраны дополнительные статьи и сопоставления.',
                'Monophenomenalism presents the starting position. Model of the Phenomenon offers a research tool. The Working Map guides the reading of both works. Phenomenon provides supplementary articles and comparisons.')
     note = tr('Описания узлов передают содержание разделов в сокращении. Источником цитат служит текст соответствующей работы. Линии показывают связи между темами. Длина пути показывает число переходов, по ней нельзя судить о причинности или логическом следовании.',
