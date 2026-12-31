@@ -2944,7 +2944,7 @@ const mapMusic=(()=>{
    localView=highlight=labelsVisible=false;
    clearHover();
    Object.keys(groups).forEach(key=>active.add(key));
-   az=el=panX=panY=0;pivot=[0,0,0];zoom=small.matches?2:1.5;
+   az=el=panX=panY=0;pivot=[0,0,0];zoom=small.matches?3.2:2.4; // Meditation map: 160% of the previous scale on both screen classes.
    playing=fps!==0;
    updateQuality();scheduleMeteor();
    helpButton.setAttribute('aria-label',tr('О медитации','About meditation'));
