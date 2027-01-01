@@ -1,4 +1,4 @@
-/* Shared opt-in analytics and consent settings for prostostone.github.io. */
+/* Analytics paused while a minimal, cookieless replacement is evaluated. No collection or consent UI. */
 (function () {
   'use strict';
   if (window.ecosystemAnalytics) return;
@@ -6,7 +6,7 @@
   const ORIGIN = 'https://prostostone.github.io';
   const KEY = 'mf-analytics-consent-v1';
   const MAX_AGE = 180 * 24 * 60 * 60 * 1000;
-  const COLLECTION_ENABLED = true;
+  const COLLECTION_ENABLED = false;
   const STOP = 'disableYaCounter' + ID;
   const TAG = 'https://mc.yandex.ru/metrika/tag.js?id=' + ID;
   const CHOICES = new Set(['visits', 'visits-and-replay', 'decline']);

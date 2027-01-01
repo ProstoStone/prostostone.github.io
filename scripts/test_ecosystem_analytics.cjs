@@ -37,7 +37,7 @@ test('protected search pages count a visit but never enable click heatmap or rep
 test('even a ready search client with a raw q URL fails closed',()=>{const h=harness({enabled:true,choice:'visits',url:'https://prostostone.github.io/?q=SECRET',privateReady:true});assert.equal(h.tags.length,0);});
 
 
-test('production enables the single shared consent interface',()=>{assert.match(source,/const COLLECTION_ENABLED = true;/);assert.match(source,/if \(COLLECTION_ENABLED\) installConsentUI\(\)/);});
+test('production is paused: no consent interface, provider request or stored choice required',()=>{assert.match(source,/const COLLECTION_ENABLED = false;/);const h=harness({enabled:false,ui:true,choice:'visits-and-replay'});assert.equal(h.api.collectionEnabled,false);assert.equal(h.tags.length,0);assert.equal(h.nodes.some(n=>n.id==='mf-analytics-consent'||n.id==='mf-analytics-settings'),false);});
 test('bilingual UI initially has no vendor request; details, opt-in and withdrawal work',()=>{
   for(const [lang,labels] of [['ru',['Отказаться','Разрешить']],['en',['Decline','Allow']]]) {
     const h=harness({enabled:true,ui:true,lang});
