@@ -34,17 +34,20 @@
   function hasFreeText() {
     return !!document.querySelector('input:not([type]),input[type="text"],input[type="search"],input[type="email"],input[type="password"],input[type="tel"],textarea,[contenteditable="true"]');
   }
+  function searchSurface() {
+    return /^\/(?:index\.html|en\/?|en\/index\.html)?$/.test(location.pathname) ||
+      /^\/search(?:\/|$)/.test(location.pathname) ||
+      /^(?:\/Monophenomenalism(?:\/index\.html|\/)?)$/.test(location.pathname);
+  }
   function unsafePage() {
-    // Search currently serializes arbitrary questions into ?q=. Never expose those
-    // URLs, the embedded search surfaces, or unrecognized query/fragment values to the tag.
-    return location.origin !== ORIGIN || window.top !== window || !!location.search ||
-      /^\/(?:index\.html|en\/?|en\/index\.html)?$/.test(location.pathname) ||
-      /^\/(?:search|workspace)(?:\/|$)/.test(location.pathname) ||
-      /^(?:\/Monophenomenalism(?:\/index\.html|\/)?)$/.test(location.pathname) ||
-      hasFreeText();
+    // Old cached search clients and uncleaned legacy question URLs fail closed.
+    if (location.origin !== ORIGIN || window.top !== window || !!location.search ||
+        /^\/workspace(?:\/|$)/.test(location.pathname)) return true;
+    if (searchSurface()) return document.documentElement.dataset.mfSearchPrivacy !== 'history-v1';
+    return hasFreeText();
   }
   function replayAllowed(choice) {
-    if (choice !== 'visits-and-replay' || location.hash || hasFreeText()) return false;
+    if (choice !== 'visits-and-replay' || searchSurface() || location.hash || hasFreeText()) return false;
     // Only public reading pages, not search or interactive tools.
     return /^\/(?:objections\/(?:en\/)?cr-\d{3}\.html|(?:second-reading|Justresearch)\/(?:en\/)?\d{2}\.html|yavlenie\/(?:en\/)?[^/]+\/(?:[^/]+\/)?|Monophenomenalism\/(?:model|monophenomenalism|working_map)(?:_en)?(?:-\d+)?\.html)$/.test(location.pathname);
   }
@@ -62,7 +65,7 @@
     window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
     window.ym.l = Date.now();
     window.ym(ID, 'init', {ssr:true, disableYtm:true, ecommerce:false, trackHash:false,
-      trackLinks:false, clickmap:true, webvisor:replayAllowed(choice), accurateTrackBounce:true,
+      trackLinks:false, clickmap:!searchSurface() && !hasFreeText(), webvisor:replayAllowed(choice), accurateTrackBounce:true,
       sendTitle:false, url:cleanURL(location.href, false), referrer:cleanURL(document.referrer, true)});
     tag = document.createElement('script');
     tag.async = true;
@@ -96,6 +99,7 @@
     if (e.key !== KEY && e.key !== null) return;
     if (started) { stop(); location.reload(); } else start();
   });
+  document.addEventListener('mf-search-privacy-ready', start);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
   else start();
 })();

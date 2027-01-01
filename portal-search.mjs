@@ -1,4 +1,4 @@
-import {mountConfiguredSearch} from '/search/app.mjs';
+import {mountConfiguredSearch} from '/search/app.mjs?v=private-query-v1';
 
 const panel=document.getElementById('portal-search');
 const input=panel.querySelector('#query');
