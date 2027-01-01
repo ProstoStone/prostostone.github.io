@@ -168,7 +168,7 @@
       button{font:400 12.5px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;border:0;border-radius:5px}
       .actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
       .actions button{min-height:30px;padding:5px 7px}
-      .decline{background:#626262;color:#fff}.allow{background:#f5f5f5;color:#111}
+      .decline{background:rgba(255,255,255,.22);color:#fff}.allow{background:#f5f5f5;color:#111}
       .actions button:hover{filter:brightness(.91)}
       .link{color:#fff;background:none;text-decoration:underline;text-underline-offset:2px;min-height:0;padding:0;white-space:nowrap;font-size:12px;font-weight:400}
       .link:hover{color:#ddd}
