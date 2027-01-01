@@ -2,6 +2,10 @@
 (function(){
   'use strict';
   var origin=location.origin;
+  // Shared first-party analytics loader. The loader itself enforces consent and launch state.
+  if(origin==='https://prostostone.github.io'&&!window.ecosystemAnalytics&&!document.getElementById('mf-ecosystem-analytics-loader')){
+    var analytics=document.createElement('script');analytics.id='mf-ecosystem-analytics-loader';analytics.src='/assets/ecosystem-analytics.js';analytics.async=true;document.head.appendChild(analytics);
+  }
   var project=/^\/(?:Monophenomenalism|map|yavlenie|second-reading|Justresearch|objections|mapobjections|workspace|search)(?:\/|$)/;
   var portal=/^\/(?:index\.html|en\/?|en\/index\.html)?$/;
   var alias=/^\/projects\/(?:index\.html)?$/;
