@@ -44,19 +44,19 @@ English guide - https://prostostone.github.io/map/ai_guide_en.txt
 
 ## Центральные понятия, работы и темы модели
 - Явление - Бытие - явление. В монофеноменализме «явление» обозначает всё, что есть. В этом смысле и предмет, и восприятие предмета, и мысль о его существовании одинаково подпадают под слово «явление».
-  https://prostostone.github.io/Monophenomenalism/model-1.html
+  https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-1
 - Одно - Всё, что есть, есть явление. Явление одно. Это исходное положение монофеноменализма. В исследовании ему соответствует решение не принимать независимое от явления основание за исходный принцип объяснения.
-  https://prostostone.github.io/Monophenomenalism/model-1.html
+  https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-1
 - Чувственное переживание - Чувственное переживание в «Модели явления» охватывает ощущения, эмоции, мысли и состояния. Этим объясняется широкий смысл слова «чувственное» во втором тезисе.
-  https://prostostone.github.io/Monophenomenalism/model-1.html
+  https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-2
 - Различение - «Различение - то, как есть чувственное переживание. Различение всегда есть как система».
-  https://prostostone.github.io/Monophenomenalism/model-1.html
+  https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-3
 - Концепция - Концепция - система различений. Каждое различение, в свою очередь, само имеет структуру. Этим объясняется, почему в третьем тезисе концепцией названо даже простейшее различение в чувственном переживании.
-  https://prostostone.github.io/Monophenomenalism/model-1.html
+  https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-3
 - Структурирование - Структурирование - то, как концепции соотносятся в опыте. Само это соотношение и составляет структуру опыта. Время, последовательность и изменение также различимы в нём.
-  https://prostostone.github.io/Monophenomenalism/model-1.html
+  https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-4
 - Опыт - В языке модели «опыт» и «переживание» относятся к одному явлению. Различие между терминами состоит в том, что в определении опыта прямо указана связь различений, составляющих его структуру.
-  https://prostostone.github.io/Monophenomenalism/model-1.html
+  https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-5
 - Монофеноменализм - Монофеноменализм - философская позиция, согласно которой всё существующее есть одно явление. Независимое от явления основание не вводится в качестве исходного принципа объяснения. Различия между «я» и миром, сознанием и материей рассматриваются в пределах этого единства.
   https://prostostone.github.io/Monophenomenalism/monophenomenalism-1.html
 - Модель явления - «Модель явления» - способ исследования опыта в рамках монофеноменализма. В пяти тезисах одно явление рассмотрено через чувственное переживание, различение, концепцию и опыт.
@@ -65,58 +65,58 @@ English guide - https://prostostone.github.io/map/ai_guide_en.txt
   https://prostostone.github.io/Monophenomenalism/working_map-1.html
 - Начнём сначала: монофеноменализм и «Модель явления» - В основе первых трёх частей статьи - переход от исходного положения монофеноменализма к пяти тезисам модели. Для третьего тезиса решающее значение имеет системность различения.
 - Бытие - Бытие - то, что есть. В монофеноменализме бытие и явление не разделены. Любое предполагаемое основание бытия, если оно есть, также есть явление.
-  https://prostostone.github.io/Monophenomenalism/model-2.html
+  https://prostostone.github.io/Monophenomenalism/model-2.html#consequence-1
 - Сознание - Сознание есть различение в явлении. Сознание и осознаваемое различимы в одном переживании и определены в отношении друг к другу.
-  https://prostostone.github.io/Monophenomenalism/model-2.html
+  https://prostostone.github.io/Monophenomenalism/model-2.html#consequence-2
 - Бог - В «Модели явления» Бог - концепция высшего и запредельного. В религиозном понимании существенна возможность личного отношения к Богу, в философском - представление о предельном основании бытия.
-  https://prostostone.github.io/Monophenomenalism/model-2.html
+  https://prostostone.github.io/Monophenomenalism/model-2.html#consequence-3
 - Свобода - Свобода в опыте различима в отношении к тому, что её ограничивает. Отсюда различие между свободой выбора, свободой действия и свободой от принуждения.
-  https://prostostone.github.io/Monophenomenalism/model-2.html
+  https://prostostone.github.io/Monophenomenalism/model-2.html#consequence-4
 - Смысл - Смысл в модели выражает направление «от» и «к». Смысл действия раскрывается в том, ради чего оно совершается. Результат, к которому направлено действие, может оставаться только предполагаемым.
-  https://prostostone.github.io/Monophenomenalism/model-3.html
+  https://prostostone.github.io/Monophenomenalism/model-3.html#consequence-5
 - Познание - Познание есть различение в явлении.
-  https://prostostone.github.io/Monophenomenalism/model-3.html
+  https://prostostone.github.io/Monophenomenalism/model-3.html#consequence-6
 - Другой - «Другой» в модели - всё, что различено как «не я». Значения «я» и «другой» взаимно определены. Обе стороны различимы относительно одной границы.
-  https://prostostone.github.io/Monophenomenalism/model-3.html
+  https://prostostone.github.io/Monophenomenalism/model-3.html#consequence-7
 
 ## Полный каталог узлов (187)
 - [y] Явление - Понятие
   Бытие - явление. В монофеноменализме «явление» обозначает всё, что есть. В этом смысле и предмет, и восприятие предмета, и мысль о его существовании одинаково подпадают под слово «явление».
   В выражении «мне что-то явилось» уже различены тот, кому нечто явилось, и то, что явилось. Само это различие также относится к явлению.
   В «Модели явления» это положение уточнено вторым тезисом - «Явление есть чувственное переживание».
-  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-1
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-1
 - [one] Одно - Понятие
   Всё, что есть, есть явление. Явление одно. Это исходное положение монофеноменализма. В исследовании ему соответствует решение не принимать независимое от явления основание за исходный принцип объяснения.
   При счёте смысл слова «одно» зависит от выбранной единицы. В одном аккорде различимы несколько звуков. В первом тезисе модели и аккорд, и звуки, и само различие между частью и целым относятся к одному явлению.
-  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-1
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-1
 - [feel] Чувственное переживание - Понятие
   Чувственное переживание в «Модели явления» охватывает ощущения, эмоции, мысли и состояния. Этим объясняется широкий смысл слова «чувственное» во втором тезисе.
   Звучание мелодии и воспоминание о ней различны. Оба есть чувственное переживание. К нему же относится мысль о том, что мелодия звучала вчера. Время её звучания и принадлежность воспоминания определённому человеку уже различимы в опыте.
-  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-2
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-2
 - [dif] Различение - Понятие
   «Различение - то, как есть чувственное переживание. Различение всегда есть как система».
   Например, зелёное отличается от красного самим тем, как оно переживается. Для этого различия не требуется ни названия цвета, ни отдельного действия наблюдателя.
   На границе красного и зелёного может не быть никакой линии. Проведённая между ними черта имела бы собственный цвет и свои границы.
-  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-3
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-3
 - [idea] Концепция - Понятие
   Концепция - система различений. Каждое различение, в свою очередь, само имеет структуру. Этим объясняется, почему в третьем тезисе концепцией названо даже простейшее различение в чувственном переживании.
   Например, чёрная точка на белом листе различима по цвету, очертанию и положению. Граница точки одновременно принадлежит и рисунку, и окружающему его фону. Само слово «точка» для этого различения необязательно.
-  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-3
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-3
 - [form] Структурирование - Понятие
   Структурирование - то, как концепции соотносятся в опыте. Само это соотношение и составляет структуру опыта. Время, последовательность и изменение также различимы в нём.
   В устной речи различимы слова, ударения и интонация. При одном и том же составе слов от интонации может зависеть, звучит ли фраза как вопрос или как утверждение. Вопросительный смысл фразы слышен в самом её звучании.
-  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-4
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-4
 - [exp] Опыт - Понятие
   В языке модели «опыт» и «переживание» относятся к одному явлению. Различие между терминами состоит в том, что в определении опыта прямо указана связь различений, составляющих его структуру.
   Так, в опыте ожидания различимы и время назначенной встречи, и то, сколько осталось ждать. Даже значение слова «скоро» зависит от их соотношения.
-  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-5
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-5
 - [position] Монофеноменализм - Исходная работа
   Монофеноменализм - философская позиция, согласно которой всё существующее есть одно явление. Независимое от явления основание не вводится в качестве исходного принципа объяснения. Различия между «я» и миром, сознанием и материей рассматриваются в пределах этого единства.
   Утверждение о независимой реальности и любая доступная проверка такого утверждения даны в переживании. В этом состоит мотивировка позиции. Само единство явления принято как исходное положение, а не доказано этим аргументом.
@@ -138,39 +138,39 @@ English guide - https://prostostone.github.io/map/ai_guide_en.txt
 - [1] Бытие - Модель явления · § 1
   Бытие - то, что есть. В монофеноменализме бытие и явление не разделены. Любое предполагаемое основание бытия, если оно есть, также есть явление.
   Время, пространство, материя и причинность в модели различимы в опыте. Так, высказывание о движении тела предполагает различие мест, порядок их смены и тождество самого тела в разных положениях. Все эти отношения входят в описание одного движения.
-  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html#consequence-1
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html#consequence-1
 - [2] Сознание - Модель явления · § 2
   Сознание есть различение в явлении. Сознание и осознаваемое различимы в одном переживании и определены в отношении друг к другу.
   В суждении «я сознаю свою ошибку» различимы и ошибка, и её осознание, и «я», к которому отнесено то и другое. В модели само это «я» принадлежит описываемому опыту. Этим объясняется, почему для описания осознания достаточно одного явления.
-  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html#consequence-2
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html#consequence-2
 - [3] Бог - Модель явления · § 3
   В «Модели явления» Бог - концепция высшего и запредельного. В религиозном понимании существенна возможность личного отношения к Богу, в философском - представление о предельном основании бытия.
   В молитве Бог - тот, к кому обращена просьба или благодарность. В рассуждении о происхождении мира Бог может пониматься как первопричина. В первом случае существенна связь между обращением и адресатом, во втором - между существующим и его основанием.
-  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html#consequence-3
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html#consequence-3
 - [4] Свобода - Модель явления · § 4
   Свобода в опыте различима в отношении к тому, что её ограничивает. Отсюда различие между свободой выбора, свободой действия и свободой от принуждения.
   У абсолютной свободы в смысле модели нет противопоставленного ей ограничения, по которому её можно было бы отличить от другого состояния. Поэтому ожидание особого переживания абсолютной свободы уже предполагает границу, отсутствующую в самом понятии.
-  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html#consequence-4
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html#consequence-4
 - [5] Смысл - Модель явления · § 5
   Смысл в модели выражает направление «от» и «к». Смысл действия раскрывается в том, ради чего оно совершается. Результат, к которому направлено действие, может оставаться только предполагаемым.
   Например, просьба о помощи сохраняет свой смысл и тогда, когда осталась без ответа. Успех просьбы зависит от ответа, её смысл - от того, о чём и ради чего просили.
-  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html#consequence-5
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html#consequence-5
 - [6] Познание - Модель явления · § 6
   Познание есть различение в явлении.
   Познающий, познаваемое и само познание различимы в опыте. Отношение между ними предполагает различение субъекта и объекта. В «Модели явления» само это различение есть концепция.
   Знание и сомнение, доказательство и заблуждение также различимы в явлении. Вопрос об истинности суждения включает рассмотрение критерия, по которому оно признано истинным. Это относится и к самой модели.
-  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html#consequence-6
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html#consequence-6
 - [7] Другой - Модель явления · § 7
   «Другой» в модели - всё, что различено как «не я». Значения «я» и «другой» взаимно определены. Обе стороны различимы относительно одной границы.
   В обычной речи другой - чаще всего человек. В более широком смысле, принятом в этом разделе, другим по отношению к «я» может быть и коллектив, и созданное самим человеком произведение.
-  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html#consequence-7
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html#consequence-7
 - [start] Монофеноменализм простыми словами - Введение
   В монофеноменализме всё существующее рассматривается как одно явление. «Модель явления» раскрывает эту позицию через связь переживания, различения, концепции и опыта.
   Например, боль в руке отличима от прикосновения к руке, от мысли о причине боли и от слова «боль». Уже в том, как переживается боль, различимы её место, сила и характер. Такое единство взаимосвязанных различений в модели называется концепцией.

@@ -40,19 +40,19 @@ Starting Again is an article draft represented here by a summary.
 
 ## Concepts, works and model topics
 - Phenomenon - In monophenomenalism, “phenomenon” designates everything that exists. An object, the perception of it and a thought about its existence all fall within the scope of the term.
-  https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-1
 - One - Everything that exists is a phenomenon. The phenomenon is one. This is the starting position of monophenomenalism. This commitment guides inquiry. An explanation does not begin by assuming a ground independent of the phenomenon.
-  https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-1
 - Sensory experiencing - In the model, sensory experiencing includes sensations, emotions, thoughts and states. This gives “sensory” a broad meaning in the second thesis.
-  https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-2
 - Distinction - The model uses “distinction” for the way sensory experiencing is. A distinction is itself a system.
-  https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-3
 - Concept - A concept is a system of distinctions. Each distinction in turn has a structure of its own. This is why even a simple distinction in sensory experiencing counts as a concept in the third thesis.
-  https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-3
 - Structuring - Structuring concerns how concepts relate in experience. These relations constitute the structure of experience. Time, sequence and change are themselves distinguishable within it.
-  https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-4
 - Experience - The model uses “experience” and “experiencing” for the same phenomenon. The definition of experience makes explicit the relations among the distinctions that constitute its structure.
-  https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-5
 - Monophenomenalism - Monophenomenalism takes everything that exists to be one phenomenon. It does not begin by positing an independent ground beyond the phenomenon to explain it. The distinctions between self and world, and between consciousness and matter, are examined within this unity.
   https://prostostone.github.io/Monophenomenalism/monophenomenalism_en-1.html
 - Model of the Phenomenon - The Model of the Phenomenon offers a way of studying experience within monophenomenalism. Five theses describe one phenomenon in terms of sensory experiencing, distinction, concept and experience.
@@ -61,58 +61,58 @@ Starting Again is an article draft represented here by a summary.
   https://prostostone.github.io/Monophenomenalism/working_map_en-1.html
 - Starting Again: Monophenomenalism and the Model of the Phenomenon - The first three parts trace the connection between the starting position of monophenomenalism and the five theses. The third thesis hinges on the structure of a distinction.
 - Being - Being is what is. Monophenomenalism draws no division between being and phenomenon. Any proposed ground of being, insofar as it exists, is itself a phenomenon.
-  https://prostostone.github.io/Monophenomenalism/model_en-2.html
+  https://prostostone.github.io/Monophenomenalism/model_en-2.html#consequence-1
 - Consciousness - Consciousness is a distinction within the phenomenon. Consciousness and what one is conscious of are distinguishable within the same experiencing. Each takes its sense in relation to the other.
-  https://prostostone.github.io/Monophenomenalism/model_en-2.html
+  https://prostostone.github.io/Monophenomenalism/model_en-2.html#consequence-2
 - God - The model treats God as a concept of the higher and the transcendent. In a religious understanding, a personal relationship with God may be central. In philosophy, God may figure as the ultimate ground of being.
-  https://prostostone.github.io/Monophenomenalism/model_en-2.html
+  https://prostostone.github.io/Monophenomenalism/model_en-2.html#consequence-3
 - Freedom - Freedom in experience is discernible in relation to a constraint. Freedom of choice, freedom to act and freedom from coercion differ in the kind of constraint at issue.
-  https://prostostone.github.io/Monophenomenalism/model_en-2.html
+  https://prostostone.github.io/Monophenomenalism/model_en-2.html#consequence-4
 - Meaning - The model describes meaning in terms of direction, “from” and “toward.” The meaning of an act lies in the end it serves. That end may exist only as an intention.
-  https://prostostone.github.io/Monophenomenalism/model_en-3.html
+  https://prostostone.github.io/Monophenomenalism/model_en-3.html#consequence-5
 - Cognition - Cognition is a distinction within the phenomenon.
-  https://prostostone.github.io/Monophenomenalism/model_en-3.html
+  https://prostostone.github.io/Monophenomenalism/model_en-3.html#consequence-6
 - The other - In the model, “the other” covers everything distinguished as “not I.” Self and other define each other as two sides of the same boundary.
-  https://prostostone.github.io/Monophenomenalism/model_en-3.html
+  https://prostostone.github.io/Monophenomenalism/model_en-3.html#consequence-7
 
 ## Node index (187)
 - [y] Phenomenon - Concept
   In monophenomenalism, “phenomenon” designates everything that exists. An object, the perception of it and a thought about its existence all fall within the scope of the term.
   “Something appeared to me” distinguishes what appeared from the person to whom it appeared. The distinction itself also belongs to the phenomenon.
   The second thesis of the model gives the term a more specific sense in the formulation “The phenomenon is sensory experiencing.”
-  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-1
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-1
 - [one] One - Concept
   Everything that exists is a phenomenon. The phenomenon is one. This is the starting position of monophenomenalism. This commitment guides inquiry. An explanation does not begin by assuming a ground independent of the phenomenon.
   In counting, the meaning of “one” depends on the unit chosen. Several notes can be distinguished in a single chord. In the first thesis of the model, the chord, the notes and the distinction between part and whole all belong to one phenomenon.
-  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-1
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-1
 - [feel] Sensory experiencing - Concept
   In the model, sensory experiencing includes sensations, emotions, thoughts and states. This gives “sensory” a broad meaning in the second thesis.
   Hearing a melody and remembering it differ. Both count as sensory experiencing, as does the thought that the melody played yesterday. When it played and whose memory it is are distinctions within experience.
-  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-2
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-2
 - [dif] Distinction - Concept
   The model uses “distinction” for the way sensory experiencing is. A distinction is itself a system.
   For example, green differs from red in the very way it is experienced. The difference requires neither a name for the color nor a separate act of observation.
   Where red meets green, the boundary can be clear without any line between the colors. A line drawn there would have a color and boundaries of its own.
-  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-3
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-3
 - [idea] Concept - Concept
   A concept is a system of distinctions. Each distinction in turn has a structure of its own. This is why even a simple distinction in sensory experiencing counts as a concept in the third thesis.
   A black dot on white paper, for example, is discernible by its color, outline and position. Its edge is also a boundary of the surrounding white field. The distinction requires no word for “dot.”
-  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-3
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-3
 - [form] Structuring - Concept
   Structuring concerns how concepts relate in experience. These relations constitute the structure of experience. Time, sequence and change are themselves distinguishable within it.
   Speech involves words, stress and intonation. With the words unchanged, intonation can determine whether a sentence sounds like a question or a statement. Its questioning sense is audible in the very sound of the phrase.
-  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-4
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-4
 - [exp] Experience - Concept
   The model uses “experience” and “experiencing” for the same phenomenon. The definition of experience makes explicit the relations among the distinctions that constitute its structure.
   The experience of waiting for an appointment, for instance, involves both the appointed time and the time left to wait. Even the sense of “soon” depends on that relation.
-  RU: https://prostostone.github.io/Monophenomenalism/model-1.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-1.html#thesis-5
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-1.html#thesis-5
 - [position] Monophenomenalism - Original work
   Monophenomenalism takes everything that exists to be one phenomenon. It does not begin by positing an independent ground beyond the phenomenon to explain it. The distinctions between self and world, and between consciousness and matter, are examined within this unity.
   Both a claim about an independent reality and any available test of that claim are given in experiencing. This motivates the position. The unity of the phenomenon is a starting commitment. The argument does not establish that unity.
@@ -134,39 +134,39 @@ Starting Again is an article draft represented here by a summary.
 - [1] Being - Model of the Phenomenon · § 1
   Being is what is. Monophenomenalism draws no division between being and phenomenon. Any proposed ground of being, insofar as it exists, is itself a phenomenon.
   Time, space, matter and causation are distinguishable in experience. Describing a body in motion, for instance, involves distinct positions, their temporal order and the identity of the body across them. All these relations enter into the description of a single motion.
-  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html#consequence-1
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html#consequence-1
 - [2] Consciousness - Model of the Phenomenon · § 2
   Consciousness is a distinction within the phenomenon. Consciousness and what one is conscious of are distinguishable within the same experiencing. Each takes its sense in relation to the other.
   “I am aware of my mistake” distinguishes the mistake, the awareness of it and the self to whom both are attributed. That self belongs to the very experience being described. All three are intelligible within one phenomenon.
-  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html#consequence-2
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html#consequence-2
 - [3] God - Model of the Phenomenon · § 3
   The model treats God as a concept of the higher and the transcendent. In a religious understanding, a personal relationship with God may be central. In philosophy, God may figure as the ultimate ground of being.
   In prayer, God is the one to whom a request or expression of thanks is addressed. An account of the origin of the world may invoke God as a first cause. The first sense concerns the relation between an address and its recipient, the second between what exists and its ground.
-  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html#consequence-3
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html#consequence-3
 - [4] Freedom - Model of the Phenomenon · § 4
   Freedom in experience is discernible in relation to a constraint. Freedom of choice, freedom to act and freedom from coercion differ in the kind of constraint at issue.
   Absolute freedom, in the model’s sense, has no contrasting limit by which it could be identified as a distinct state. Expecting a particular experience of absolute freedom would presuppose the very boundary absent from the concept.
-  RU: https://prostostone.github.io/Monophenomenalism/model-2.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-2.html#consequence-4
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-2.html#consequence-4
 - [5] Meaning - Model of the Phenomenon · § 5
   The model describes meaning in terms of direction, “from” and “toward.” The meaning of an act lies in the end it serves. That end may exist only as an intention.
   A request for help, for instance, retains its meaning even when it goes unanswered. Its success depends on the response. Its meaning depends on what was asked for and why.
-  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html#consequence-5
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html#consequence-5
 - [6] Cognition - Model of the Phenomenon · § 6
   Cognition is a distinction within the phenomenon.
   The knower, the known and cognition itself are distinguishable in experience. Their relation presupposes a distinction between subject and object. In the model, that distinction is itself a concept.
   Knowledge and doubt, proof and error are also distinguishable within the phenomenon. Examining the truth of a judgment involves examining the criterion by which it counts as true. The same applies to the model itself.
-  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html#consequence-6
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html#consequence-6
 - [7] The other - Model of the Phenomenon · § 7
   In the model, “the other” covers everything distinguished as “not I.” Self and other define each other as two sides of the same boundary.
   In ordinary speech, the other is usually a person. In the wider sense used here, a group or even a person’s own creation can count as other in relation to the self.
-  RU: https://prostostone.github.io/Monophenomenalism/model-3.html
-  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html
+  RU: https://prostostone.github.io/Monophenomenalism/model-3.html#consequence-7
+  EN: https://prostostone.github.io/Monophenomenalism/model_en-3.html#consequence-7
 - [start] Monophenomenalism in plain language - Introduction
   Monophenomenalism takes everything that exists as one phenomenon. The model explores that position through the relations among experiencing, distinction, concept and experience.
   Pain in a hand, for instance, differs from a touch, a thought about the cause of the pain and the word “pain.” Location, intensity and quality are discernible in the way the pain itself feels. The model calls such a system of interrelated distinctions a concept.
