@@ -1,6 +1,18 @@
 /* The introduction shares the map's palette and native dialog behavior. */
 header #brand{margin-right:0}
-header #info{margin:0 auto 0 12px;white-space:nowrap;width:auto}
+/* Use the space left by the localized toolbar, including optional fullscreen. */
+.projects-slot{container:projects / inline-size;flex:1;min-width:38px;display:flex}
+.projects-link{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:8px;height:38px;width:38px;
+ border:1px solid #6bfce84d;border-radius:12px;color:var(--off);background:#1230357a;
+ text-decoration:none;font-size:13px;white-space:nowrap;touch-action:manipulation}
+.projects-link svg{width:17px;height:17px;color:var(--mint)}
+.projects-link span{display:none}
+.projects-link:is(:hover,:focus-visible){background:#1b3c44;border-color:var(--mint)}
+@container projects (min-width:140px){
+ .projects-link{width:auto;padding:0 13px}
+ .projects-link span{display:inline}
+}
+header #info{margin:0 0 0 12px;white-space:nowrap;width:auto}
 header .tool{height:38px}
 @media(min-width:861px) and (max-width:1110px){
  header{padding-inline:15px;gap:8px}
@@ -15,6 +27,8 @@ header .tool{height:38px}
 @media(max-width:860px),(pointer:coarse) and (max-width:1366px),(any-pointer:coarse) and (max-height:540px){
  header :is(#search,#library,#thesisBtn,#saved,#mapFull){height:38px}
  header #language,header #info.tool{height:32px}
+ .projects-slot{padding-left:4px;min-width:42px}
+ .projects-link{height:34px;border-radius:11px}
  header #info.tool{width:auto!important;padding:0 10px;font-size:13px}
 }
 @media(max-width:390px){
@@ -25,6 +39,10 @@ header .tool{height:38px}
  header #brand{min-width:32px}
  header #brand svg{width:27px}
  header:has(#mapFull:not([hidden])) #info.tool{width:auto!important;padding:0 4px}
+}
+@media(max-width:480px){
+ header #info.tool{margin-left:0}
+ header :is(#search,#library,#thesisBtn,#saved,#mapFull,#language){flex-shrink:1}
 }
 #help{width:min(760px,94vw);padding:0;overflow:hidden;background:linear-gradient(145deg,#102337f7,#0b1628fa 46%,#0a1424fa);border-color:#9fc6ed40;color:#eff7ff;--pad:clamp(16px,3vw,30px)}
 #help[open]{display:flex;flex-direction:column}
