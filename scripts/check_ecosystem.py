@@ -4,7 +4,7 @@
 Usage: python3 scripts/check_ecosystem.py [--workers 6] [--timeout 15] [--seo]
 Checks each sitemap URL, same-origin document links and ordinary HTML anchors,
 plus the machine catalogue and its data-backed graph/criticism anchors,
-including the public search indices and bilingual map of criticism,
+including the public search indices and bilingual map of criticism (notebook and direct articles),
 plus the new bilingual objection readings, Workspace navigation and common footer links.
 Optional --seo also validates metadata on canonical sitemap HTML, without extra fetches.
 No analytics, writes, credentials or recrawl requests.
@@ -142,7 +142,7 @@ def objection_catalogue(data, article_base):
 
     if not all(valid_index(index) for index in ref.values()):
         raise ValueError('invalid mapCatalogue source reference')
-    ids, article_urls = set(), []
+    ids, article_urls, canonical_urls = set(), [], []
     for item in items:
         id_ = item.get('id') if isinstance(item, dict) else None
         if type(id_) is not int or not 1 <= id_ <= 999:
@@ -154,10 +154,38 @@ def objection_catalogue(data, article_base):
         expected = article_base + '#list/cr-' + number
         if item.get('article') != expected:
             raise ValueError(f'CR-{number}: expected article URL {expected}')
+        canonical = article_base + 'cr-' + number + '.html'
+        if item.get('canonicalArticle') != canonical:
+            raise ValueError(f'CR-{number}: expected canonicalArticle URL {canonical}')
+        canonical_urls.append(canonical)
         if not isinstance(item.get('cit'), list) or not all(valid_index(i) for i in item['cit']):
             raise ValueError(f'CR-{number}: invalid source reference')
         article_urls.append(expected)
-    return {f'CR-{number}' for number in ids}, article_urls, source_urls
+    return {f'CR-{number}' for number in ids}, article_urls, canonical_urls, source_urls
+
+
+def objection_canonical_issues(target, language, listed, cache):
+    """Require an indexable, same-language direct article, not a notebook redirect."""
+    issues = []
+    if target not in listed:
+        issues.append(f'canonicalArticle not in sitemap: {target}')
+    data, error, final = cache.get(target, (None, 'not fetched', target))
+    if error:
+        return issues  # the ordinary URL check reports the fetch failure
+    if not isinstance(data, Page):
+        issues.append(f'canonicalArticle did not return HTML: {target}')
+        return issues
+    if key(final) != target:
+        issues.append(f'canonicalArticle redirects: {target} → {final}')
+    if data.content_type.split(';', 1)[0].strip().lower() != 'text/html':
+        issues.append(f'canonicalArticle returned non-HTML MIME: {target}')
+    if data.lang.lower() != language:
+        issues.append(f'canonicalArticle wrong language: {target} ({data.lang})')
+    if len(data.canonical) != 1 or seo_url(final, data.canonical[0]) != target:
+        issues.append(f'canonicalArticle has incorrect canonical: {target}')
+    if seo_noindex(data):
+        issues.append(f'canonicalArticle is noindex: {target}')
+    return issues
 
 
 def objection_readings(data, expected_ids):
@@ -910,16 +938,19 @@ def audit(workers, timeout, seo=False):
 
     references = defaultdict(list)
     map_article_count = map_source_count = 0
+    map_canonical = {}
     catalogue_ids = {}
     for url, article_base in OBJECTIONS_CATALOGUES.items():
         data, error, _ = cache[url]
         ids = set()
         if not error:
             try:
-                ids, articles, sources = objection_catalogue(data, article_base)
+                ids, articles, canonicals, sources = objection_catalogue(data, article_base)
                 map_article_count += len(articles)
                 map_source_count += len(sources)
-                for target in articles + sources:
+                for target in canonicals:
+                    map_canonical[key(target)] = 'en' if url == OBJECTIONS_DATA_EN else 'ru'
+                for target in articles + canonicals + sources:
                     references[key(target)].append((url, urlsplit(target).fragment))
             except Exception as exc:
                 errors.append(f'anchor data {url}: {exc}')
@@ -965,6 +996,8 @@ def audit(workers, timeout, seo=False):
         for target in sorted(routes):
             references[key(target)].append((source, urlsplit(target).fragment))
     load(references.keys())
+    for target, language in sorted(map_canonical.items()):
+        errors.extend(objection_canonical_issues(target, language, listed, cache))
     # Scan the already loaded HTML snapshot, including linked, non-sitemap pages.
     footers_checked = 0
     footer_data, footer_error, _ = cache[FOOTER_MANIFEST]
@@ -1046,7 +1079,7 @@ def audit(workers, timeout, seo=False):
     print(f'{len(cache)} unique document URLs checked • {sum(len(v) for v in references.values())} same-origin link occurrences')
     print(f'{footers_checked} shared footer pages checked against manifest')
     print(f'{criticism_count} criticism search transitions checked')
-    print(f'{map_article_count} criticism map article links • {map_source_count} internal source links checked')
+    print(f'{map_article_count} criticism map article links • {len(map_canonical)} direct canonical article links • {map_source_count} internal source links checked')
     print(f'{reading_count} objection readings • {reading_route_count} distinct same-origin reading routes checked')
     print(f'{len(errors)} errors • {len(warnings)} static anchor warnings (dynamic anchors may be intentional)')
     for item in dict.fromkeys(errors):

@@ -16,7 +16,8 @@ class CheckerTests(TestCase):
     def map_catalogue(self, ids, target, sources=None):
         sources = sources or []
         meta = {'sources': sources, 'ref': {}}
-        items = [{'id': i, 'article': target + f'#list/cr-{i:03d}', 'cit': []}
+        items = [{'id': i, 'article': target + f'#list/cr-{i:03d}',
+                  'canonicalArticle': target + f'cr-{i:03d}.html', 'cit': []}
                  for i in ids]
         return ('const mapCatalogue = ' + json.dumps(meta) + ';\n' +
                 'mapCatalogue.items = ' + json.dumps(items) + ';').encode()
@@ -103,7 +104,8 @@ class CheckerTests(TestCase):
         def response(request, timeout):
             url = request.full_url
             if url.endswith('/sitemap.xml'):
-                body = b'<urlset/>'
+                body = ('<urlset><url><loc>' + checker.BASE + '/objections/cr-001.html</loc></url>'
+                        '<url><loc>' + checker.BASE + '/objections/en/cr-002.html</loc></url></urlset>').encode()
             elif url.endswith('/projects/catalog.json'):
                 body = json.dumps(self.catalogue()).encode()
             elif url in (checker.MAP_DATA, checker.MAP_DATA_EN):
@@ -121,6 +123,12 @@ class CheckerTests(TestCase):
                         b'Material search</a>')
             elif url in checker.CRITICISM_INDICES:
                 body = b'[["001","title","keywords",[],[],["map question","map answer"]]]'
+            elif url in (checker.BASE + '/objections/cr-001.html', checker.BASE + '/objections/en/cr-002.html'):
+                lang = 'en' if '/en/' in url else 'ru'
+                body = f'<html lang="{lang}"><link rel="canonical" href="{url}"></html>'.encode()
+                result = Response(url, body)
+                result.headers['Content-Type'] = 'text/html'
+                return result
             elif url == checker.BASE + '/objections/':
                 body = b'<details id="cr-001"></details>'
             elif url == checker.BASE + '/objections/en/':
@@ -134,6 +142,8 @@ class CheckerTests(TestCase):
             with redirect_stdout(report):
                 self.assertEqual(checker.audit(1, 1), 1)
         self.assertIn('4 criticism search transitions checked', report.getvalue())
+        self.assertIn('2 direct canonical article links', report.getvalue())
+        self.assertNotIn('ERROR: canonicalArticle', report.getvalue())
         self.assertIn('2 objection readings • 6 distinct same-origin reading routes checked', report.getvalue())
         self.assertIn('/objections/en/#list/cr-001', report.getvalue())
         self.assertIn('/mapobjections/en/#read-CR-001', report.getvalue())
@@ -158,19 +168,48 @@ class CheckerTests(TestCase):
             ['excluded', checker.BASE + '/music.mp3', ''],
             ['external', 'https://other.invalid/doc.pdf', ''],
         ])
-        ids, articles, sources = checker.objection_catalogue(data, target)
+        ids, articles, canonicals, sources = checker.objection_catalogue(data, target)
         self.assertEqual(ids, {'CR-002', 'CR-205'})
         self.assertEqual(articles, [target + '#list/cr-002', target + '#list/cr-205'])
+        self.assertEqual(canonicals, [target + 'cr-002.html', target + 'cr-205.html'])
         self.assertEqual(sources, [source])
         self.assertFalse(checker.internal(checker.BASE + '/mapobjections/en/map.js'))
         for invalid in (
             self.map_catalogue([2, 2], target),
             data.replace(b'#list/cr-002', b'#list/cr-003'),
+            data.replace(b'cr-002.html', b'cr-003.html'),
+            data.replace(b'/en/cr-002.html', b'/cr-002.html'),
+            data.replace(b'cr-002.html', b'cr-002.html#fragment'),
+            data.replace(b'"canonicalArticle"', b'"wrongField"'),
             data.replace(b'/objections/en/', b'/objections/'),
             data.replace(b'"cit": []', b'"cit": [999]'),
         ):
             with self.assertRaises(ValueError):
                 checker.objection_catalogue(invalid, target)
+
+    def test_canonical_article_checks_actual_page_and_sitemap(self):
+        url = checker.BASE + '/objections/en/cr-002.html'
+        page = checker.Page()
+        page.feed(f'<html lang="en"><link rel="canonical" href="{url}"></html>')
+        page.content_type = 'text/html; charset=utf-8'
+        cache = {url: (page, None, url)}
+        check = lambda listed={url}: checker.objection_canonical_issues(url, 'en', listed, cache)
+        self.assertEqual(check(), [])
+        self.assertIn('canonicalArticle not in sitemap', check(set())[0])
+        page.lang = 'ru'
+        self.assertTrue(any('wrong language' in v for v in check()))
+        page.lang = 'en'
+        page.canonical = [checker.BASE + '/objections/en/']
+        self.assertTrue(any('incorrect canonical' in v for v in check()))
+        page.canonical = [url]
+        cache[url] = (page, None, checker.BASE + '/objections/en/')
+        self.assertTrue(any('redirects' in v for v in check()))
+        cache[url] = (page, None, url)
+        page.robots = ['noindex']
+        self.assertTrue(any('noindex' in v for v in check()))
+        page.robots = []
+        page.content_type = 'application/json'
+        self.assertTrue(any('non-HTML MIME' in v for v in check()))
 
     def test_workspace_routes_follow_published_ids(self):
         page = checker.Page()
@@ -313,8 +352,8 @@ class CheckerTests(TestCase):
         page.feed('<details id="cr-126"></details>')
         ru = checker.graph_ids(b'{"nodes":[{"id":"ru-node"}]}')
         en = checker.graph_ids(b'{"nodes":[{"id":"en-node"}]}')
-        cr_ru, _, _ = checker.objection_catalogue(self.map_catalogue([126], checker.BASE + '/objections/'), checker.BASE + '/objections/')
-        cr_en, _, _ = checker.objection_catalogue(self.map_catalogue([127], checker.BASE + '/objections/en/'), checker.BASE + '/objections/en/')
+        cr_ru, _, _, _ = checker.objection_catalogue(self.map_catalogue([126], checker.BASE + '/objections/'), checker.BASE + '/objections/')
+        cr_en, _, _, _ = checker.objection_catalogue(self.map_catalogue([127], checker.BASE + '/objections/en/'), checker.BASE + '/objections/en/')
         check = lambda path, anchor: checker.dynamic_anchor(checker.BASE + path, anchor, page, ru, en, cr_ru, cr_en)
         self.assertTrue(check('/map/', 'node=ru-node'))
         self.assertTrue(check('/map/?lang=en', 'node=en-node'))
