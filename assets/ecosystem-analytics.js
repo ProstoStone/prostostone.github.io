@@ -163,12 +163,12 @@
       :host{all:initial;color-scheme:dark;font:400 13px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
       *{box-sizing:border-box}
       [hidden]{display:none!important}
-      .panel{position:fixed;z-index:2147483000;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:min(324px,calc(100vw - 32px));margin:0;padding:12px 14px;border:0;border-radius:12px;background:rgba(0,0,0,.81);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;box-shadow:0 6px 24px #0002;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;font:400 13.5px/1.42 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+      .panel{position:fixed;z-index:2147483000;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:min(324px,calc(100vw - 32px));margin:0;padding:12px 14px;border:0;border-radius:12px;background:rgba(0,0,0,.60);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;box-shadow:0 6px 24px #0002;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;font:400 13.5px/1.42 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
       p{margin:0 0 9px;font-weight:350}
       button{font:400 12.5px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;border:0;border-radius:5px}
       .actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
       .actions button{min-height:30px;padding:5px 7px}
-      .decline{background:rgba(255,255,255,.22);color:#fff}.allow{background:#f5f5f5;color:#111}
+      .decline{background:rgba(255,255,255,.09);color:#fff}.allow{background:#f5f5f5;color:#111}
       .actions button:hover{filter:brightness(.91)}
       .link{color:#fff;background:none;text-decoration:underline;text-underline-offset:2px;min-height:0;padding:0;white-space:nowrap;font-size:12px;font-weight:400}
       .link:hover{color:#ddd}
