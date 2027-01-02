@@ -118,7 +118,11 @@ EDITS = json.loads(r'''{
       "  \"url\": \"https://prostostone.github.io/map/en.html\",\n  \"inLanguage\": \"en\","
     ],
     [
-      "  <h1>Монофеноменализм · Карта смыслов</h1>\n  <p>Карта связывает понятия, разделы работ Романа Дудникова и дополнительные статьи. Для вращения карты требуется JavaScript. В текстовой версии можно выбрать тему и открыть источник.</p>\n  <p><a href=\"https://prostostone.github.io/map/text/\">Текстовая версия карты</a> · <a href=\"https://prostostone.github.io/Monophenomenalism/index.html\">Официальные работы</a> · <a href=\"https://prostostone.github.io/yavlenie/\">«Явление»</a></p>\n  <section lang=\"en\"><h2>Monophenomenalism · Semantic map</h2>",
+      "<a id=\"mf-portal-return\" class=\"projects-link\" href=\"https://prostostone.github.io/\" title=\"Все проекты\" aria-label=\"Все проекты\">\n   <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.7\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.7\"/></svg>\n   <span>Все проекты</span>\n  </a>",
+      "<a id=\"mf-portal-return\" class=\"projects-link\" href=\"https://prostostone.github.io/en/\" title=\"All projects\" aria-label=\"All projects\">\n   <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.7\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.7\"/></svg>\n   <span>All projects</span>\n  </a>"
+    ],
+    [
+      "  <h1>Монофеноменализм · Карта смыслов</h1>\n  <p>Карта связывает понятия, разделы работ Романа Дудникова и дополнительные статьи. Для вращения карты требуется JavaScript. В текстовой версии можно выбрать тему и открыть источник.</p>\n  <p><a href=\"https://prostostone.github.io/map/text/\">Текстовая версия карты</a> · <a href=\"https://prostostone.github.io/Monophenomenalism/index.html\">Официальные работы</a> · <a href=\"https://prostostone.github.io/yavlenie/\">«Явление»</a> · <a href=\"https://prostostone.github.io/\">Все проекты</a></p>\n  <section lang=\"en\"><h2>Monophenomenalism · Semantic map</h2>",
       "  <section lang=\"en\"><h1>Monophenomenalism · Semantic map</h1>"
     ]
   ],
